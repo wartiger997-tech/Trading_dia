@@ -1,0 +1,255 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>From backtest to live: OMS and EMS — Trading_Dia</title>
+<meta name="description" content="A live system is a state machine with a network on the side. Orders duplicate, connections drop, and the exchange is the only source of truth.">
+<meta name="theme-color" content="#f4ebe0">
+<link rel="icon" href="../../assets/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../../assets/css/style.css">
+<script>try{var t=JSON.parse(localStorage.getItem('qdt:theme'));if(t==='dark'||t==='light')document.documentElement.dataset.theme=t;}catch(e){}</script>
+</head>
+<body data-lesson="live">
+<a class="skip" href="#main">Skip to content</a>
+<header class="topbar">
+  <button class="iconbtn menu-btn" id="menu-btn" aria-label="Open course menu" aria-expanded="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button>
+  <a class="brand" href="../../index.html"><svg class="brand__logo" viewBox="0 0 32 32" aria-hidden="true">
+  <path d="M16 10.6V15.4M8.2 19.4V15.4H23.8V18.6" fill="none" stroke="#1d1b18" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/>
+  <rect x="9" y="2.4" width="14" height="8.6" rx="2.6" fill="#fcd4ad" stroke="#1d1b18" stroke-width="2"/>
+  <rect x="2" y="19.4" width="12.4" height="9" rx="2.6" fill="#a9c5e8" stroke="#1d1b18" stroke-width="2"/>
+  <path d="M18 20.4V27.2A5.8 2.2 0 0 0 29.6 27.2V20.4Z" fill="#cbbae6" stroke="#1d1b18" stroke-width="1.6"/>
+  <ellipse cx="23.8" cy="20.4" rx="5.8" ry="2.2" fill="#ece4f6" stroke="#1d1b18" stroke-width="1.6"/>
+</svg><span class="brand__name">Trading<em>_dia</em></span></a>
+  <span class="brand__tag">interactive course</span>
+  <div class="topbar__spacer"></div>
+  <button class="searchbtn" id="search-btn" aria-label="Search lessons"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"><circle cx="10.5" cy="10.5" r="6.5"/><path d="M15.5 15.5L21 21"/></svg><span>Search lessons</span><kbd>/</kbd></button>
+  <button class="iconbtn" id="theme-btn" aria-label="Toggle theme"></button>
+</header>
+<div class="drawer-backdrop"></div>
+<div class="shell">
+  <aside class="sidebar" id="sidebar">
+  <div class="tree-root">The quant stack<span class="tree-root__meta">18 lessons</span></div>
+  <nav class="course" aria-label="Course"><div class="chapter" data-open="false">
+      <button class="chapter__head" type="button" aria-expanded="false">
+        <span class="chapter__num">01</span>
+        <span class="chapter__dot" style="background:var(--sand-tile)"></span>
+        <span class="chapter__title">Foundations</span>
+        <span class="chapter__count">2</span>
+        <svg class="chapter__chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M6 9l6 6 6-6"/></svg>
+      </button>
+      <div class="chapter__lessons"><a class="lesson-link" data-slug="market-microstructure" href="../../lessons/market-microstructure/"><span class="lesson-link__mark">✓</span><span class="lesson-link__text">The order book is the market</span></a><a class="lesson-link" data-slug="market-data" href="../../lessons/market-data/"><span class="lesson-link__mark">✓</span><span class="lesson-link__text">Feeds, timestamps and the shape of data</span></a></div>
+    </div><div class="chapter" data-open="false">
+      <button class="chapter__head" type="button" aria-expanded="false">
+        <span class="chapter__num">02</span>
+        <span class="chapter__dot" style="background:var(--green-tile)"></span>
+        <span class="chapter__title">Data</span>
+        <span class="chapter__count">2</span>
+        <svg class="chapter__chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M6 9l6 6 6-6"/></svg>
+      </button>
+      <div class="chapter__lessons"><a class="lesson-link" data-slug="tick-pipeline" href="../../lessons/tick-pipeline/"><span class="lesson-link__mark">✓</span><span class="lesson-link__text">Build a tick pipeline that survives</span></a><a class="lesson-link" data-slug="point-in-time" href="../../lessons/point-in-time/"><span class="lesson-link__mark">✓</span><span class="lesson-link__text">Point-in-time truth</span></a></div>
+    </div><div class="chapter" data-open="false">
+      <button class="chapter__head" type="button" aria-expanded="false">
+        <span class="chapter__num">03</span>
+        <span class="chapter__dot" style="background:var(--violet-tile)"></span>
+        <span class="chapter__title">Research</span>
+        <span class="chapter__count">3</span>
+        <svg class="chapter__chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M6 9l6 6 6-6"/></svg>
+      </button>
+      <div class="chapter__lessons"><a class="lesson-link" data-slug="returns" href="../../lessons/returns/"><span class="lesson-link__mark">✓</span><span class="lesson-link__text">Returns, noise and the statistics that matter</span></a><a class="lesson-link" data-slug="factors" href="../../lessons/factors/"><span class="lesson-link__mark">✓</span><span class="lesson-link__text">Factors and the cross-section</span></a><a class="lesson-link" data-slug="overfitting" href="../../lessons/overfitting/"><span class="lesson-link__mark">✓</span><span class="lesson-link__text">Overfitting, and how to not fool yourself</span></a></div>
+    </div><div class="chapter" data-open="false">
+      <button class="chapter__head" type="button" aria-expanded="false">
+        <span class="chapter__num">04</span>
+        <span class="chapter__dot" style="background:var(--orange-tile)"></span>
+        <span class="chapter__title">Backtesting</span>
+        <span class="chapter__count">3</span>
+        <svg class="chapter__chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M6 9l6 6 6-6"/></svg>
+      </button>
+      <div class="chapter__lessons"><a class="lesson-link" data-slug="event-engine" href="../../lessons/event-engine/"><span class="lesson-link__mark">✓</span><span class="lesson-link__text">An event-driven backtester from scratch</span></a><a class="lesson-link" data-slug="vector-backtest" href="../../lessons/vector-backtest/"><span class="lesson-link__mark">✓</span><span class="lesson-link__text">Vectorised backtests, and when they are fine</span></a><a class="lesson-link" data-slug="costs" href="../../lessons/costs/"><span class="lesson-link__mark">✓</span><span class="lesson-link__text">Costs, slippage and market impact</span></a></div>
+    </div><div class="chapter" data-open="false">
+      <button class="chapter__head" type="button" aria-expanded="false">
+        <span class="chapter__num">05</span>
+        <span class="chapter__dot" style="background:var(--blue-tile)"></span>
+        <span class="chapter__title">Execution</span>
+        <span class="chapter__count">3</span>
+        <svg class="chapter__chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M6 9l6 6 6-6"/></svg>
+      </button>
+      <div class="chapter__lessons"><a class="lesson-link" data-slug="matching-engine" href="../../lessons/matching-engine/"><span class="lesson-link__mark">✓</span><span class="lesson-link__text">Build a matching engine</span></a><a class="lesson-link" data-slug="market-making" href="../../lessons/market-making/"><span class="lesson-link__mark">✓</span><span class="lesson-link__text">Market making and inventory risk</span></a><a class="lesson-link" data-slug="execution-algos" href="../../lessons/execution-algos/"><span class="lesson-link__mark">✓</span><span class="lesson-link__text">TWAP, VWAP and Almgren–Chriss</span></a></div>
+    </div><div class="chapter" data-open="false">
+      <button class="chapter__head" type="button" aria-expanded="false">
+        <span class="chapter__num">06</span>
+        <span class="chapter__dot" style="background:var(--rose-tile)"></span>
+        <span class="chapter__title">Risk</span>
+        <span class="chapter__count">3</span>
+        <svg class="chapter__chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M6 9l6 6 6-6"/></svg>
+      </button>
+      <div class="chapter__lessons"><a class="lesson-link" data-slug="risk-metrics" href="../../lessons/risk-metrics/"><span class="lesson-link__mark">✓</span><span class="lesson-link__text">VaR, CVaR and drawdown</span></a><a class="lesson-link" data-slug="portfolio" href="../../lessons/portfolio/"><span class="lesson-link__mark">✓</span><span class="lesson-link__text">Markowitz, risk parity and Kelly</span></a><a class="lesson-link" data-slug="sizing" href="../../lessons/sizing/"><span class="lesson-link__mark">✓</span><span class="lesson-link__text">Position sizing and volatility targeting</span></a></div>
+    </div><div class="chapter" data-open="true">
+      <button class="chapter__head" type="button" aria-expanded="true">
+        <span class="chapter__num">07</span>
+        <span class="chapter__dot" style="background:var(--teal-tile)"></span>
+        <span class="chapter__title">Production</span>
+        <span class="chapter__count">2</span>
+        <svg class="chapter__chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M6 9l6 6 6-6"/></svg>
+      </button>
+      <div class="chapter__lessons"><a class="lesson-link" data-slug="live" href="../../lessons/live/" aria-current="page"><span class="lesson-link__mark">✓</span><span class="lesson-link__text">From backtest to live: OMS and EMS</span></a><a class="lesson-link" data-slug="monitoring" href="../../lessons/monitoring/"><span class="lesson-link__mark">✓</span><span class="lesson-link__text">Monitoring, attribution and the kill switch</span></a></div>
+    </div></nav>
+  <div class="sidebar__foot">
+    18 lessons · 7 modules · 5h of reading.<br>
+    Progress is saved in your browser. <a href="../../index.html">Course map</a>.
+  </div>
+</aside>
+  <main class="main" id="main">
+    <article class="lesson">
+      <header class="lesson-head">
+        <div class="lesson-head__row">
+          <span class="eyebrow">07 · Production</span>
+          <span class="pill">01 / 02</span>
+          <span class="pill">18 min</span>
+          <span class="pill">live trading</span><span class="pill">OMS</span><span class="pill">EMS</span><span class="pill">reconciliation</span><span class="pill">state machine</span>
+        </div>
+        <h1 class="lesson-title">From backtest to live: OMS and EMS</h1>
+        <p class="lesson-sub">A live system is a state machine with a network on the side. Orders duplicate, connections drop, and the exchange is the only source of truth.</p>
+        <div class="lesson-meta">
+          <span><strong>7</strong> interactive steps</span>
+          <span><strong>7</strong> components</span>
+          <span>click any tile for notes + depth</span>
+        </div>
+      </header>
+
+      <section class="stage-card" aria-label="Interactive diagram">
+        <div class="stage" id="stage">
+          <div class="stage__hud">
+            <div class="stage__caption"></div>
+            <div class="stage__tools">
+              <button class="tool" id="tool-rotl" type="button" aria-label="Rotate left"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"><path d="M4 12a8 8 0 1 0 3-6.2"/><path d="M4 4v5h5"/></svg></button>
+              <button class="tool" id="tool-rotr" type="button" aria-label="Rotate right"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"><path d="M20 12a8 8 0 1 1-3-6.2"/><path d="M20 4v5h-5"/></svg></button>
+              <button class="tool" id="tool-fit" type="button" aria-label="Reset view"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/></svg></button>
+            </div>
+          </div>
+          <div class="stage__legend"></div>
+          <div class="stage__hint">drag to orbit · scroll to zoom · click a tile</div>
+          <div class="inspector" id="inspector" hidden>
+            <div class="inspector__top"><span class="inspector__dot"></span><span class="inspector__title"></span><button class="inspector__close" type="button" aria-label="Close">×</button></div>
+            <div class="inspector__body"></div>
+          </div>
+        </div>
+        <div class="timeline" id="timeline">
+          <div class="timeline__head"><span class="eyebrow">Walkthrough</span><span class="timeline__count" id="step-count">1 / 7</span></div>
+          <div class="timeline__track"><div class="timeline__rail"></div><div class="timeline__fill"></div></div>
+        </div>
+        <div class="stage-foot">
+          <button class="btn btn--ghost" id="prev-step" type="button">← Back</button>
+          <button class="btn btn--primary" id="next-step" type="button"><span id="next-label">Next step</span> →</button>
+          <span class="stage-foot__spacer"></span>
+          <span class="stage-foot__note">hidden tiles appear only when you click +</span>
+        </div>
+      </section>
+
+      <div class="prose"><section id="idea"><h2><span class="h2num">01</span>The idea</h2><p>The <strong>OMS</strong> (order management system) owns the lifecycle of an order: new, pending, partially filled, filled, cancelled, rejected. The <strong>EMS</strong> (execution management system) owns routing and the connection to venues. The split exists so that a venue outage does not take down your strategy.</p><p>The hard part is not sending orders. It is <strong>reconciliation</strong>: your internal state says 1,000 shares working, the venue says 600, and the difference is a partial fill you missed because a websocket reconnected. The only safe design is to treat the venue's drop copy as the source of truth and your state as a cache.</p><p><strong>Idempotency</strong> is the other requirement. Every order carries a client order id; resending the same id must not create a second order. Every fill is processed exactly once, using the exchange's trade id as the dedupe key.</p><p>The operational layer is not optional: <strong>kill switches</strong>, <strong>throttles</strong>, <strong>fat-finger checks</strong>, and a <strong>runbook</strong>. A live system without a kill switch is not a trading system, it is a liability with a P&amp;L.</p></section>
+<section id="scratch"><h2><span class="h2num">02</span>Build it from scratch</h2><div class="code">
+  <div class="code__bar"><span class="lang">python</span><span class="src">oms.py</span><button class="code__copy" type="button">copy</button></div>
+  <pre><code><span class="tok-k">from</span> enum <span class="tok-k">import</span> Enum
+<span class="tok-k">from</span> dataclasses <span class="tok-k">import</span> dataclass, field
+
+<span class="tok-k">class</span> State(Enum):
+    NEW = <span class="tok-s">"NEW"</span>
+    PENDING = <span class="tok-s">"PENDING"</span>
+    PARTIAL = <span class="tok-s">"PARTIAL"</span>
+    FILLED = <span class="tok-s">"FILLED"</span>
+    CANCELLED = <span class="tok-s">"CANCELLED"</span>
+    REJECTED = <span class="tok-s">"REJECTED"</span>
+
+ALLOWED = {
+    State.NEW: {State.PENDING, State.REJECTED},
+    State.PENDING: {State.PARTIAL, State.FILLED, State.CANCELLED, State.REJECTED},
+    State.PARTIAL: {State.PARTIAL, State.FILLED, State.CANCELLED, State.REJECTED},
+}
+
+@dataclass
+<span class="tok-k">class</span> Order:
+    client_id: str          <span class="tok-c"># idempotency key</span>
+    symbol: str
+    side: str
+    qty: int
+    filled: int = <span class="tok-n">0</span>
+    state: State = State.NEW
+    venue_id: str = <span class="tok-k">None</span>
+    fills: list = field(default_factory=list)
+
+<span class="tok-k">class</span> OMS:
+    <span class="tok-k">def</span> __init__(<span class="tok-k">self</span>):
+        <span class="tok-k">self</span>.orders = {}
+        <span class="tok-k">self</span>.by_venue = {}
+        <span class="tok-k">self</span>.trade_ids = set()
+
+    <span class="tok-k">def</span> submit(<span class="tok-k">self</span>, o: Order):
+        <span class="tok-k">if</span> o.client_id <span class="tok-k">in</span> <span class="tok-k">self</span>.orders:
+            <span class="tok-k">return</span> <span class="tok-k">self</span>.orders[o.client_id]      <span class="tok-c"># idempotent</span>
+        <span class="tok-k">self</span>.orders[o.client_id] = o
+        o.state = State.PENDING
+        <span class="tok-k">return</span> o
+
+    <span class="tok-k">def</span> on_fill(<span class="tok-k">self</span>, client_id, trade_id, qty, price):
+        <span class="tok-k">if</span> trade_id <span class="tok-k">in</span> <span class="tok-k">self</span>.trade_ids:
+            <span class="tok-k">return</span>                              <span class="tok-c"># duplicate</span>
+        <span class="tok-k">self</span>.trade_ids.add(trade_id)
+        o = <span class="tok-k">self</span>.orders[client_id]
+        <span class="tok-k">if</span> o.state <span class="tok-k">not</span> <span class="tok-k">in</span> ALLOWED:
+            <span class="tok-k">return</span>
+        o.filled += qty
+        o.fills.append((trade_id, qty, price))
+        o.state = State.FILLED <span class="tok-k">if</span> o.filled &gt;= o.qty <span class="tok-k">else</span> State.PARTIAL
+
+    <span class="tok-k">def</span> reconcile(<span class="tok-k">self</span>, venue_positions, venue_orders):
+        <span class="tok-s">""</span><span class="tok-s">"Venue wins. Report every difference."</span><span class="tok-s">""</span>
+        diffs = []
+        <span class="tok-k">for</span> cid, o <span class="tok-k">in</span> <span class="tok-k">self</span>.orders.items():
+            v = venue_orders.get(cid)
+            <span class="tok-k">if</span> v <span class="tok-k">is</span> <span class="tok-k">None</span>:
+                diffs.append((cid, <span class="tok-s">"missing_at_venue"</span>, o.state))
+            <span class="tok-k">elif</span> v.filled != o.filled:
+                diffs.append((cid, <span class="tok-s">"fill_mismatch"</span>, (o.filled, v.filled)))
+        <span class="tok-k">return</span> diffs</code></pre>
+</div><ul><li>The <code>client_id</code> check in <code>submit</code> is idempotency. Without it, a network retry becomes a double order.</li><li><code>trade_ids</code> dedupes fills. Venues replay execution reports on reconnect; you must not double-count them.</li><li><code>reconcile</code> is deliberately one-directional: the venue's numbers overwrite yours, and the differences are reported rather than silently merged.</li></ul></section>
+<section id="field"><h2><span class="h2num">03</span>From the field</h2><p class="lede">From <strong>NautilusTrader / Lean</strong> — <a href="https://github.com/nautechsystems/nautilus_trader" target="_blank" rel="noopener">Live engines with reconciliation</a>.</p><div class="code">
+  <div class="code__bar"><span class="lang">text</span><span class="src">NautilusTrader / Lean</span><button class="code__copy" type="button">copy</button></div>
+  <pre><code><span class="tok-c"># Both engines separate:</span>
+<span class="tok-c">#   - a strategy (emits orders)</span>
+<span class="tok-c">#   - an execution engine (OMS/EMS)</span>
+<span class="tok-c">#   - a venue adapter (FIX / broker API)</span>
+<span class="tok-c"># NautilusTrader additionally provides a reconciliation</span>
+<span class="tok-c"># step on connect and a full event log for replay.</span></code></pre>
+</div><ul><li>Lean and NautilusTrader both model the OMS/EMS split explicitly, which is why their live code is testable without a broker.</li><li>The adapter boundary is the important one: everything venue-specific lives behind it.</li></ul></section>
+<section id="pitfalls"><h2><span class="h2num">04</span>Where it goes wrong</h2><div class="callout callout--warn"><span class="callout__icon">!</span><div class="callout__body"><p><strong>Duplicate orders on reconnect.</strong> Always idempotency keys.</p></div></div><div class="callout callout--warn"><span class="callout__icon">!</span><div class="callout__body"><p><strong>Trusting internal state over the drop copy.</strong> The venue is right.</p></div></div><div class="callout callout--warn"><span class="callout__icon">!</span><div class="callout__body"><p><strong>No kill switch.</strong> Or one that has never been tested.</p></div></div></section>
+<section id="exercise"><h2><span class="h2num">05</span>Do the work</h2><div class="exercise"><div class="exercise__title"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"><path d="M5 21V4M5 4h11l-2 4 2 4H5"/></svg>Try it</div><ol><li>Add a <code>cancel_all()</code> that transitions every working order to CANCELLED and emits the requests.</li><li>Simulate a websocket reconnect that replays 10 fills; assert the position is unchanged.</li><li>Write a reconciliation loop that runs every second and logs every difference.</li></ol></div></section>
+<section id="deeper"><h2><span class="h2num">06</span>Go deeper</h2><p>Twelve minutes of reading is a start. These are the sources worth your next hour.</p><div class="deeper"><a href="https://github.com/nautechsystems/nautilus_trader" target="_blank" rel="noopener"><b>NautilusTrader ↗</b><span>nautilus · live + backtest parity</span></a><a href="https://github.com/QuantConnect/Lean" target="_blank" rel="noopener"><b>QuantConnect Lean ↗</b><span>QuantConnect · brokerage adapters</span></a><a href="https://www.fixtrading.org/" target="_blank" rel="noopener"><b>FIX protocol ↗</b><span>FIX Trading Community · the wire standard</span></a></div></section></div>
+
+      <nav class="lesson-nav" aria-label="Lesson navigation">
+        <a href="../../lessons/sizing/"><small>← Previous</small><b>Position sizing and volatility targeting</b></a>
+        <a class="next" href="../../lessons/monitoring/"><small>Next →</small><b>Monitoring, attribution and the kill switch</b></a>
+      </nav>
+    </article>
+  </main>
+  <aside class="rail">
+    <div class="rail__block"><div class="rail__title">Walkthrough</div><div class="rail__steps" id="rail-steps"></div></div>
+    <div class="rail__block"><div class="rail__title">On this page</div><nav class="rail__toc"><a href="#idea">The idea</a><a href="#scratch">Build it from scratch</a><a href="#field">From the field</a><a href="#pitfalls">Where it goes wrong</a><a href="#exercise">Do the work</a><a href="#deeper">Go deeper</a></nav></div>
+    <div class="rail__block"><div class="rail__note">Every diagram is live 3D. Drag to orbit, scroll to zoom, click a tile for the overview and the in-depth notes. Use ← → to step.</div></div>
+  </aside>
+</div>
+<div class="tip" id="tip"></div>
+<div class="sx" id="sx" hidden>
+  <div class="sx__dialog" role="dialog" aria-modal="true" aria-label="Search lessons">
+    <input class="sx__input" type="text" placeholder="Search lessons — order book, backtest, Kelly…" autocomplete="off">
+    <div class="sx__list"></div>
+    <div class="sx__foot"><span><kbd>↑</kbd><kbd>↓</kbd> navigate</span><span><kbd>enter</kbd> open</span><span><kbd>esc</kbd> close</span></div>
+  </div>
+</div>
+<script type="application/json" id="scene-data">{"nodes":[{"id":"strategy","x":-2,"z":0,"color":"blue","glyph":"cpu","label":"Strategy","info":{"title":"Strategy","body":["Emits target positions. It should know nothing about FIX, websockets or venue codes."],"detail":["The strategy emits target positions and knows nothing about FIX, websockets or venue codes.","Keeping the strategy pure makes it testable without a broker and portable across venues."]}},{"id":"oms","x":-1,"z":0,"color":"green","glyph":"layers","label":"OMS","hidden":true,"info":{"title":"OMS","body":["Owns the order lifecycle and the client order id. The single writer of order state."],"detail":["The OMS owns the order lifecycle and the client order id, and is the single writer of order state.","Idempotency lives here: resending the same client id must return the existing order, not create a second one."]}},{"id":"ems","x":0,"z":0,"color":"violet","glyph":"exchange","label":"EMS","info":{"title":"EMS","body":["Routes to venues, manages sessions, translates protocols. Stateless with respect to strategy."],"detail":["The EMS routes to venues, manages sessions and translates protocols.","It is stateless with respect to strategy, so a venue outage stays inside the EMS."]}},{"id":"venue","x":1,"z":0,"color":"orange","glyph":"bank","label":"Venue","hidden":true,"info":{"title":"Venue","body":["The source of truth. Its drop copy and execution reports override your internal state."],"detail":["The venue is the source of truth; its drop copy and execution reports override internal state.","Reconciliation is not a nicety: without it, a reconnect can leave you with a phantom position."]}},{"id":"recon","x":2,"z":0,"color":"teal","glyph":"check","label":"Reconciliation","info":{"title":"Reconciliation","body":["Compare internal positions/orders to the venue, and resolve every difference before the next order."],"detail":["Reconciliation compares internal positions and working orders with the venue and resolves every difference.","It should run continuously and fail loudly; a silent merge is how a small discrepancy becomes a large loss."]}},{"id":"kill","x":0,"z":2,"color":"rose","glyph":"shield","label":"Kill switch","hidden":true,"info":{"title":"Kill switch","body":["Cancel all, flatten, and stop. Tested regularly, not just present in the diagram."],"detail":["The kill switch cancels all orders, flattens the book and halts the strategy.","It must be reachable in one action and tested on a schedule; an untested switch is a decoration."]}},{"id":"log","x":0,"z":-2,"color":"sand","glyph":"terminal","label":"Audit log","hidden":true,"info":{"title":"Audit log","body":["Every order, fill and state transition, with timestamps and sequence numbers. Your only defence in a post-mortem."],"detail":["The audit log records every order, fill and state transition with timestamps and sequence numbers.","It is your only defence in a post-mortem and the only way to replay an incident."]}}],"links":[{"from":"strategy","to":"oms"},{"from":"oms","to":"ems"},{"from":"ems","to":"venue"},{"from":"venue","to":"recon"},{"from":"recon","to":"oms"},{"from":"kill","to":"oms"},{"from":"oms","to":"log"}],"steps":[{"title":"Strategy","caption":"The strategy emits target positions. It must not know what a FIX message is.","focus":["strategy"]},{"title":"OMS","caption":"The OMS owns the order lifecycle and assigns the client order id. One writer, one state.","focus":["oms"],"reveal":["oms"]},{"title":"EMS","caption":"The EMS routes, translates and manages sessions. Venue outages stay inside the EMS.","focus":["ems"]},{"title":"Venue","caption":"The venue is the source of truth. Its execution reports and drop copy win every disagreement.","focus":["venue"],"reveal":["venue"]},{"title":"Reconcile","caption":"Positions and working orders are compared to the venue and every difference is resolved.","focus":["recon"]},{"title":"Kill switch","caption":"Cancel, flatten, stop. Tested on a schedule, because an untested switch is a decoration.","focus":["kill"],"reveal":["kill"]},{"title":"Audit","caption":"Every transition is logged with a sequence number. Without the log, a post-mortem is a guess.","focus":["log"],"reveal":["log"]}]}</script>
+<script type="application/json" id="curriculum-data">[{"id":"foundations","num":"01","title":"Foundations","color":"sand","blurb":"What a market actually is.","lessons":[{"slug":"market-microstructure","title":"The order book is the market","blurb":"Prices are not numbers that arrive from nowhere. They are the last trade of a queue, and the queue is the thing you are really trading.","minutes":15,"url":"../../lessons/market-microstructure/"},{"slug":"market-data","title":"Feeds, timestamps and the shape of data","blurb":"A tick is not a row. It is an event with a venue, a sequence number, an event time and an ingest time — and confusing the last two is how look-ahead bias is born.","minutes":14,"url":"../../lessons/market-data/"}]},{"id":"data","num":"02","title":"Data","color":"green","blurb":"Turning a firehose into a dataset.","lessons":[{"slug":"tick-pipeline","title":"Build a tick pipeline that survives","blurb":"Capture, decode, normalise, partition, store, replay. The boring layer that decides whether every result in this course is real.","minutes":16,"url":"../../lessons/tick-pipeline/"},{"slug":"point-in-time","title":"Point-in-time truth","blurb":"The universe you trade is not the universe that exists today. Survivorship bias, restatements and ticker reuse will quietly inflate every result you produce.","minutes":15,"url":"../../lessons/point-in-time/"}]},{"id":"research","num":"03","title":"Research","color":"violet","blurb":"Statistics, factors, self-deception.","lessons":[{"slug":"returns","title":"Returns, noise and the statistics that matter","blurb":"Before you find alpha, learn to describe the noise. Most 'discoveries' are a t-statistic that was computed on the wrong denominator.","minutes":14,"url":"../../lessons/returns/"},{"slug":"factors","title":"Factors and the cross-section","blurb":"A factor is a return stream you can explain. The cross-section is where most equity alpha actually lives — and where most data-snooping happens.","minutes":17,"url":"../../lessons/factors/"},{"slug":"overfitting","title":"Overfitting, and how to not fool yourself","blurb":"The most expensive bug in quant research is not in the code. It is in the selection process that produced the strategy.","minutes":16,"url":"../../lessons/overfitting/"}]},{"id":"backtesting","num":"04","title":"Backtesting","color":"orange","blurb":"Engines, assumptions and costs.","lessons":[{"slug":"event-engine","title":"An event-driven backtester from scratch","blurb":"A clock, a queue, a portfolio and a fill model. Once you have written one, you can never again be impressed by a backtest you did not write.","minutes":20,"url":"../../lessons/event-engine/"},{"slug":"vector-backtest","title":"Vectorised backtests, and when they are fine","blurb":"Ten thousand times faster, and wrong in a way that is hard to see. Know the assumptions you are buying.","minutes":13,"url":"../../lessons/vector-backtest/"},{"slug":"costs","title":"Costs, slippage and market impact","blurb":"Alpha is what is left after the market charges you for the privilege of trading. Model the charge or you are modelling a fantasy.","minutes":15,"url":"../../lessons/costs/"}]},{"id":"execution","num":"05","title":"Execution","color":"blue","blurb":"Matching, making, slicing.","lessons":[{"slug":"matching-engine","title":"Build a matching engine","blurb":"Price–time priority, a few order types, and a loop that never stops. This is the heart of every exchange and every serious simulator.","minutes":19,"url":"../../lessons/matching-engine/"},{"slug":"market-making","title":"Market making and inventory risk","blurb":"You earn the spread for providing immediacy, and you pay for it in adverse selection. The job is to stay in business long enough for the spread to add up.","minutes":18,"url":"../../lessons/market-making/"},{"slug":"execution-algos","title":"TWAP, VWAP and Almgren–Chriss","blurb":"A parent order is a schedule, not a market order. How you slice it determines both your impact and your exposure.","minutes":15,"url":"../../lessons/execution-algos/"}]},{"id":"risk","num":"06","title":"Risk","color":"rose","blurb":"Sizing, tails and survival.","lessons":[{"slug":"risk-metrics","title":"VaR, CVaR and drawdown","blurb":"Risk is not volatility. It is the shape of the left tail, and the number that tells you how much you can lose before you are forced to stop.","minutes":15,"url":"../../lessons/risk-metrics/"},{"slug":"portfolio","title":"Markowitz, risk parity and Kelly","blurb":"Three ways to turn a set of return forecasts into weights — and one uncomfortable truth about estimation error.","minutes":17,"url":"../../lessons/portfolio/"},{"slug":"sizing","title":"Position sizing and volatility targeting","blurb":"The signal decides direction. The size decides whether you survive being wrong — and it is a bigger lever than the signal itself.","minutes":13,"url":"../../lessons/sizing/"}]},{"id":"production","num":"07","title":"Production","color":"teal","blurb":"Live money, monitors, kill switches.","lessons":[{"slug":"live","title":"From backtest to live: OMS and EMS","blurb":"A live system is a state machine with a network on the side. Orders duplicate, connections drop, and the exchange is the only source of truth.","minutes":18,"url":"../../lessons/live/"},{"slug":"monitoring","title":"Monitoring, attribution and the kill switch","blurb":"A strategy that is live but unmonitored is a backtest with real money attached. You need to know, in minutes, whether it is doing what you think.","minutes":15,"url":"../../lessons/monitoring/"}]}]</script>
+<script src="../../assets/vendor/three.min.js"></script>
+<script src="../../assets/js/icons.js"></script>
+<script src="../../assets/js/stage3d.js"></script>
+<script src="../../assets/js/app.js"></script>
+</body>
+</html>

@@ -1,0 +1,151 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Trading_Dia — an interactive course on trading &amp; quant research</title>
+<meta name="description" content="An interactive course on trading, investment and quant research: build a market-data pipeline, a backtester, a matching engine and a risk layer from scratch — each idea is a live 3D diagram you step through.">
+<meta name="theme-color" content="#f4ebe0">
+<link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="assets/css/style.css">
+<script>try{var t=JSON.parse(localStorage.getItem('qdt:theme'));if(t==='dark'||t==='light')document.documentElement.dataset.theme=t;}catch(e){}</script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="topbar">
+  <button class="iconbtn menu-btn" id="menu-btn" aria-label="Open course menu" aria-expanded="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button>
+  <a class="brand" href="index.html"><svg class="brand__logo" viewBox="0 0 32 32" aria-hidden="true">
+  <path d="M16 10.6V15.4M8.2 19.4V15.4H23.8V18.6" fill="none" stroke="#1d1b18" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/>
+  <rect x="9" y="2.4" width="14" height="8.6" rx="2.6" fill="#fcd4ad" stroke="#1d1b18" stroke-width="2"/>
+  <rect x="2" y="19.4" width="12.4" height="9" rx="2.6" fill="#a9c5e8" stroke="#1d1b18" stroke-width="2"/>
+  <path d="M18 20.4V27.2A5.8 2.2 0 0 0 29.6 27.2V20.4Z" fill="#cbbae6" stroke="#1d1b18" stroke-width="1.6"/>
+  <ellipse cx="23.8" cy="20.4" rx="5.8" ry="2.2" fill="#ece4f6" stroke="#1d1b18" stroke-width="1.6"/>
+</svg><span class="brand__name">Trading<em>_dia</em></span></a>
+  <span class="brand__tag">interactive course</span>
+  <div class="topbar__spacer"></div>
+  <button class="searchbtn" id="search-btn" aria-label="Search lessons"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"><circle cx="10.5" cy="10.5" r="6.5"/><path d="M15.5 15.5L21 21"/></svg><span>Search lessons</span><kbd>/</kbd></button>
+  <button class="iconbtn" id="theme-btn" aria-label="Toggle theme"></button>
+</header>
+<div class="drawer-backdrop"></div>
+<main class="home" id="main">
+  <section class="hero">
+    <div class="hero__copy">
+      <span class="eyebrow">Trading · Investment · Quant research</span>
+      <h1>Learn the machine<br><em>behind the price.</em></h1>
+      <p>An interactive course that takes you from a limit order book to a live risk layer. Every idea is a 3D diagram you step through: build the data pipeline, the backtester, the matching engine and the portfolio — from scratch, with the code and the failure modes.</p>
+      <div class="hero__cta">
+        <a class="btn btn--primary" href="lessons/market-microstructure/">Start with the order book →</a>
+        <a class="btn" href="#curriculum">Browse all 18 lessons</a>
+      </div>
+      <div class="hero__stats">
+        <div class="hero__stat"><b>18</b><span>lessons</span></div>
+        <div class="hero__stat"><b>7</b><span>modules</span></div>
+        <div class="hero__stat"><b>5h</b><span>of reading</span></div>
+        <div class="hero__stat"><b>3D</b><span>live diagrams</span></div>
+      </div>
+    </div>
+    <div class="hero__stage" id="hero-stage">
+      <span class="hero__badge">the quant stack</span>
+      <span class="hero__scroll">drag to orbit · click a tile</span>
+    </div>
+  </section>
+
+  <div class="section-head" id="curriculum"><h2>The curriculum</h2><span>18 lessons · 7 modules · start anywhere</span></div>
+  <div class="mods"><div class="modcard">
+      <div class="modcard__head">
+        <span class="modcard__num">01</span>
+        <span class="modcard__dot" style="background:var(--sand-tile)"></span>
+        <span class="modcard__title">Foundations</span>
+        <span class="modcard__count">2</span>
+      </div>
+      <div class="modcard__list"><a href="lessons/market-microstructure/"><i>01</i><span>The order book is the market</span><em>15m</em></a><a href="lessons/market-data/"><i>02</i><span>Feeds, timestamps and the shape of data</span><em>14m</em></a></div>
+    </div><div class="modcard">
+      <div class="modcard__head">
+        <span class="modcard__num">02</span>
+        <span class="modcard__dot" style="background:var(--green-tile)"></span>
+        <span class="modcard__title">Data</span>
+        <span class="modcard__count">2</span>
+      </div>
+      <div class="modcard__list"><a href="lessons/tick-pipeline/"><i>01</i><span>Build a tick pipeline that survives</span><em>16m</em></a><a href="lessons/point-in-time/"><i>02</i><span>Point-in-time truth</span><em>15m</em></a></div>
+    </div><div class="modcard">
+      <div class="modcard__head">
+        <span class="modcard__num">03</span>
+        <span class="modcard__dot" style="background:var(--violet-tile)"></span>
+        <span class="modcard__title">Research</span>
+        <span class="modcard__count">3</span>
+      </div>
+      <div class="modcard__list"><a href="lessons/returns/"><i>01</i><span>Returns, noise and the statistics that matter</span><em>14m</em></a><a href="lessons/factors/"><i>02</i><span>Factors and the cross-section</span><em>17m</em></a><a href="lessons/overfitting/"><i>03</i><span>Overfitting, and how to not fool yourself</span><em>16m</em></a></div>
+    </div><div class="modcard">
+      <div class="modcard__head">
+        <span class="modcard__num">04</span>
+        <span class="modcard__dot" style="background:var(--orange-tile)"></span>
+        <span class="modcard__title">Backtesting</span>
+        <span class="modcard__count">3</span>
+      </div>
+      <div class="modcard__list"><a href="lessons/event-engine/"><i>01</i><span>An event-driven backtester from scratch</span><em>20m</em></a><a href="lessons/vector-backtest/"><i>02</i><span>Vectorised backtests, and when they are fine</span><em>13m</em></a><a href="lessons/costs/"><i>03</i><span>Costs, slippage and market impact</span><em>15m</em></a></div>
+    </div><div class="modcard">
+      <div class="modcard__head">
+        <span class="modcard__num">05</span>
+        <span class="modcard__dot" style="background:var(--blue-tile)"></span>
+        <span class="modcard__title">Execution</span>
+        <span class="modcard__count">3</span>
+      </div>
+      <div class="modcard__list"><a href="lessons/matching-engine/"><i>01</i><span>Build a matching engine</span><em>19m</em></a><a href="lessons/market-making/"><i>02</i><span>Market making and inventory risk</span><em>18m</em></a><a href="lessons/execution-algos/"><i>03</i><span>TWAP, VWAP and Almgren–Chriss</span><em>15m</em></a></div>
+    </div><div class="modcard">
+      <div class="modcard__head">
+        <span class="modcard__num">06</span>
+        <span class="modcard__dot" style="background:var(--rose-tile)"></span>
+        <span class="modcard__title">Risk</span>
+        <span class="modcard__count">3</span>
+      </div>
+      <div class="modcard__list"><a href="lessons/risk-metrics/"><i>01</i><span>VaR, CVaR and drawdown</span><em>15m</em></a><a href="lessons/portfolio/"><i>02</i><span>Markowitz, risk parity and Kelly</span><em>17m</em></a><a href="lessons/sizing/"><i>03</i><span>Position sizing and volatility targeting</span><em>13m</em></a></div>
+    </div><div class="modcard">
+      <div class="modcard__head">
+        <span class="modcard__num">07</span>
+        <span class="modcard__dot" style="background:var(--teal-tile)"></span>
+        <span class="modcard__title">Production</span>
+        <span class="modcard__count">2</span>
+      </div>
+      <div class="modcard__list"><a href="lessons/live/"><i>01</i><span>From backtest to live: OMS and EMS</span><em>18m</em></a><a href="lessons/monitoring/"><i>02</i><span>Monitoring, attribution and the kill switch</span><em>15m</em></a></div>
+    </div></div>
+
+  <div class="section-head"><h2>The loop</h2><span>the same five steps, at every scale</span></div>
+  <div class="path">
+    <div class="path__item"><b>01 · Research</b>Form a hypothesis, find a signal, measure the IC. Most of the work is not losing to yourself.</div>
+    <div class="path__item"><b>02 · Backtest</b>Simulate with a fill model, costs and a point-in-time universe. If it only works without costs, it does not work.</div>
+    <div class="path__item"><b>03 · Size</b>Convert conviction into exposure with volatility targeting and risk budgets. This is where survival is decided.</div>
+    <div class="path__item"><b>04 · Execute</b>Slice the order, cross the spread deliberately, and reconcile against the venue. The venue is always right.</div>
+    <div class="path__item"><b>05 · Monitor</b>Attribute the P&L, watch the latency tail, and keep a tested kill switch within one action.</div>
+  </div>
+
+  <div class="section-head"><h2>How to use this</h2><span>no build step, no account</span></div>
+  <div class="path">
+    <div class="path__item"><b>Step the diagram</b>Use ← → or the timeline. Hidden components appear only when you click their pulsing + hotspot.</div>
+    <div class="path__item"><b>Inspect any tile</b>Hover to lift it, click to open the notes — a short overview plus an in-depth explanation. Drag to orbit, scroll to zoom, and use the fit button to reset.</div>
+    <div class="path__item"><b>Read the code</b>Every lesson has a from-scratch implementation and a short excerpt from a real open-source project, with the source linked.</div>
+    <div class="path__item"><b>Do the exercise</b>Each lesson ends with three concrete tasks. The exercises are the course; the reading is the setup.</div>
+  </div>
+
+  <div class="home__foot">
+    <span>Trading_Dia · an interactive course</span>
+    <a href="lessons/market-microstructure/">Start here</a>
+    <span>Built with three.js · no tracking · progress stays in your browser</span>
+    <span>Not investment advice. Markets can go to zero.</span>
+  </div>
+</main>
+<div class="tip" id="tip"></div>
+<div class="sx" id="sx" hidden>
+  <div class="sx__dialog" role="dialog" aria-modal="true" aria-label="Search lessons">
+    <input class="sx__input" type="text" placeholder="Search lessons — order book, backtest, Kelly…" autocomplete="off">
+    <div class="sx__list"></div>
+    <div class="sx__foot"><span><kbd>↑</kbd><kbd>↓</kbd> navigate</span><span><kbd>enter</kbd> open</span><span><kbd>esc</kbd> close</span></div>
+  </div>
+</div>
+<script type="application/json" id="hero-scene">{"nodes":[{"id":"data","x":-3,"z":0,"color":"blue","glyph":"db","label":"Market data"},{"id":"features","x":-1,"z":0,"color":"green","glyph":"cpu","label":"Features"},{"id":"model","x":1,"z":0,"color":"violet","glyph":"target","label":"Alpha model"},{"id":"backtest","x":3,"z":0,"color":"orange","glyph":"chart","label":"Backtest"},{"id":"risk","x":3,"z":2,"color":"rose","glyph":"shield","label":"Risk"},{"id":"exec","x":1,"z":2,"color":"teal","glyph":"exchange","label":"Execution"},{"id":"book","x":-1,"z":2,"color":"sand","glyph":"layers","label":"Portfolio"},{"id":"monitor","x":-3,"z":2,"color":"olive","glyph":"pulse","label":"Monitor"}],"links":[{"from":"data","to":"features"},{"from":"features","to":"model"},{"from":"model","to":"backtest"},{"from":"backtest","to":"risk"},{"from":"risk","to":"exec"},{"from":"exec","to":"book"},{"from":"book","to":"monitor"},{"from":"monitor","to":"data"}],"steps":[]}</script>
+<script type="application/json" id="curriculum-data">[{"id":"foundations","num":"01","title":"Foundations","color":"sand","blurb":"What a market actually is.","lessons":[{"slug":"market-microstructure","title":"The order book is the market","blurb":"Prices are not numbers that arrive from nowhere. They are the last trade of a queue, and the queue is the thing you are really trading.","minutes":15,"url":"lessons/market-microstructure/"},{"slug":"market-data","title":"Feeds, timestamps and the shape of data","blurb":"A tick is not a row. It is an event with a venue, a sequence number, an event time and an ingest time — and confusing the last two is how look-ahead bias is born.","minutes":14,"url":"lessons/market-data/"}]},{"id":"data","num":"02","title":"Data","color":"green","blurb":"Turning a firehose into a dataset.","lessons":[{"slug":"tick-pipeline","title":"Build a tick pipeline that survives","blurb":"Capture, decode, normalise, partition, store, replay. The boring layer that decides whether every result in this course is real.","minutes":16,"url":"lessons/tick-pipeline/"},{"slug":"point-in-time","title":"Point-in-time truth","blurb":"The universe you trade is not the universe that exists today. Survivorship bias, restatements and ticker reuse will quietly inflate every result you produce.","minutes":15,"url":"lessons/point-in-time/"}]},{"id":"research","num":"03","title":"Research","color":"violet","blurb":"Statistics, factors, self-deception.","lessons":[{"slug":"returns","title":"Returns, noise and the statistics that matter","blurb":"Before you find alpha, learn to describe the noise. Most 'discoveries' are a t-statistic that was computed on the wrong denominator.","minutes":14,"url":"lessons/returns/"},{"slug":"factors","title":"Factors and the cross-section","blurb":"A factor is a return stream you can explain. The cross-section is where most equity alpha actually lives — and where most data-snooping happens.","minutes":17,"url":"lessons/factors/"},{"slug":"overfitting","title":"Overfitting, and how to not fool yourself","blurb":"The most expensive bug in quant research is not in the code. It is in the selection process that produced the strategy.","minutes":16,"url":"lessons/overfitting/"}]},{"id":"backtesting","num":"04","title":"Backtesting","color":"orange","blurb":"Engines, assumptions and costs.","lessons":[{"slug":"event-engine","title":"An event-driven backtester from scratch","blurb":"A clock, a queue, a portfolio and a fill model. Once you have written one, you can never again be impressed by a backtest you did not write.","minutes":20,"url":"lessons/event-engine/"},{"slug":"vector-backtest","title":"Vectorised backtests, and when they are fine","blurb":"Ten thousand times faster, and wrong in a way that is hard to see. Know the assumptions you are buying.","minutes":13,"url":"lessons/vector-backtest/"},{"slug":"costs","title":"Costs, slippage and market impact","blurb":"Alpha is what is left after the market charges you for the privilege of trading. Model the charge or you are modelling a fantasy.","minutes":15,"url":"lessons/costs/"}]},{"id":"execution","num":"05","title":"Execution","color":"blue","blurb":"Matching, making, slicing.","lessons":[{"slug":"matching-engine","title":"Build a matching engine","blurb":"Price–time priority, a few order types, and a loop that never stops. This is the heart of every exchange and every serious simulator.","minutes":19,"url":"lessons/matching-engine/"},{"slug":"market-making","title":"Market making and inventory risk","blurb":"You earn the spread for providing immediacy, and you pay for it in adverse selection. The job is to stay in business long enough for the spread to add up.","minutes":18,"url":"lessons/market-making/"},{"slug":"execution-algos","title":"TWAP, VWAP and Almgren–Chriss","blurb":"A parent order is a schedule, not a market order. How you slice it determines both your impact and your exposure.","minutes":15,"url":"lessons/execution-algos/"}]},{"id":"risk","num":"06","title":"Risk","color":"rose","blurb":"Sizing, tails and survival.","lessons":[{"slug":"risk-metrics","title":"VaR, CVaR and drawdown","blurb":"Risk is not volatility. It is the shape of the left tail, and the number that tells you how much you can lose before you are forced to stop.","minutes":15,"url":"lessons/risk-metrics/"},{"slug":"portfolio","title":"Markowitz, risk parity and Kelly","blurb":"Three ways to turn a set of return forecasts into weights — and one uncomfortable truth about estimation error.","minutes":17,"url":"lessons/portfolio/"},{"slug":"sizing","title":"Position sizing and volatility targeting","blurb":"The signal decides direction. The size decides whether you survive being wrong — and it is a bigger lever than the signal itself.","minutes":13,"url":"lessons/sizing/"}]},{"id":"production","num":"07","title":"Production","color":"teal","blurb":"Live money, monitors, kill switches.","lessons":[{"slug":"live","title":"From backtest to live: OMS and EMS","blurb":"A live system is a state machine with a network on the side. Orders duplicate, connections drop, and the exchange is the only source of truth.","minutes":18,"url":"lessons/live/"},{"slug":"monitoring","title":"Monitoring, attribution and the kill switch","blurb":"A strategy that is live but unmonitored is a backtest with real money attached. You need to know, in minutes, whether it is doing what you think.","minutes":15,"url":"lessons/monitoring/"}]}]</script>
+<script src="assets/vendor/three.min.js"></script>
+<script src="assets/js/icons.js"></script>
+<script src="assets/js/stage3d.js"></script>
+<script src="assets/js/app.js"></script>
+</body>
+</html>

@@ -1,0 +1,222 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Market making and inventory risk — Trading_Dia</title>
+<meta name="description" content="You earn the spread for providing immediacy, and you pay for it in adverse selection. The job is to stay in business long enough for the spread to add up.">
+<meta name="theme-color" content="#f4ebe0">
+<link rel="icon" href="../../assets/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../../assets/css/style.css">
+<script>try{var t=JSON.parse(localStorage.getItem('qdt:theme'));if(t==='dark'||t==='light')document.documentElement.dataset.theme=t;}catch(e){}</script>
+</head>
+<body data-lesson="market-making">
+<a class="skip" href="#main">Skip to content</a>
+<header class="topbar">
+  <button class="iconbtn menu-btn" id="menu-btn" aria-label="Open course menu" aria-expanded="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button>
+  <a class="brand" href="../../index.html"><svg class="brand__logo" viewBox="0 0 32 32" aria-hidden="true">
+  <path d="M16 10.6V15.4M8.2 19.4V15.4H23.8V18.6" fill="none" stroke="#1d1b18" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/>
+  <rect x="9" y="2.4" width="14" height="8.6" rx="2.6" fill="#fcd4ad" stroke="#1d1b18" stroke-width="2"/>
+  <rect x="2" y="19.4" width="12.4" height="9" rx="2.6" fill="#a9c5e8" stroke="#1d1b18" stroke-width="2"/>
+  <path d="M18 20.4V27.2A5.8 2.2 0 0 0 29.6 27.2V20.4Z" fill="#cbbae6" stroke="#1d1b18" stroke-width="1.6"/>
+  <ellipse cx="23.8" cy="20.4" rx="5.8" ry="2.2" fill="#ece4f6" stroke="#1d1b18" stroke-width="1.6"/>
+</svg><span class="brand__name">Trading<em>_dia</em></span></a>
+  <span class="brand__tag">interactive course</span>
+  <div class="topbar__spacer"></div>
+  <button class="searchbtn" id="search-btn" aria-label="Search lessons"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"><circle cx="10.5" cy="10.5" r="6.5"/><path d="M15.5 15.5L21 21"/></svg><span>Search lessons</span><kbd>/</kbd></button>
+  <button class="iconbtn" id="theme-btn" aria-label="Toggle theme"></button>
+</header>
+<div class="drawer-backdrop"></div>
+<div class="shell">
+  <aside class="sidebar" id="sidebar">
+  <div class="tree-root">The quant stack<span class="tree-root__meta">18 lessons</span></div>
+  <nav class="course" aria-label="Course"><div class="chapter" data-open="false">
+      <button class="chapter__head" type="button" aria-expanded="false">
+        <span class="chapter__num">01</span>
+        <span class="chapter__dot" style="background:var(--sand-tile)"></span>
+        <span class="chapter__title">Foundations</span>
+        <span class="chapter__count">2</span>
+        <svg class="chapter__chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M6 9l6 6 6-6"/></svg>
+      </button>
+      <div class="chapter__lessons"><a class="lesson-link" data-slug="market-microstructure" href="../../lessons/market-microstructure/"><span class="lesson-link__mark">✓</span><span class="lesson-link__text">The order book is the market</span></a><a class="lesson-link" data-slug="market-data" href="../../lessons/market-data/"><span class="lesson-link__mark">✓</span><span class="lesson-link__text">Feeds, timestamps and the shape of data</span></a></div>
+    </div><div class="chapter" data-open="false">
+      <button class="chapter__head" type="button" aria-expanded="false">
+        <span class="chapter__num">02</span>
+        <span class="chapter__dot" style="background:var(--green-tile)"></span>
+        <span class="chapter__title">Data</span>
+        <span class="chapter__count">2</span>
+        <svg class="chapter__chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M6 9l6 6 6-6"/></svg>
+      </button>
+      <div class="chapter__lessons"><a class="lesson-link" data-slug="tick-pipeline" href="../../lessons/tick-pipeline/"><span class="lesson-link__mark">✓</span><span class="lesson-link__text">Build a tick pipeline that survives</span></a><a class="lesson-link" data-slug="point-in-time" href="../../lessons/point-in-time/"><span class="lesson-link__mark">✓</span><span class="lesson-link__text">Point-in-time truth</span></a></div>
+    </div><div class="chapter" data-open="false">
+      <button class="chapter__head" type="button" aria-expanded="false">
+        <span class="chapter__num">03</span>
+        <span class="chapter__dot" style="background:var(--violet-tile)"></span>
+        <span class="chapter__title">Research</span>
+        <span class="chapter__count">3</span>
+        <svg class="chapter__chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M6 9l6 6 6-6"/></svg>
+      </button>
+      <div class="chapter__lessons"><a class="lesson-link" data-slug="returns" href="../../lessons/returns/"><span class="lesson-link__mark">✓</span><span class="lesson-link__text">Returns, noise and the statistics that matter</span></a><a class="lesson-link" data-slug="factors" href="../../lessons/factors/"><span class="lesson-link__mark">✓</span><span class="lesson-link__text">Factors and the cross-section</span></a><a class="lesson-link" data-slug="overfitting" href="../../lessons/overfitting/"><span class="lesson-link__mark">✓</span><span class="lesson-link__text">Overfitting, and how to not fool yourself</span></a></div>
+    </div><div class="chapter" data-open="false">
+      <button class="chapter__head" type="button" aria-expanded="false">
+        <span class="chapter__num">04</span>
+        <span class="chapter__dot" style="background:var(--orange-tile)"></span>
+        <span class="chapter__title">Backtesting</span>
+        <span class="chapter__count">3</span>
+        <svg class="chapter__chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M6 9l6 6 6-6"/></svg>
+      </button>
+      <div class="chapter__lessons"><a class="lesson-link" data-slug="event-engine" href="../../lessons/event-engine/"><span class="lesson-link__mark">✓</span><span class="lesson-link__text">An event-driven backtester from scratch</span></a><a class="lesson-link" data-slug="vector-backtest" href="../../lessons/vector-backtest/"><span class="lesson-link__mark">✓</span><span class="lesson-link__text">Vectorised backtests, and when they are fine</span></a><a class="lesson-link" data-slug="costs" href="../../lessons/costs/"><span class="lesson-link__mark">✓</span><span class="lesson-link__text">Costs, slippage and market impact</span></a></div>
+    </div><div class="chapter" data-open="true">
+      <button class="chapter__head" type="button" aria-expanded="true">
+        <span class="chapter__num">05</span>
+        <span class="chapter__dot" style="background:var(--blue-tile)"></span>
+        <span class="chapter__title">Execution</span>
+        <span class="chapter__count">3</span>
+        <svg class="chapter__chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M6 9l6 6 6-6"/></svg>
+      </button>
+      <div class="chapter__lessons"><a class="lesson-link" data-slug="matching-engine" href="../../lessons/matching-engine/"><span class="lesson-link__mark">✓</span><span class="lesson-link__text">Build a matching engine</span></a><a class="lesson-link" data-slug="market-making" href="../../lessons/market-making/" aria-current="page"><span class="lesson-link__mark">✓</span><span class="lesson-link__text">Market making and inventory risk</span></a><a class="lesson-link" data-slug="execution-algos" href="../../lessons/execution-algos/"><span class="lesson-link__mark">✓</span><span class="lesson-link__text">TWAP, VWAP and Almgren–Chriss</span></a></div>
+    </div><div class="chapter" data-open="false">
+      <button class="chapter__head" type="button" aria-expanded="false">
+        <span class="chapter__num">06</span>
+        <span class="chapter__dot" style="background:var(--rose-tile)"></span>
+        <span class="chapter__title">Risk</span>
+        <span class="chapter__count">3</span>
+        <svg class="chapter__chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M6 9l6 6 6-6"/></svg>
+      </button>
+      <div class="chapter__lessons"><a class="lesson-link" data-slug="risk-metrics" href="../../lessons/risk-metrics/"><span class="lesson-link__mark">✓</span><span class="lesson-link__text">VaR, CVaR and drawdown</span></a><a class="lesson-link" data-slug="portfolio" href="../../lessons/portfolio/"><span class="lesson-link__mark">✓</span><span class="lesson-link__text">Markowitz, risk parity and Kelly</span></a><a class="lesson-link" data-slug="sizing" href="../../lessons/sizing/"><span class="lesson-link__mark">✓</span><span class="lesson-link__text">Position sizing and volatility targeting</span></a></div>
+    </div><div class="chapter" data-open="false">
+      <button class="chapter__head" type="button" aria-expanded="false">
+        <span class="chapter__num">07</span>
+        <span class="chapter__dot" style="background:var(--teal-tile)"></span>
+        <span class="chapter__title">Production</span>
+        <span class="chapter__count">2</span>
+        <svg class="chapter__chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M6 9l6 6 6-6"/></svg>
+      </button>
+      <div class="chapter__lessons"><a class="lesson-link" data-slug="live" href="../../lessons/live/"><span class="lesson-link__mark">✓</span><span class="lesson-link__text">From backtest to live: OMS and EMS</span></a><a class="lesson-link" data-slug="monitoring" href="../../lessons/monitoring/"><span class="lesson-link__mark">✓</span><span class="lesson-link__text">Monitoring, attribution and the kill switch</span></a></div>
+    </div></nav>
+  <div class="sidebar__foot">
+    18 lessons · 7 modules · 5h of reading.<br>
+    Progress is saved in your browser. <a href="../../index.html">Course map</a>.
+  </div>
+</aside>
+  <main class="main" id="main">
+    <article class="lesson">
+      <header class="lesson-head">
+        <div class="lesson-head__row">
+          <span class="eyebrow">05 · Execution</span>
+          <span class="pill">02 / 03</span>
+          <span class="pill">18 min</span>
+          <span class="pill">market making</span><span class="pill">Avellaneda-Stoikov</span><span class="pill">inventory</span><span class="pill">adverse selection</span>
+        </div>
+        <h1 class="lesson-title">Market making and inventory risk</h1>
+        <p class="lesson-sub">You earn the spread for providing immediacy, and you pay for it in adverse selection. The job is to stay in business long enough for the spread to add up.</p>
+        <div class="lesson-meta">
+          <span><strong>7</strong> interactive steps</span>
+          <span><strong>7</strong> components</span>
+          <span>click any tile for notes + depth</span>
+        </div>
+      </header>
+
+      <section class="stage-card" aria-label="Interactive diagram">
+        <div class="stage" id="stage">
+          <div class="stage__hud">
+            <div class="stage__caption"></div>
+            <div class="stage__tools">
+              <button class="tool" id="tool-rotl" type="button" aria-label="Rotate left"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"><path d="M4 12a8 8 0 1 0 3-6.2"/><path d="M4 4v5h5"/></svg></button>
+              <button class="tool" id="tool-rotr" type="button" aria-label="Rotate right"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"><path d="M20 12a8 8 0 1 1-3-6.2"/><path d="M20 4v5h-5"/></svg></button>
+              <button class="tool" id="tool-fit" type="button" aria-label="Reset view"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/></svg></button>
+            </div>
+          </div>
+          <div class="stage__legend"></div>
+          <div class="stage__hint">drag to orbit · scroll to zoom · click a tile</div>
+          <div class="inspector" id="inspector" hidden>
+            <div class="inspector__top"><span class="inspector__dot"></span><span class="inspector__title"></span><button class="inspector__close" type="button" aria-label="Close">×</button></div>
+            <div class="inspector__body"></div>
+          </div>
+        </div>
+        <div class="timeline" id="timeline">
+          <div class="timeline__head"><span class="eyebrow">Walkthrough</span><span class="timeline__count" id="step-count">1 / 7</span></div>
+          <div class="timeline__track"><div class="timeline__rail"></div><div class="timeline__fill"></div></div>
+        </div>
+        <div class="stage-foot">
+          <button class="btn btn--ghost" id="prev-step" type="button">← Back</button>
+          <button class="btn btn--primary" id="next-step" type="button"><span id="next-label">Next step</span> →</button>
+          <span class="stage-foot__spacer"></span>
+          <span class="stage-foot__note">hidden tiles appear only when you click +</span>
+        </div>
+      </section>
+
+      <div class="prose"><section id="idea"><h2><span class="h2num">01</span>The idea</h2><p>A market maker posts a bid and an ask and earns the spread when both fill. The risk is <strong>adverse selection</strong>: the other side knows something you do not, and fills you exactly when the price is about to move against you.</p><p>The classic model is <strong>Avellaneda–Stoikov</strong>. You have an inventory q, a risk aversion gamma, a volatility sigma and a time horizon T. The <strong>reservation price</strong> shifts away from your inventory: if you are long, you quote lower to encourage selling. The optimal spread widens with volatility and shrinks with time.</p><p>The two quotes are r ± (gamma <em> sigma^2 </em> (T - t) + (2/gamma) * log(1 + gamma/k)). The first term is compensation for risk; the second is the spread you need to overcome order flow.</p><p>In practice the model is a starting point, not an answer. Real market making adds queue position, latency, toxicity detection, and hard inventory limits. The limits are not optional: they are what turns a negative-expectancy day into a survivable one.</p></section>
+<section id="scratch"><h2><span class="h2num">02</span>Build it from scratch</h2><div class="code">
+  <div class="code__bar"><span class="lang">python</span><span class="src">mm.py</span><button class="code__copy" type="button">copy</button></div>
+  <pre><code><span class="tok-k">import</span> numpy <span class="tok-k">as</span> np
+
+<span class="tok-k">def</span> avellaneda_stoikov(mid, sigma, T, t, q, gamma=<span class="tok-n">0.1</span>, k=<span class="tok-n">1.5</span>):
+    <span class="tok-s">""</span><span class="tok-s">"Reservation price and optimal spread (Avellaneda &amp; Stoikov 2008)."</span><span class="tok-s">""</span>
+    tau = max(T - t, 1e-<span class="tok-n">9</span>)
+    r = mid - q * gamma * sigma ** <span class="tok-n">2</span> * tau
+    spread = gamma * sigma ** <span class="tok-n">2</span> * tau + (<span class="tok-n">2</span> / gamma) * np.log(<span class="tok-n">1</span> + gamma / k)
+    <span class="tok-k">return</span> r - spread / <span class="tok-n">2</span>, r + spread / <span class="tok-n">2</span>
+
+<span class="tok-k">def</span> simulate(sigma=<span class="tok-n">0.01</span>, dt=<span class="tok-n">1</span> / <span class="tok-n">252</span>, T=<span class="tok-n">1.0</span>, q=<span class="tok-n">0</span>, gamma=<span class="tok-n">0.1</span>, k=<span class="tok-n">1.5</span>,
+             n=<span class="tok-n">2000</span>, seed=<span class="tok-n">0</span>):
+    rng = np.random.default_rng(seed)
+    mid = <span class="tok-n">100.0</span>
+    cash, inventory, pnl = <span class="tok-n">0.0</span>, <span class="tok-n">0</span>, []
+    <span class="tok-k">for</span> i <span class="tok-k">in</span> range(n):
+        t = i * dt
+        bid, ask = avellaneda_stoikov(mid, sigma, T, t, inventory, gamma, k)
+        mid *= np.exp(rng.normal(-<span class="tok-n">0.5</span> * sigma ** <span class="tok-n">2</span> * dt, sigma * np.sqrt(dt)))
+        <span class="tok-c"># naive fill model: price crosses the quote</span>
+        <span class="tok-k">if</span> rng.random() &lt; <span class="tok-n">0.5</span> <span class="tok-k">and</span> mid &lt;= bid:
+            inventory += <span class="tok-n">1</span>; cash -= bid
+        <span class="tok-k">elif</span> rng.random() &lt; <span class="tok-n">0.5</span> <span class="tok-k">and</span> mid &gt;= ask:
+            inventory -= <span class="tok-n">1</span>; cash += ask
+        pnl.append(cash + inventory * mid)
+    <span class="tok-k">return</span> np.array(pnl)
+
+<span class="tok-k">if</span> __name__ == <span class="tok-s">"__main__"</span>:
+    pnl = simulate()
+    print(<span class="tok-s">"final pnl"</span>, round(pnl[-<span class="tok-n">1</span>], <span class="tok-n">2</span>), <span class="tok-s">"max dd"</span>, round(pnl.max() - pnl.min(), <span class="tok-n">2</span>))</code></pre>
+</div><ul><li>The reservation price <code>r = mid - q <em> gamma </em> sigma^2 * tau</code> is the whole idea: inventory is a cost, and the quote compensates for it.</li><li>The fill model here is deliberately naive (price crosses the quote). Real fill probability depends on queue position — see the microstructure lesson.</li><li>Run it with <code>gamma</code> too low and the inventory explodes; too high and the spread is so wide you never trade. That trade-off is the job.</li></ul></section>
+<section id="field"><h2><span class="h2num">03</span>From the field</h2><p class="lede">From <strong>hftbacktest market-making examples</strong> — <a href="https://github.com/nkaz001/hftbacktest" target="_blank" rel="noopener">Queue-aware market making</a>.</p><div class="code">
+  <div class="code__bar"><span class="lang">text</span><span class="src">hftbacktest market-making examples</span><button class="code__copy" type="button">copy</button></div>
+  <pre><code><span class="tok-c"># In a queue-aware simulator the MM must model:</span>
+<span class="tok-c"># - queue position at each price</span>
+<span class="tok-c"># - cancellation/replacement latency</span>
+<span class="tok-c"># - markout P&amp;L per fill (1s, 10s, 60s)</span>
+<span class="tok-c"># The Avellaneda-Stoikov quotes are the starting point;</span>
+<span class="tok-c"># the queue model decides whether they actually fill.</span></code></pre>
+</div><ul><li>hftbacktest ships market-making examples that model the book, so the fill probability is emergent rather than assumed.</li><li>Markout P&amp;L is the standard diagnostic: if your fills are profitable at 1s but negative at 60s, you are being run over.</li></ul></section>
+<section id="pitfalls"><h2><span class="h2num">04</span>Where it goes wrong</h2><div class="callout callout--warn"><span class="callout__icon">!</span><div class="callout__body"><p><strong>Assuming symmetric fills.</strong> They are not; informed flow is one-sided.</p></div></div><div class="callout callout--warn"><span class="callout__icon">!</span><div class="callout__body"><p><strong>No inventory limit.</strong> One trending day can end the strategy.</p></div></div><div class="callout callout--warn"><span class="callout__icon">!</span><div class="callout__body"><p><strong>Ignoring latency.</strong> A quote that is 5 ms stale is a free option for someone else.</p></div></div></section>
+<section id="exercise"><h2><span class="h2num">05</span>Do the work</h2><div class="exercise"><div class="exercise__title"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"><path d="M5 21V4M5 4h11l-2 4 2 4H5"/></svg>Try it</div><ol><li>Sweep <code>gamma</code> from 0.01 to 1.0 and plot final P&amp;L and max inventory.</li><li>Add a markout table (1s, 10s, 60s) per fill and identify the toxic counterparties.</li><li>Add a hard inventory cap of ±50 and an auto-unwind that crosses the spread.</li></ol></div></section>
+<section id="deeper"><h2><span class="h2num">06</span>Go deeper</h2><p>Twelve minutes of reading is a start. These are the sources worth your next hour.</p><div class="deeper"><a href="https://www.tandfonline.com/doi/abs/10.1080/14697680802404928" target="_blank" rel="noopener"><b>Avellaneda &amp; Stoikov (2008) ↗</b><span>Quantitative Finance · the original model</span></a><a href="https://github.com/nkaz001/hftbacktest" target="_blank" rel="noopener"><b>hftbacktest ↗</b><span>nkaz001 · queue-aware MM</span></a><a href="https://www.goodreads.com/book/show/1000353.Trading_and_Exchanges" target="_blank" rel="noopener"><b>Trading and Exchanges ↗</b><span>Larry Harris · who you are trading against</span></a></div></section></div>
+
+      <nav class="lesson-nav" aria-label="Lesson navigation">
+        <a href="../../lessons/matching-engine/"><small>← Previous</small><b>Build a matching engine</b></a>
+        <a class="next" href="../../lessons/execution-algos/"><small>Next →</small><b>TWAP, VWAP and Almgren–Chriss</b></a>
+      </nav>
+    </article>
+  </main>
+  <aside class="rail">
+    <div class="rail__block"><div class="rail__title">Walkthrough</div><div class="rail__steps" id="rail-steps"></div></div>
+    <div class="rail__block"><div class="rail__title">On this page</div><nav class="rail__toc"><a href="#idea">The idea</a><a href="#scratch">Build it from scratch</a><a href="#field">From the field</a><a href="#pitfalls">Where it goes wrong</a><a href="#exercise">Do the work</a><a href="#deeper">Go deeper</a></nav></div>
+    <div class="rail__block"><div class="rail__note">Every diagram is live 3D. Drag to orbit, scroll to zoom, click a tile for the overview and the in-depth notes. Use ← → to step.</div></div>
+  </aside>
+</div>
+<div class="tip" id="tip"></div>
+<div class="sx" id="sx" hidden>
+  <div class="sx__dialog" role="dialog" aria-modal="true" aria-label="Search lessons">
+    <input class="sx__input" type="text" placeholder="Search lessons — order book, backtest, Kelly…" autocomplete="off">
+    <div class="sx__list"></div>
+    <div class="sx__foot"><span><kbd>↑</kbd><kbd>↓</kbd> navigate</span><span><kbd>enter</kbd> open</span><span><kbd>esc</kbd> close</span></div>
+  </div>
+</div>
+<script type="application/json" id="scene-data">{"nodes":[{"id":"mid","x":-2,"z":0,"color":"blue","glyph":"chart","label":"Mid price","info":{"title":"Mid price","body":["The reference. Your quotes are centred on it, then skewed by inventory."],"detail":["The mid is the reference for every quote; get the anchor wrong and the spread is just a donation.","Quotes are centred on the mid and then skewed by inventory and expected short-horizon drift."]}},{"id":"quotes","x":-1,"z":0,"color":"green","glyph":"exchange","label":"Two-sided quote","hidden":true,"info":{"title":"Two-sided quote","body":["Bid and ask around the reservation price. The distance between them is your compensation."],"detail":["A two-sided quote sells immediacy and buys inventory risk.","The distance between bid and ask is the compensation for adverse selection and for carrying the position."]}},{"id":"fills","x":0,"z":0,"color":"violet","glyph":"check","label":"Fills","info":{"title":"Fills","body":["Each fill changes inventory. The distribution of fills is not symmetric: toxic flow arrives in bursts."],"detail":["Fills are both revenue and risk, and they arrive asymmetrically.","Toxic flow fills you in bursts; markout P&L over 1s, 10s and 60s reveals which counterparties are informed."]}},{"id":"inv","x":1,"z":0,"color":"orange","glyph":"box","label":"Inventory","hidden":true,"info":{"title":"Inventory","body":["The position you are carrying. Risk grows with its absolute value; the quote must respond."],"detail":["Inventory is the state variable: its sign and size determine the next quote.","Risk grows with absolute inventory, so the reservation price must move against the position."]}},{"id":"skew","x":2,"z":0,"color":"teal","glyph":"scale","label":"Skew","info":{"title":"Skew","body":["Long inventory: lower both quotes. Short inventory: raise them. The skew is the control loop."],"detail":["Long inventory: lower both quotes to encourage selling. Short inventory: raise them.","The skew is the control loop that keeps inventory mean-reverting instead of trending to a limit."]}},{"id":"tox","x":0,"z":2,"color":"rose","glyph":"alert","label":"Toxic flow","hidden":true,"info":{"title":"Toxic flow","body":["Informed traders who fill you and immediately move the price. Detect it by short-horizon markout."],"detail":["Toxic flow is informed trading that fills your quote and immediately moves the price.","Detect it with short-horizon markouts; if fills are profitable at 1s but negative at 60s, you are being run over."]}},{"id":"limits","x":0,"z":-2,"color":"sand","glyph":"shield","label":"Risk limits","hidden":true,"info":{"title":"Risk limits","body":["Hard inventory caps and auto-unwind. The difference between a bad week and a fund that no longer exists."],"detail":["Hard inventory caps and auto-unwind are not risk-management theatre.","They are the reason a bad week stays a bad week instead of becoming a fund that no longer exists."]}}],"links":[{"from":"mid","to":"quotes"},{"from":"quotes","to":"fills"},{"from":"fills","to":"inv"},{"from":"inv","to":"skew"},{"from":"skew","to":"quotes"},{"from":"tox","to":"fills"},{"from":"limits","to":"inv"}],"steps":[{"title":"Reference","caption":"Every quote is anchored to a mid. Get the anchor wrong and the spread is just a donation.","focus":["mid"]},{"title":"Quote both sides","caption":"Two prices, one spread. You are selling immediacy and buying inventory risk.","focus":["quotes"],"reveal":["quotes"]},{"title":"Get filled","caption":"Fills are the revenue and the risk. They arrive asymmetrically, and the asymmetry is information.","focus":["fills"]},{"title":"Carry inventory","caption":"Inventory is the state variable. Its sign and size determine your next quote.","focus":["inv"],"reveal":["inv"]},{"title":"Skew the quote","caption":"Long: quote lower. Short: quote higher. The reservation price is the control law.","focus":["skew"]},{"title":"Toxic flow","caption":"Some counterparties know more than you. Markout your fills over 1s/10s/60s and you will see who they are.","focus":["tox"],"reveal":["tox"]},{"title":"Hard limits","caption":"Inventory caps and auto-unwind are not risk management theatre. They are the reason you are still trading next month.","focus":["limits"],"reveal":["limits"]}]}</script>
+<script type="application/json" id="curriculum-data">[{"id":"foundations","num":"01","title":"Foundations","color":"sand","blurb":"What a market actually is.","lessons":[{"slug":"market-microstructure","title":"The order book is the market","blurb":"Prices are not numbers that arrive from nowhere. They are the last trade of a queue, and the queue is the thing you are really trading.","minutes":15,"url":"../../lessons/market-microstructure/"},{"slug":"market-data","title":"Feeds, timestamps and the shape of data","blurb":"A tick is not a row. It is an event with a venue, a sequence number, an event time and an ingest time — and confusing the last two is how look-ahead bias is born.","minutes":14,"url":"../../lessons/market-data/"}]},{"id":"data","num":"02","title":"Data","color":"green","blurb":"Turning a firehose into a dataset.","lessons":[{"slug":"tick-pipeline","title":"Build a tick pipeline that survives","blurb":"Capture, decode, normalise, partition, store, replay. The boring layer that decides whether every result in this course is real.","minutes":16,"url":"../../lessons/tick-pipeline/"},{"slug":"point-in-time","title":"Point-in-time truth","blurb":"The universe you trade is not the universe that exists today. Survivorship bias, restatements and ticker reuse will quietly inflate every result you produce.","minutes":15,"url":"../../lessons/point-in-time/"}]},{"id":"research","num":"03","title":"Research","color":"violet","blurb":"Statistics, factors, self-deception.","lessons":[{"slug":"returns","title":"Returns, noise and the statistics that matter","blurb":"Before you find alpha, learn to describe the noise. Most 'discoveries' are a t-statistic that was computed on the wrong denominator.","minutes":14,"url":"../../lessons/returns/"},{"slug":"factors","title":"Factors and the cross-section","blurb":"A factor is a return stream you can explain. The cross-section is where most equity alpha actually lives — and where most data-snooping happens.","minutes":17,"url":"../../lessons/factors/"},{"slug":"overfitting","title":"Overfitting, and how to not fool yourself","blurb":"The most expensive bug in quant research is not in the code. It is in the selection process that produced the strategy.","minutes":16,"url":"../../lessons/overfitting/"}]},{"id":"backtesting","num":"04","title":"Backtesting","color":"orange","blurb":"Engines, assumptions and costs.","lessons":[{"slug":"event-engine","title":"An event-driven backtester from scratch","blurb":"A clock, a queue, a portfolio and a fill model. Once you have written one, you can never again be impressed by a backtest you did not write.","minutes":20,"url":"../../lessons/event-engine/"},{"slug":"vector-backtest","title":"Vectorised backtests, and when they are fine","blurb":"Ten thousand times faster, and wrong in a way that is hard to see. Know the assumptions you are buying.","minutes":13,"url":"../../lessons/vector-backtest/"},{"slug":"costs","title":"Costs, slippage and market impact","blurb":"Alpha is what is left after the market charges you for the privilege of trading. Model the charge or you are modelling a fantasy.","minutes":15,"url":"../../lessons/costs/"}]},{"id":"execution","num":"05","title":"Execution","color":"blue","blurb":"Matching, making, slicing.","lessons":[{"slug":"matching-engine","title":"Build a matching engine","blurb":"Price–time priority, a few order types, and a loop that never stops. This is the heart of every exchange and every serious simulator.","minutes":19,"url":"../../lessons/matching-engine/"},{"slug":"market-making","title":"Market making and inventory risk","blurb":"You earn the spread for providing immediacy, and you pay for it in adverse selection. The job is to stay in business long enough for the spread to add up.","minutes":18,"url":"../../lessons/market-making/"},{"slug":"execution-algos","title":"TWAP, VWAP and Almgren–Chriss","blurb":"A parent order is a schedule, not a market order. How you slice it determines both your impact and your exposure.","minutes":15,"url":"../../lessons/execution-algos/"}]},{"id":"risk","num":"06","title":"Risk","color":"rose","blurb":"Sizing, tails and survival.","lessons":[{"slug":"risk-metrics","title":"VaR, CVaR and drawdown","blurb":"Risk is not volatility. It is the shape of the left tail, and the number that tells you how much you can lose before you are forced to stop.","minutes":15,"url":"../../lessons/risk-metrics/"},{"slug":"portfolio","title":"Markowitz, risk parity and Kelly","blurb":"Three ways to turn a set of return forecasts into weights — and one uncomfortable truth about estimation error.","minutes":17,"url":"../../lessons/portfolio/"},{"slug":"sizing","title":"Position sizing and volatility targeting","blurb":"The signal decides direction. The size decides whether you survive being wrong — and it is a bigger lever than the signal itself.","minutes":13,"url":"../../lessons/sizing/"}]},{"id":"production","num":"07","title":"Production","color":"teal","blurb":"Live money, monitors, kill switches.","lessons":[{"slug":"live","title":"From backtest to live: OMS and EMS","blurb":"A live system is a state machine with a network on the side. Orders duplicate, connections drop, and the exchange is the only source of truth.","minutes":18,"url":"../../lessons/live/"},{"slug":"monitoring","title":"Monitoring, attribution and the kill switch","blurb":"A strategy that is live but unmonitored is a backtest with real money attached. You need to know, in minutes, whether it is doing what you think.","minutes":15,"url":"../../lessons/monitoring/"}]}]</script>
+<script src="../../assets/vendor/three.min.js"></script>
+<script src="../../assets/js/icons.js"></script>
+<script src="../../assets/js/stage3d.js"></script>
+<script src="../../assets/js/app.js"></script>
+</body>
+</html>

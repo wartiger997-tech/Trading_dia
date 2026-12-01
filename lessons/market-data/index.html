@@ -1,0 +1,240 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Feeds, timestamps and the shape of data — Trading_Dia</title>
+<meta name="description" content="A tick is not a row. It is an event with a venue, a sequence number, an event time and an ingest time — and confusing the last two is how look-ahead bias is born.">
+<meta name="theme-color" content="#f4ebe0">
+<link rel="icon" href="../../assets/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../../assets/css/style.css">
+<script>try{var t=JSON.parse(localStorage.getItem('qdt:theme'));if(t==='dark'||t==='light')document.documentElement.dataset.theme=t;}catch(e){}</script>
+</head>
+<body data-lesson="market-data">
+<a class="skip" href="#main">Skip to content</a>
+<header class="topbar">
+  <button class="iconbtn menu-btn" id="menu-btn" aria-label="Open course menu" aria-expanded="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button>
+  <a class="brand" href="../../index.html"><svg class="brand__logo" viewBox="0 0 32 32" aria-hidden="true">
+  <path d="M16 10.6V15.4M8.2 19.4V15.4H23.8V18.6" fill="none" stroke="#1d1b18" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/>
+  <rect x="9" y="2.4" width="14" height="8.6" rx="2.6" fill="#fcd4ad" stroke="#1d1b18" stroke-width="2"/>
+  <rect x="2" y="19.4" width="12.4" height="9" rx="2.6" fill="#a9c5e8" stroke="#1d1b18" stroke-width="2"/>
+  <path d="M18 20.4V27.2A5.8 2.2 0 0 0 29.6 27.2V20.4Z" fill="#cbbae6" stroke="#1d1b18" stroke-width="1.6"/>
+  <ellipse cx="23.8" cy="20.4" rx="5.8" ry="2.2" fill="#ece4f6" stroke="#1d1b18" stroke-width="1.6"/>
+</svg><span class="brand__name">Trading<em>_dia</em></span></a>
+  <span class="brand__tag">interactive course</span>
+  <div class="topbar__spacer"></div>
+  <button class="searchbtn" id="search-btn" aria-label="Search lessons"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"><circle cx="10.5" cy="10.5" r="6.5"/><path d="M15.5 15.5L21 21"/></svg><span>Search lessons</span><kbd>/</kbd></button>
+  <button class="iconbtn" id="theme-btn" aria-label="Toggle theme"></button>
+</header>
+<div class="drawer-backdrop"></div>
+<div class="shell">
+  <aside class="sidebar" id="sidebar">
+  <div class="tree-root">The quant stack<span class="tree-root__meta">18 lessons</span></div>
+  <nav class="course" aria-label="Course"><div class="chapter" data-open="true">
+      <button class="chapter__head" type="button" aria-expanded="true">
+        <span class="chapter__num">01</span>
+        <span class="chapter__dot" style="background:var(--sand-tile)"></span>
+        <span class="chapter__title">Foundations</span>
+        <span class="chapter__count">2</span>
+        <svg class="chapter__chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M6 9l6 6 6-6"/></svg>
+      </button>
+      <div class="chapter__lessons"><a class="lesson-link" data-slug="market-microstructure" href="../../lessons/market-microstructure/"><span class="lesson-link__mark">✓</span><span class="lesson-link__text">The order book is the market</span></a><a class="lesson-link" data-slug="market-data" href="../../lessons/market-data/" aria-current="page"><span class="lesson-link__mark">✓</span><span class="lesson-link__text">Feeds, timestamps and the shape of data</span></a></div>
+    </div><div class="chapter" data-open="false">
+      <button class="chapter__head" type="button" aria-expanded="false">
+        <span class="chapter__num">02</span>
+        <span class="chapter__dot" style="background:var(--green-tile)"></span>
+        <span class="chapter__title">Data</span>
+        <span class="chapter__count">2</span>
+        <svg class="chapter__chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M6 9l6 6 6-6"/></svg>
+      </button>
+      <div class="chapter__lessons"><a class="lesson-link" data-slug="tick-pipeline" href="../../lessons/tick-pipeline/"><span class="lesson-link__mark">✓</span><span class="lesson-link__text">Build a tick pipeline that survives</span></a><a class="lesson-link" data-slug="point-in-time" href="../../lessons/point-in-time/"><span class="lesson-link__mark">✓</span><span class="lesson-link__text">Point-in-time truth</span></a></div>
+    </div><div class="chapter" data-open="false">
+      <button class="chapter__head" type="button" aria-expanded="false">
+        <span class="chapter__num">03</span>
+        <span class="chapter__dot" style="background:var(--violet-tile)"></span>
+        <span class="chapter__title">Research</span>
+        <span class="chapter__count">3</span>
+        <svg class="chapter__chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M6 9l6 6 6-6"/></svg>
+      </button>
+      <div class="chapter__lessons"><a class="lesson-link" data-slug="returns" href="../../lessons/returns/"><span class="lesson-link__mark">✓</span><span class="lesson-link__text">Returns, noise and the statistics that matter</span></a><a class="lesson-link" data-slug="factors" href="../../lessons/factors/"><span class="lesson-link__mark">✓</span><span class="lesson-link__text">Factors and the cross-section</span></a><a class="lesson-link" data-slug="overfitting" href="../../lessons/overfitting/"><span class="lesson-link__mark">✓</span><span class="lesson-link__text">Overfitting, and how to not fool yourself</span></a></div>
+    </div><div class="chapter" data-open="false">
+      <button class="chapter__head" type="button" aria-expanded="false">
+        <span class="chapter__num">04</span>
+        <span class="chapter__dot" style="background:var(--orange-tile)"></span>
+        <span class="chapter__title">Backtesting</span>
+        <span class="chapter__count">3</span>
+        <svg class="chapter__chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M6 9l6 6 6-6"/></svg>
+      </button>
+      <div class="chapter__lessons"><a class="lesson-link" data-slug="event-engine" href="../../lessons/event-engine/"><span class="lesson-link__mark">✓</span><span class="lesson-link__text">An event-driven backtester from scratch</span></a><a class="lesson-link" data-slug="vector-backtest" href="../../lessons/vector-backtest/"><span class="lesson-link__mark">✓</span><span class="lesson-link__text">Vectorised backtests, and when they are fine</span></a><a class="lesson-link" data-slug="costs" href="../../lessons/costs/"><span class="lesson-link__mark">✓</span><span class="lesson-link__text">Costs, slippage and market impact</span></a></div>
+    </div><div class="chapter" data-open="false">
+      <button class="chapter__head" type="button" aria-expanded="false">
+        <span class="chapter__num">05</span>
+        <span class="chapter__dot" style="background:var(--blue-tile)"></span>
+        <span class="chapter__title">Execution</span>
+        <span class="chapter__count">3</span>
+        <svg class="chapter__chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M6 9l6 6 6-6"/></svg>
+      </button>
+      <div class="chapter__lessons"><a class="lesson-link" data-slug="matching-engine" href="../../lessons/matching-engine/"><span class="lesson-link__mark">✓</span><span class="lesson-link__text">Build a matching engine</span></a><a class="lesson-link" data-slug="market-making" href="../../lessons/market-making/"><span class="lesson-link__mark">✓</span><span class="lesson-link__text">Market making and inventory risk</span></a><a class="lesson-link" data-slug="execution-algos" href="../../lessons/execution-algos/"><span class="lesson-link__mark">✓</span><span class="lesson-link__text">TWAP, VWAP and Almgren–Chriss</span></a></div>
+    </div><div class="chapter" data-open="false">
+      <button class="chapter__head" type="button" aria-expanded="false">
+        <span class="chapter__num">06</span>
+        <span class="chapter__dot" style="background:var(--rose-tile)"></span>
+        <span class="chapter__title">Risk</span>
+        <span class="chapter__count">3</span>
+        <svg class="chapter__chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M6 9l6 6 6-6"/></svg>
+      </button>
+      <div class="chapter__lessons"><a class="lesson-link" data-slug="risk-metrics" href="../../lessons/risk-metrics/"><span class="lesson-link__mark">✓</span><span class="lesson-link__text">VaR, CVaR and drawdown</span></a><a class="lesson-link" data-slug="portfolio" href="../../lessons/portfolio/"><span class="lesson-link__mark">✓</span><span class="lesson-link__text">Markowitz, risk parity and Kelly</span></a><a class="lesson-link" data-slug="sizing" href="../../lessons/sizing/"><span class="lesson-link__mark">✓</span><span class="lesson-link__text">Position sizing and volatility targeting</span></a></div>
+    </div><div class="chapter" data-open="false">
+      <button class="chapter__head" type="button" aria-expanded="false">
+        <span class="chapter__num">07</span>
+        <span class="chapter__dot" style="background:var(--teal-tile)"></span>
+        <span class="chapter__title">Production</span>
+        <span class="chapter__count">2</span>
+        <svg class="chapter__chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M6 9l6 6 6-6"/></svg>
+      </button>
+      <div class="chapter__lessons"><a class="lesson-link" data-slug="live" href="../../lessons/live/"><span class="lesson-link__mark">✓</span><span class="lesson-link__text">From backtest to live: OMS and EMS</span></a><a class="lesson-link" data-slug="monitoring" href="../../lessons/monitoring/"><span class="lesson-link__mark">✓</span><span class="lesson-link__text">Monitoring, attribution and the kill switch</span></a></div>
+    </div></nav>
+  <div class="sidebar__foot">
+    18 lessons · 7 modules · 5h of reading.<br>
+    Progress is saved in your browser. <a href="../../index.html">Course map</a>.
+  </div>
+</aside>
+  <main class="main" id="main">
+    <article class="lesson">
+      <header class="lesson-head">
+        <div class="lesson-head__row">
+          <span class="eyebrow">01 · Foundations</span>
+          <span class="pill">02 / 02</span>
+          <span class="pill">14 min</span>
+          <span class="pill">market data</span><span class="pill">timestamps</span><span class="pill">L2</span><span class="pill">sequence</span>
+        </div>
+        <h1 class="lesson-title">Feeds, timestamps and the shape of data</h1>
+        <p class="lesson-sub">A tick is not a row. It is an event with a venue, a sequence number, an event time and an ingest time — and confusing the last two is how look-ahead bias is born.</p>
+        <div class="lesson-meta">
+          <span><strong>5</strong> interactive steps</span>
+          <span><strong>6</strong> components</span>
+          <span>click any tile for notes + depth</span>
+        </div>
+      </header>
+
+      <section class="stage-card" aria-label="Interactive diagram">
+        <div class="stage" id="stage">
+          <div class="stage__hud">
+            <div class="stage__caption"></div>
+            <div class="stage__tools">
+              <button class="tool" id="tool-rotl" type="button" aria-label="Rotate left"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"><path d="M4 12a8 8 0 1 0 3-6.2"/><path d="M4 4v5h5"/></svg></button>
+              <button class="tool" id="tool-rotr" type="button" aria-label="Rotate right"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"><path d="M20 12a8 8 0 1 1-3-6.2"/><path d="M20 4v5h-5"/></svg></button>
+              <button class="tool" id="tool-fit" type="button" aria-label="Reset view"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/></svg></button>
+            </div>
+          </div>
+          <div class="stage__legend"></div>
+          <div class="stage__hint">drag to orbit · scroll to zoom · click a tile</div>
+          <div class="inspector" id="inspector" hidden>
+            <div class="inspector__top"><span class="inspector__dot"></span><span class="inspector__title"></span><button class="inspector__close" type="button" aria-label="Close">×</button></div>
+            <div class="inspector__body"></div>
+          </div>
+        </div>
+        <div class="timeline" id="timeline">
+          <div class="timeline__head"><span class="eyebrow">Walkthrough</span><span class="timeline__count" id="step-count">1 / 5</span></div>
+          <div class="timeline__track"><div class="timeline__rail"></div><div class="timeline__fill"></div></div>
+        </div>
+        <div class="stage-foot">
+          <button class="btn btn--ghost" id="prev-step" type="button">← Back</button>
+          <button class="btn btn--primary" id="next-step" type="button"><span id="next-label">Next step</span> →</button>
+          <span class="stage-foot__spacer"></span>
+          <span class="stage-foot__note">hidden tiles appear only when you click +</span>
+        </div>
+      </section>
+
+      <div class="prose"><section id="idea"><h2><span class="h2num">01</span>The idea</h2><p>Market data comes in layers. <strong>L1</strong> is the inside: best bid, best ask, last trade. <strong>L2</strong> is depth by price level. <strong>L3</strong> is every individual order. Each layer answers a different question, and each one is a different amount of data — L3 can be 10–50× L1.</p><p>Every message carries at least two clocks. <strong>Event time</strong> is when the exchange says it happened. <strong>Ingest time</strong> is when your process received it. They differ by microseconds in the same datacentre and by milliseconds over the public internet. If you sort or join on ingest time, you have built a machine that knows the future.</p><p>Feeds are not clean. They gap, they duplicate, they replay, they reset at the open. A production handler tracks a <strong>sequence number</strong> per channel, detects gaps, requests recovery, and only then marks the data complete. Research code that silently drops gaps produces results that cannot be reproduced.</p><p>The practical shape of the problem: normalise many venue-specific protocols into one canonical event, timestamp it with the venue clock, partition it by day and symbol, and make it replayable. Everything in the rest of the course reads from that layer.</p></section>
+<section id="scratch"><h2><span class="h2num">02</span>Build it from scratch</h2><div class="code">
+  <div class="code__bar"><span class="lang">python</span><span class="src">feed.py</span><button class="code__copy" type="button">copy</button></div>
+  <pre><code><span class="tok-k">from</span> dataclasses <span class="tok-k">import</span> dataclass
+<span class="tok-k">from</span> typing <span class="tok-k">import</span> Iterator
+
+@dataclass(frozen=<span class="tok-k">True</span>)
+<span class="tok-k">class</span> Tick:
+    ts_event: int      <span class="tok-c"># nanoseconds, venue clock</span>
+    ts_recv: int       <span class="tok-c"># nanoseconds, our clock</span>
+    symbol: str
+    side: str          <span class="tok-c"># "B" / "A" / "T"</span>
+    price: int         <span class="tok-c"># integer ticks — never float</span>
+    size: int
+    seq: int
+
+<span class="tok-k">class</span> SequenceGuard:
+    <span class="tok-s">""</span><span class="tok-s">"Detect gaps and duplicates before they poison a backtest."</span><span class="tok-s">""</span>
+    <span class="tok-k">def</span> __init__(<span class="tok-k">self</span>):
+        <span class="tok-k">self</span>.expected = {}
+
+    <span class="tok-k">def</span> accept(<span class="tok-k">self</span>, t: Tick) -&gt; bool:
+        exp = <span class="tok-k">self</span>.expected.get(t.symbol)
+        <span class="tok-k">if</span> exp <span class="tok-k">is</span> <span class="tok-k">None</span>:
+            <span class="tok-k">self</span>.expected[t.symbol] = t.seq + <span class="tok-n">1</span>
+            <span class="tok-k">return</span> <span class="tok-k">True</span>
+        <span class="tok-k">if</span> t.seq == exp:
+            <span class="tok-k">self</span>.expected[t.symbol] = exp + <span class="tok-n">1</span>
+            <span class="tok-k">return</span> <span class="tok-k">True</span>
+        <span class="tok-k">if</span> t.seq &lt; exp:
+            <span class="tok-k">return</span> <span class="tok-k">False</span>              <span class="tok-c"># duplicate / replay</span>
+        <span class="tok-k">self</span>.expected[t.symbol] = t.seq + <span class="tok-n">1</span>
+        <span class="tok-k">return</span> <span class="tok-k">False</span>                  <span class="tok-c"># gap: caller must recover</span>
+
+<span class="tok-k">def</span> normalise(raw: Iterator[dict]) -&gt; Iterator[Tick]:
+    guard = SequenceGuard()
+    <span class="tok-k">for</span> m <span class="tok-k">in</span> raw:
+        t = Tick(
+            ts_event=m[<span class="tok-s">"ts_event"</span>],
+            ts_recv=__import__(<span class="tok-s">"time"</span>).time_ns(),
+            symbol=m[<span class="tok-s">"symbol"</span>],
+            side=m[<span class="tok-s">"side"</span>],
+            price=int(round(m[<span class="tok-s">"price"</span>] * 10_000)),  <span class="tok-c"># 1/10000 tick units</span>
+            size=int(m[<span class="tok-s">"size"</span>]),
+            seq=int(m[<span class="tok-s">"seq"</span>]),
+        )
+        <span class="tok-k">if</span> guard.accept(t):
+            <span class="tok-k">yield</span> t</code></pre>
+</div><ul><li><strong>Integers, not floats.</strong> Prices are <code>int</code> in tick units. <code>0.1 + 0.2 != 0.3</code> has ended more than one backtest.</li><li>The guard makes gaps <em>visible</em>. A silent <code>continue</code> on a bad sequence is how a research pipeline becomes unreproducible.</li><li>Normalising at ingest means every model downstream sees one schema. The cost is a decode step; the benefit is that you can change venues without rewriting research.</li></ul></section>
+<section id="field"><h2><span class="h2num">03</span>From the field</h2><p class="lede">From <strong>ArcticDB / ClickHouse / kdb+</strong> — <a href="https://github.com/man-group/ArcticDB" target="_blank" rel="noopener">Research stores for tick data</a>.</p><div class="code">
+  <div class="code__bar"><span class="lang">text</span><span class="src">ArcticDB / ClickHouse / kdb+</span><button class="code__copy" type="button">copy</button></div>
+  <pre><code><span class="tok-c"># ArcticDB-style: versioned, columnar, point-in-time correct reads.</span>
+<span class="tok-c"># The API shape that matters for research:</span>
+store = Arctic(<span class="tok-s">"lmdb://data"</span>)
+lib = store.get_library(<span class="tok-s">"ticks"</span>)
+lib.write(<span class="tok-s">"AAPL.NORMALISED"</span>, df, metadata={<span class="tok-s">"schema"</span>: <span class="tok-n">3</span>})
+
+<span class="tok-c"># Read exactly what was known at time T (no future restatements):</span>
+snapshot = lib.read(<span class="tok-s">"AAPL.NORMALISED"</span>, as_of=<span class="tok-s">"2024-05-01T00:00:00Z"</span>)</code></pre>
+</div><ul><li>Man Group's ArcticDB and kdb+ are the two reference designs for tick storage: columnar, partitioned, versioned.</li><li>The key research feature is <strong>versioned reads</strong> — <code>as_of</code> a timestamp — which is the storage-level implementation of point-in-time correctness.</li></ul></section>
+<section id="pitfalls"><h2><span class="h2num">04</span>Where it goes wrong</h2><div class="callout callout--warn"><span class="callout__icon">!</span><div class="callout__body"><p><strong>Sorting by ingest time.</strong> You get a backtest that trades on information that had not arrived yet.</p></div></div><div class="callout callout--warn"><span class="callout__icon">!</span><div class="callout__body"><p><strong>Dropping gaps silently.</strong> Recover or fail loudly; never interpolate a missing book update.</p></div></div><div class="callout callout--warn"><span class="callout__icon">!</span><div class="callout__body"><p><strong>Float prices.</strong> Use integer ticks or <code>Decimal</code>. Equality on floats is a bug generator.</p></div></div></section>
+<section id="exercise"><h2><span class="h2num">05</span>Do the work</h2><div class="exercise"><div class="exercise__title"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"><path d="M5 21V4M5 4h11l-2 4 2 4H5"/></svg>Try it</div><ol><li>Extend <code>SequenceGuard</code> to emit a <code>Gap(symbol, from_seq, to_seq)</code> object instead of a bare <code>False</code>.</li><li>Write a <code>replay(events)</code> function that rebuilds the book from a list of ticks and assert it matches the live book.</li><li>Measure <code>ts_recv - ts_event</code> over a day and plot the distribution. Explain the spikes.</li></ol></div></section>
+<section id="deeper"><h2><span class="h2num">06</span>Go deeper</h2><p>Twelve minutes of reading is a start. These are the sources worth your next hour.</p><div class="deeper"><a href="https://github.com/man-group/ArcticDB" target="_blank" rel="noopener"><b>ArcticDB ↗</b><span>Man Group · versioned columnar store</span></a><a href="https://clickhouse.com/docs" target="_blank" rel="noopener"><b>ClickHouse docs ↗</b><span>ClickHouse · columnar OLAP for tick scans</span></a><a href="https://en.wikipedia.org/wiki/Precision_Time_Protocol" target="_blank" rel="noopener"><b>IEEE 1588 PTP ↗</b><span>IEEE · microsecond clock sync</span></a></div></section></div>
+
+      <nav class="lesson-nav" aria-label="Lesson navigation">
+        <a href="../../lessons/market-microstructure/"><small>← Previous</small><b>The order book is the market</b></a>
+        <a class="next" href="../../lessons/tick-pipeline/"><small>Next →</small><b>Build a tick pipeline that survives</b></a>
+      </nav>
+    </article>
+  </main>
+  <aside class="rail">
+    <div class="rail__block"><div class="rail__title">Walkthrough</div><div class="rail__steps" id="rail-steps"></div></div>
+    <div class="rail__block"><div class="rail__title">On this page</div><nav class="rail__toc"><a href="#idea">The idea</a><a href="#scratch">Build it from scratch</a><a href="#field">From the field</a><a href="#pitfalls">Where it goes wrong</a><a href="#exercise">Do the work</a><a href="#deeper">Go deeper</a></nav></div>
+    <div class="rail__block"><div class="rail__note">Every diagram is live 3D. Drag to orbit, scroll to zoom, click a tile for the overview and the in-depth notes. Use ← → to step.</div></div>
+  </aside>
+</div>
+<div class="tip" id="tip"></div>
+<div class="sx" id="sx" hidden>
+  <div class="sx__dialog" role="dialog" aria-modal="true" aria-label="Search lessons">
+    <input class="sx__input" type="text" placeholder="Search lessons — order book, backtest, Kelly…" autocomplete="off">
+    <div class="sx__list"></div>
+    <div class="sx__foot"><span><kbd>↑</kbd><kbd>↓</kbd> navigate</span><span><kbd>enter</kbd> open</span><span><kbd>esc</kbd> close</span></div>
+  </div>
+</div>
+<script type="application/json" id="scene-data">{"nodes":[{"id":"venue","x":-2,"z":0,"color":"blue","glyph":"bank","label":"Venue","info":{"title":"Venue","body":["The exchange or dark pool. Emits a binary protocol (ITCH, OUCH, FIX, SBE) with sequence numbers and nanosecond timestamps."],"detail":["Venues emit compact binary protocols (ITCH, OUCH, FIX, SBE) with sequence numbers and nanosecond timestamps.","The protocol is the venue's contract; decoding it correctly is a prerequisite for every downstream number."]}},{"id":"gw","x":-1,"z":0,"color":"teal","glyph":"cpu","label":"Gateway","hidden":true,"info":{"title":"Gateway","body":["Terminates the wire protocol, checks sequence continuity, and forwards decoded messages. The first place a gap can be detected."],"detail":["The gateway terminates the wire protocol, validates messages and checks sequence continuity.","It is the first place a gap can be detected, and the last place where a malformed packet can be rejected cheaply."]}},{"id":"norm","x":0,"z":0,"color":"violet","glyph":"filter","label":"Normaliser","info":{"title":"Normaliser","body":["Maps every venue onto one canonical schema: symbol, event_time, side, price, size, flags. This is the contract every downstream model depends on."],"detail":["The normaliser maps every venue onto one canonical event: symbol, event time, side, price, size and flags.","Once normalisation is correct, downstream research never needs to know what ITCH or SBE looks like."]}},{"id":"store","x":1,"z":0,"color":"green","glyph":"db","label":"Store","hidden":true,"info":{"title":"Store","body":["Partitioned by day and symbol, compressed, immutable. Columnar formats (Parquet, ClickHouse, kdb+) make scans cheap."],"detail":["The store is partitioned by event day and symbol, compressed and immutable.","Columnar formats make scans cheap; versioning makes reads reproducible because old bytes never change."]}},{"id":"clock","x":0,"z":-2,"color":"orange","glyph":"clock","label":"Clock sync","hidden":true,"info":{"title":"Clock sync","body":["PTP (IEEE 1588) or GPS-disciplined NTP keeps your ingest clock within microseconds of the venue. Without it, latency measurement is noise."],"detail":["PTP (IEEE 1588) or GPS-disciplined NTP keeps the ingest clock within microseconds of the venue clock.","Without clock sync, latency measurements are noise and event-time ordering is only approximate."]}},{"id":"research","x":2,"z":0,"color":"sand","glyph":"chart","label":"Research","info":{"title":"Research","body":["Reads the canonical store. Must see data exactly as it was known at decision time — no restatements, no future rows."],"detail":["Research reads the canonical store and must see data exactly as it was known at decision time.","No restatements, no future rows and no implicit 'latest value' joins — those are how look-ahead bias enters."]}}],"links":[{"from":"venue","to":"gw"},{"from":"gw","to":"norm"},{"from":"norm","to":"store"},{"from":"store","to":"research"},{"from":"clock","to":"gw"}],"steps":[{"title":"The wire","caption":"A venue emits a binary stream of events. It is fast, compact and completely unforgiving about ordering.","focus":["venue"]},{"title":"Decode & check","caption":"The gateway decodes and checks sequence numbers. A gap is not a cosmetic problem: it is missing information you must recover before you can trust the book.","focus":["gw"],"reveal":["gw"]},{"title":"One schema","caption":"The normaliser collapses every protocol into one canonical event. Downstream code should never learn what ITCH or SBE is.","focus":["norm"]},{"title":"Persist","caption":"Partitioned, compressed, immutable storage. Replay is the feature: the same bytes must produce the same book, forever.","focus":["store"],"reveal":["store"]},{"title":"Two clocks","caption":"Event time is truth; ingest time is when you found out. Synchronise the second to the first, or every latency number you compute is fiction.","focus":["clock","gw"],"reveal":["clock"]}]}</script>
+<script type="application/json" id="curriculum-data">[{"id":"foundations","num":"01","title":"Foundations","color":"sand","blurb":"What a market actually is.","lessons":[{"slug":"market-microstructure","title":"The order book is the market","blurb":"Prices are not numbers that arrive from nowhere. They are the last trade of a queue, and the queue is the thing you are really trading.","minutes":15,"url":"../../lessons/market-microstructure/"},{"slug":"market-data","title":"Feeds, timestamps and the shape of data","blurb":"A tick is not a row. It is an event with a venue, a sequence number, an event time and an ingest time — and confusing the last two is how look-ahead bias is born.","minutes":14,"url":"../../lessons/market-data/"}]},{"id":"data","num":"02","title":"Data","color":"green","blurb":"Turning a firehose into a dataset.","lessons":[{"slug":"tick-pipeline","title":"Build a tick pipeline that survives","blurb":"Capture, decode, normalise, partition, store, replay. The boring layer that decides whether every result in this course is real.","minutes":16,"url":"../../lessons/tick-pipeline/"},{"slug":"point-in-time","title":"Point-in-time truth","blurb":"The universe you trade is not the universe that exists today. Survivorship bias, restatements and ticker reuse will quietly inflate every result you produce.","minutes":15,"url":"../../lessons/point-in-time/"}]},{"id":"research","num":"03","title":"Research","color":"violet","blurb":"Statistics, factors, self-deception.","lessons":[{"slug":"returns","title":"Returns, noise and the statistics that matter","blurb":"Before you find alpha, learn to describe the noise. Most 'discoveries' are a t-statistic that was computed on the wrong denominator.","minutes":14,"url":"../../lessons/returns/"},{"slug":"factors","title":"Factors and the cross-section","blurb":"A factor is a return stream you can explain. The cross-section is where most equity alpha actually lives — and where most data-snooping happens.","minutes":17,"url":"../../lessons/factors/"},{"slug":"overfitting","title":"Overfitting, and how to not fool yourself","blurb":"The most expensive bug in quant research is not in the code. It is in the selection process that produced the strategy.","minutes":16,"url":"../../lessons/overfitting/"}]},{"id":"backtesting","num":"04","title":"Backtesting","color":"orange","blurb":"Engines, assumptions and costs.","lessons":[{"slug":"event-engine","title":"An event-driven backtester from scratch","blurb":"A clock, a queue, a portfolio and a fill model. Once you have written one, you can never again be impressed by a backtest you did not write.","minutes":20,"url":"../../lessons/event-engine/"},{"slug":"vector-backtest","title":"Vectorised backtests, and when they are fine","blurb":"Ten thousand times faster, and wrong in a way that is hard to see. Know the assumptions you are buying.","minutes":13,"url":"../../lessons/vector-backtest/"},{"slug":"costs","title":"Costs, slippage and market impact","blurb":"Alpha is what is left after the market charges you for the privilege of trading. Model the charge or you are modelling a fantasy.","minutes":15,"url":"../../lessons/costs/"}]},{"id":"execution","num":"05","title":"Execution","color":"blue","blurb":"Matching, making, slicing.","lessons":[{"slug":"matching-engine","title":"Build a matching engine","blurb":"Price–time priority, a few order types, and a loop that never stops. This is the heart of every exchange and every serious simulator.","minutes":19,"url":"../../lessons/matching-engine/"},{"slug":"market-making","title":"Market making and inventory risk","blurb":"You earn the spread for providing immediacy, and you pay for it in adverse selection. The job is to stay in business long enough for the spread to add up.","minutes":18,"url":"../../lessons/market-making/"},{"slug":"execution-algos","title":"TWAP, VWAP and Almgren–Chriss","blurb":"A parent order is a schedule, not a market order. How you slice it determines both your impact and your exposure.","minutes":15,"url":"../../lessons/execution-algos/"}]},{"id":"risk","num":"06","title":"Risk","color":"rose","blurb":"Sizing, tails and survival.","lessons":[{"slug":"risk-metrics","title":"VaR, CVaR and drawdown","blurb":"Risk is not volatility. It is the shape of the left tail, and the number that tells you how much you can lose before you are forced to stop.","minutes":15,"url":"../../lessons/risk-metrics/"},{"slug":"portfolio","title":"Markowitz, risk parity and Kelly","blurb":"Three ways to turn a set of return forecasts into weights — and one uncomfortable truth about estimation error.","minutes":17,"url":"../../lessons/portfolio/"},{"slug":"sizing","title":"Position sizing and volatility targeting","blurb":"The signal decides direction. The size decides whether you survive being wrong — and it is a bigger lever than the signal itself.","minutes":13,"url":"../../lessons/sizing/"}]},{"id":"production","num":"07","title":"Production","color":"teal","blurb":"Live money, monitors, kill switches.","lessons":[{"slug":"live","title":"From backtest to live: OMS and EMS","blurb":"A live system is a state machine with a network on the side. Orders duplicate, connections drop, and the exchange is the only source of truth.","minutes":18,"url":"../../lessons/live/"},{"slug":"monitoring","title":"Monitoring, attribution and the kill switch","blurb":"A strategy that is live but unmonitored is a backtest with real money attached. You need to know, in minutes, whether it is doing what you think.","minutes":15,"url":"../../lessons/monitoring/"}]}]</script>
+<script src="../../assets/vendor/three.min.js"></script>
+<script src="../../assets/js/icons.js"></script>
+<script src="../../assets/js/stage3d.js"></script>
+<script src="../../assets/js/app.js"></script>
+</body>
+</html>

@@ -1,0 +1,252 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The order book is the market — Trading_Dia</title>
+<meta name="description" content="Prices are not numbers that arrive from nowhere. They are the last trade of a queue, and the queue is the thing you are really trading.">
+<meta name="theme-color" content="#f4ebe0">
+<link rel="icon" href="../../assets/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../../assets/css/style.css">
+<script>try{var t=JSON.parse(localStorage.getItem('qdt:theme'));if(t==='dark'||t==='light')document.documentElement.dataset.theme=t;}catch(e){}</script>
+</head>
+<body data-lesson="market-microstructure">
+<a class="skip" href="#main">Skip to content</a>
+<header class="topbar">
+  <button class="iconbtn menu-btn" id="menu-btn" aria-label="Open course menu" aria-expanded="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button>
+  <a class="brand" href="../../index.html"><svg class="brand__logo" viewBox="0 0 32 32" aria-hidden="true">
+  <path d="M16 10.6V15.4M8.2 19.4V15.4H23.8V18.6" fill="none" stroke="#1d1b18" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/>
+  <rect x="9" y="2.4" width="14" height="8.6" rx="2.6" fill="#fcd4ad" stroke="#1d1b18" stroke-width="2"/>
+  <rect x="2" y="19.4" width="12.4" height="9" rx="2.6" fill="#a9c5e8" stroke="#1d1b18" stroke-width="2"/>
+  <path d="M18 20.4V27.2A5.8 2.2 0 0 0 29.6 27.2V20.4Z" fill="#cbbae6" stroke="#1d1b18" stroke-width="1.6"/>
+  <ellipse cx="23.8" cy="20.4" rx="5.8" ry="2.2" fill="#ece4f6" stroke="#1d1b18" stroke-width="1.6"/>
+</svg><span class="brand__name">Trading<em>_dia</em></span></a>
+  <span class="brand__tag">interactive course</span>
+  <div class="topbar__spacer"></div>
+  <button class="searchbtn" id="search-btn" aria-label="Search lessons"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"><circle cx="10.5" cy="10.5" r="6.5"/><path d="M15.5 15.5L21 21"/></svg><span>Search lessons</span><kbd>/</kbd></button>
+  <button class="iconbtn" id="theme-btn" aria-label="Toggle theme"></button>
+</header>
+<div class="drawer-backdrop"></div>
+<div class="shell">
+  <aside class="sidebar" id="sidebar">
+  <div class="tree-root">The quant stack<span class="tree-root__meta">18 lessons</span></div>
+  <nav class="course" aria-label="Course"><div class="chapter" data-open="true">
+      <button class="chapter__head" type="button" aria-expanded="true">
+        <span class="chapter__num">01</span>
+        <span class="chapter__dot" style="background:var(--sand-tile)"></span>
+        <span class="chapter__title">Foundations</span>
+        <span class="chapter__count">2</span>
+        <svg class="chapter__chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M6 9l6 6 6-6"/></svg>
+      </button>
+      <div class="chapter__lessons"><a class="lesson-link" data-slug="market-microstructure" href="../../lessons/market-microstructure/" aria-current="page"><span class="lesson-link__mark">✓</span><span class="lesson-link__text">The order book is the market</span></a><a class="lesson-link" data-slug="market-data" href="../../lessons/market-data/"><span class="lesson-link__mark">✓</span><span class="lesson-link__text">Feeds, timestamps and the shape of data</span></a></div>
+    </div><div class="chapter" data-open="false">
+      <button class="chapter__head" type="button" aria-expanded="false">
+        <span class="chapter__num">02</span>
+        <span class="chapter__dot" style="background:var(--green-tile)"></span>
+        <span class="chapter__title">Data</span>
+        <span class="chapter__count">2</span>
+        <svg class="chapter__chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M6 9l6 6 6-6"/></svg>
+      </button>
+      <div class="chapter__lessons"><a class="lesson-link" data-slug="tick-pipeline" href="../../lessons/tick-pipeline/"><span class="lesson-link__mark">✓</span><span class="lesson-link__text">Build a tick pipeline that survives</span></a><a class="lesson-link" data-slug="point-in-time" href="../../lessons/point-in-time/"><span class="lesson-link__mark">✓</span><span class="lesson-link__text">Point-in-time truth</span></a></div>
+    </div><div class="chapter" data-open="false">
+      <button class="chapter__head" type="button" aria-expanded="false">
+        <span class="chapter__num">03</span>
+        <span class="chapter__dot" style="background:var(--violet-tile)"></span>
+        <span class="chapter__title">Research</span>
+        <span class="chapter__count">3</span>
+        <svg class="chapter__chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M6 9l6 6 6-6"/></svg>
+      </button>
+      <div class="chapter__lessons"><a class="lesson-link" data-slug="returns" href="../../lessons/returns/"><span class="lesson-link__mark">✓</span><span class="lesson-link__text">Returns, noise and the statistics that matter</span></a><a class="lesson-link" data-slug="factors" href="../../lessons/factors/"><span class="lesson-link__mark">✓</span><span class="lesson-link__text">Factors and the cross-section</span></a><a class="lesson-link" data-slug="overfitting" href="../../lessons/overfitting/"><span class="lesson-link__mark">✓</span><span class="lesson-link__text">Overfitting, and how to not fool yourself</span></a></div>
+    </div><div class="chapter" data-open="false">
+      <button class="chapter__head" type="button" aria-expanded="false">
+        <span class="chapter__num">04</span>
+        <span class="chapter__dot" style="background:var(--orange-tile)"></span>
+        <span class="chapter__title">Backtesting</span>
+        <span class="chapter__count">3</span>
+        <svg class="chapter__chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M6 9l6 6 6-6"/></svg>
+      </button>
+      <div class="chapter__lessons"><a class="lesson-link" data-slug="event-engine" href="../../lessons/event-engine/"><span class="lesson-link__mark">✓</span><span class="lesson-link__text">An event-driven backtester from scratch</span></a><a class="lesson-link" data-slug="vector-backtest" href="../../lessons/vector-backtest/"><span class="lesson-link__mark">✓</span><span class="lesson-link__text">Vectorised backtests, and when they are fine</span></a><a class="lesson-link" data-slug="costs" href="../../lessons/costs/"><span class="lesson-link__mark">✓</span><span class="lesson-link__text">Costs, slippage and market impact</span></a></div>
+    </div><div class="chapter" data-open="false">
+      <button class="chapter__head" type="button" aria-expanded="false">
+        <span class="chapter__num">05</span>
+        <span class="chapter__dot" style="background:var(--blue-tile)"></span>
+        <span class="chapter__title">Execution</span>
+        <span class="chapter__count">3</span>
+        <svg class="chapter__chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M6 9l6 6 6-6"/></svg>
+      </button>
+      <div class="chapter__lessons"><a class="lesson-link" data-slug="matching-engine" href="../../lessons/matching-engine/"><span class="lesson-link__mark">✓</span><span class="lesson-link__text">Build a matching engine</span></a><a class="lesson-link" data-slug="market-making" href="../../lessons/market-making/"><span class="lesson-link__mark">✓</span><span class="lesson-link__text">Market making and inventory risk</span></a><a class="lesson-link" data-slug="execution-algos" href="../../lessons/execution-algos/"><span class="lesson-link__mark">✓</span><span class="lesson-link__text">TWAP, VWAP and Almgren–Chriss</span></a></div>
+    </div><div class="chapter" data-open="false">
+      <button class="chapter__head" type="button" aria-expanded="false">
+        <span class="chapter__num">06</span>
+        <span class="chapter__dot" style="background:var(--rose-tile)"></span>
+        <span class="chapter__title">Risk</span>
+        <span class="chapter__count">3</span>
+        <svg class="chapter__chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M6 9l6 6 6-6"/></svg>
+      </button>
+      <div class="chapter__lessons"><a class="lesson-link" data-slug="risk-metrics" href="../../lessons/risk-metrics/"><span class="lesson-link__mark">✓</span><span class="lesson-link__text">VaR, CVaR and drawdown</span></a><a class="lesson-link" data-slug="portfolio" href="../../lessons/portfolio/"><span class="lesson-link__mark">✓</span><span class="lesson-link__text">Markowitz, risk parity and Kelly</span></a><a class="lesson-link" data-slug="sizing" href="../../lessons/sizing/"><span class="lesson-link__mark">✓</span><span class="lesson-link__text">Position sizing and volatility targeting</span></a></div>
+    </div><div class="chapter" data-open="false">
+      <button class="chapter__head" type="button" aria-expanded="false">
+        <span class="chapter__num">07</span>
+        <span class="chapter__dot" style="background:var(--teal-tile)"></span>
+        <span class="chapter__title">Production</span>
+        <span class="chapter__count">2</span>
+        <svg class="chapter__chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M6 9l6 6 6-6"/></svg>
+      </button>
+      <div class="chapter__lessons"><a class="lesson-link" data-slug="live" href="../../lessons/live/"><span class="lesson-link__mark">✓</span><span class="lesson-link__text">From backtest to live: OMS and EMS</span></a><a class="lesson-link" data-slug="monitoring" href="../../lessons/monitoring/"><span class="lesson-link__mark">✓</span><span class="lesson-link__text">Monitoring, attribution and the kill switch</span></a></div>
+    </div></nav>
+  <div class="sidebar__foot">
+    18 lessons · 7 modules · 5h of reading.<br>
+    Progress is saved in your browser. <a href="../../index.html">Course map</a>.
+  </div>
+</aside>
+  <main class="main" id="main">
+    <article class="lesson">
+      <header class="lesson-head">
+        <div class="lesson-head__row">
+          <span class="eyebrow">01 · Foundations</span>
+          <span class="pill">01 / 02</span>
+          <span class="pill">15 min</span>
+          <span class="pill">microstructure</span><span class="pill">limit order book</span><span class="pill">priority</span>
+        </div>
+        <h1 class="lesson-title">The order book is the market</h1>
+        <p class="lesson-sub">Prices are not numbers that arrive from nowhere. They are the last trade of a queue, and the queue is the thing you are really trading.</p>
+        <div class="lesson-meta">
+          <span><strong>5</strong> interactive steps</span>
+          <span><strong>7</strong> components</span>
+          <span>click any tile for notes + depth</span>
+        </div>
+      </header>
+
+      <section class="stage-card" aria-label="Interactive diagram">
+        <div class="stage" id="stage">
+          <div class="stage__hud">
+            <div class="stage__caption"></div>
+            <div class="stage__tools">
+              <button class="tool" id="tool-rotl" type="button" aria-label="Rotate left"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"><path d="M4 12a8 8 0 1 0 3-6.2"/><path d="M4 4v5h5"/></svg></button>
+              <button class="tool" id="tool-rotr" type="button" aria-label="Rotate right"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"><path d="M20 12a8 8 0 1 1-3-6.2"/><path d="M20 4v5h-5"/></svg></button>
+              <button class="tool" id="tool-fit" type="button" aria-label="Reset view"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/></svg></button>
+            </div>
+          </div>
+          <div class="stage__legend"></div>
+          <div class="stage__hint">drag to orbit · scroll to zoom · click a tile</div>
+          <div class="inspector" id="inspector" hidden>
+            <div class="inspector__top"><span class="inspector__dot"></span><span class="inspector__title"></span><button class="inspector__close" type="button" aria-label="Close">×</button></div>
+            <div class="inspector__body"></div>
+          </div>
+        </div>
+        <div class="timeline" id="timeline">
+          <div class="timeline__head"><span class="eyebrow">Walkthrough</span><span class="timeline__count" id="step-count">1 / 5</span></div>
+          <div class="timeline__track"><div class="timeline__rail"></div><div class="timeline__fill"></div></div>
+        </div>
+        <div class="stage-foot">
+          <button class="btn btn--ghost" id="prev-step" type="button">← Back</button>
+          <button class="btn btn--primary" id="next-step" type="button"><span id="next-label">Next step</span> →</button>
+          <span class="stage-foot__spacer"></span>
+          <span class="stage-foot__note">hidden tiles appear only when you click +</span>
+        </div>
+      </section>
+
+      <div class="prose"><section id="idea"><h2><span class="h2num">01</span>The idea</h2><p>A chart shows you one number per bar. The market is not one number: it is a <strong>limit order book</strong> — a list of resting orders to buy at every price and to sell at every price, each with a size and a position in a queue. The "price" you see is just the last trade that happened to clear.</p><p>Two rules make the whole machine work. <strong>Price priority</strong>: better prices trade first. <strong>Time priority</strong>: at the same price, the order that arrived first trades first. Everything else in this course — market making, impact, slippage, queue position — is downstream of those two sentences.</p><p>The <strong>spread</strong> is the gap between the best bid and the best ask. It is the price of immediacy: cross it and you pay it, sit inside it and you earn it (until someone picks you off). Depth tells you how much size sits behind the touch; the <strong>tick size</strong> is the smallest price increment the venue allows, and it decides whether queue-jumping is even possible.</p><p>Traders who ignore the book trade a fiction. A backtest that fills you at the mid price is assuming you can be both buyer and seller at once, instantly, in unlimited size. The rest of this module is about replacing that fiction with mechanics.</p><div class="tablewrap"><table><thead><tr><th>Term</th><th>What it means</th><th>Why a trader cares</th></tr></thead><tbody><tr><td>Spread</td><td>best ask − best bid</td><td>the cost of crossing; the reward for providing</td></tr><tr><td>Depth</td><td>size resting at each price</td><td>how much you can trade before moving the market</td></tr><tr><td>Tick size</td><td>minimum price increment</td><td>whether queue-jumping and sub-penny pricing exist</td></tr><tr><td>Queue</td><td>orders ahead at your price</td><td>your real probability of filling</td></tr><tr><td>Adverse selection</td><td>getting filled right before the price moves</td><td>why market making loses money when it is run naively</td></tr></tbody></table></div></section>
+<section id="scratch"><h2><span class="h2num">02</span>Build it from scratch</h2><div class="code">
+  <div class="code__bar"><span class="lang">python</span><span class="src">book.py</span><button class="code__copy" type="button">copy</button></div>
+  <pre><code><span class="tok-k">from</span> collections <span class="tok-k">import</span> defaultdict, deque
+<span class="tok-k">from</span> dataclasses <span class="tok-k">import</span> dataclass, field
+
+@dataclass
+<span class="tok-k">class</span> Book:
+    bids: dict = field(default_factory=<span class="tok-k">lambda</span>: defaultdict(deque))  <span class="tok-c"># price -&gt; queue</span>
+    asks: dict = field(default_factory=<span class="tok-k">lambda</span>: defaultdict(deque))
+    trades: list = field(default_factory=list)
+
+    <span class="tok-k">def</span> add(<span class="tok-k">self</span>, side, price, qty, order_id):
+        <span class="tok-s">""</span><span class="tok-s">"Rest an order. Returns a list of fills (price, qty)."</span><span class="tok-s">""</span>
+        book = <span class="tok-k">self</span>.bids <span class="tok-k">if</span> side == <span class="tok-s">"BID"</span> <span class="tok-k">else</span> <span class="tok-k">self</span>.asks
+        book[price].append([order_id, qty])
+        <span class="tok-k">return</span> []
+
+    <span class="tok-k">def</span> best_bid(<span class="tok-k">self</span>):
+        <span class="tok-k">return</span> max(<span class="tok-k">self</span>.bids) <span class="tok-k">if</span> <span class="tok-k">self</span>.bids <span class="tok-k">else</span> <span class="tok-k">None</span>
+
+    <span class="tok-k">def</span> best_ask(<span class="tok-k">self</span>):
+        <span class="tok-k">return</span> min(<span class="tok-k">self</span>.asks) <span class="tok-k">if</span> <span class="tok-k">self</span>.asks <span class="tok-k">else</span> <span class="tok-k">None</span>
+
+    <span class="tok-k">def</span> spread(<span class="tok-k">self</span>):
+        b, a = <span class="tok-k">self</span>.best_bid(), <span class="tok-k">self</span>.best_ask()
+        <span class="tok-k">return</span> (a - b) <span class="tok-k">if</span> (b <span class="tok-k">is</span> <span class="tok-k">not</span> <span class="tok-k">None</span> <span class="tok-k">and</span> a <span class="tok-k">is</span> <span class="tok-k">not</span> <span class="tok-k">None</span>) <span class="tok-k">else</span> <span class="tok-k">None</span>
+
+    <span class="tok-k">def</span> market_buy(<span class="tok-k">self</span>, qty):
+        <span class="tok-s">""</span><span class="tok-s">"Walk the ask side in price-time order."</span><span class="tok-s">""</span>
+        fills = []
+        <span class="tok-k">for</span> price <span class="tok-k">in</span> sorted(<span class="tok-k">self</span>.asks):
+            <span class="tok-k">while</span> <span class="tok-k">self</span>.asks[price] <span class="tok-k">and</span> qty &gt; <span class="tok-n">0</span>:
+                order_id, resting = <span class="tok-k">self</span>.asks[price][<span class="tok-n">0</span>]
+                take = min(qty, resting)
+                resting -= take
+                qty -= take
+                fills.append((price, take))
+                <span class="tok-k">self</span>.trades.append((price, take, <span class="tok-s">"BUY"</span>))
+                <span class="tok-k">if</span> resting == <span class="tok-n">0</span>:
+                    <span class="tok-k">self</span>.asks[price].popleft()
+            <span class="tok-k">if</span> <span class="tok-k">not</span> <span class="tok-k">self</span>.asks[price]:
+                <span class="tok-k">del</span> <span class="tok-k">self</span>.asks[price]
+            <span class="tok-k">if</span> qty == <span class="tok-n">0</span>:
+                <span class="tok-k">break</span>
+        <span class="tok-k">return</span> fills
+
+    <span class="tok-k">def</span> depth(<span class="tok-k">self</span>, levels=<span class="tok-n">5</span>):
+        bids = sorted(<span class="tok-k">self</span>.bids, reverse=<span class="tok-k">True</span>)[:levels]
+        asks = sorted(<span class="tok-k">self</span>.asks)[:levels]
+        <span class="tok-k">return</span> ([(p, sum(q <span class="tok-k">for</span> _, q <span class="tok-k">in</span> <span class="tok-k">self</span>.bids[p])) <span class="tok-k">for</span> p <span class="tok-k">in</span> bids],
+                [(p, sum(q <span class="tok-k">for</span> _, q <span class="tok-k">in</span> <span class="tok-k">self</span>.asks[p])) <span class="tok-k">for</span> p <span class="tok-k">in</span> asks])</code></pre>
+</div><ul><li><strong>Two dictionaries of deques</strong> is all a book is. <code>dict</code> gives O(1) access by price; <code>deque</code> gives O(1) append and popleft, which is exactly the queue semantics you need.</li><li>The important design choice is that a price level is a <em>queue of orders</em>, not a single number. Aggregating size into one float destroys time priority and makes queue position unmodellable.</li><li>This is deliberately minimal: no cancels, no partial-fill book updates, no sequence numbers. The next lesson adds the plumbing that makes it a real feed.</li></ul></section>
+<section id="field"><h2><span class="h2num">03</span>From the field</h2><p class="lede">From <strong>hftbacktest (nkaz001)</strong> — <a href="https://github.com/nkaz001/hftbacktest" target="_blank" rel="noopener">Queue-aware backtesting</a>.</p><div class="code">
+  <div class="code__bar"><span class="lang">text</span><span class="src">hftbacktest (nkaz001)</span><button class="code__copy" type="button">copy</button></div>
+  <pre><code><span class="tok-c"># The idea, as used by queue-aware backtesters:</span>
+<span class="tok-c"># each order carries a queue position, and a fill happens only</span>
+<span class="tok-c"># when the queue ahead of it is cleared by incoming volume.</span>
+<span class="tok-k">class</span> QueueModel:
+    <span class="tok-k">def</span> __init__(<span class="tok-k">self</span>, book):
+        <span class="tok-k">self</span>.book = book
+        <span class="tok-k">self</span>.queue = {}          <span class="tok-c"># order_id -&gt; shares ahead</span>
+
+    <span class="tok-k">def</span> on_trade(<span class="tok-k">self</span>, price, qty, aggressor):
+        <span class="tok-k">for</span> oid <span class="tok-k">in</span> list(<span class="tok-k">self</span>.queue):
+            <span class="tok-k">if</span> <span class="tok-k">self</span>.queue[oid] &gt; <span class="tok-n">0</span>:
+                <span class="tok-k">self</span>.queue[oid] = max(<span class="tok-n">0</span>, <span class="tok-k">self</span>.queue[oid] - qty)
+
+    <span class="tok-k">def</span> on_order(<span class="tok-k">self</span>, oid, price, qty):
+        ahead = <span class="tok-k">self</span>.book.size_at(price)
+        <span class="tok-k">self</span>.queue[oid] = ahead</code></pre>
+</div><ul><li>Projects such as hftbacktest and NautilusTrader model the book at the individual-order level precisely because aggregate-volume backtests overstate fill probability for resting orders.</li><li>The lesson to steal: <strong>store queue position, not just size</strong>. It is the difference between a backtest that flatters you and one that survives contact with a real venue.</li></ul></section>
+<section id="pitfalls"><h2><span class="h2num">04</span>Where it goes wrong</h2><div class="callout callout--warn"><span class="callout__icon">!</span><div class="callout__body"><p><strong>Filling at the mid.</strong> If your backtest assumes a fill at the midpoint, you have assumed a free option. Model the queue or pay the spread.</p></div></div><div class="callout callout--warn"><span class="callout__icon">!</span><div class="callout__body"><p><strong>Ignoring tick size.</strong> A model that lets you price at 100.0001 when the tick is 0.01 is not a model of the venue.</p></div></div><div class="callout callout--warn"><span class="callout__icon">!</span><div class="callout__body"><p><strong>Treating the book as static.</strong> Depth replenishes and vanishes. A snapshot is a photograph of a moving object.</p></div></div></section>
+<section id="exercise"><h2><span class="h2num">05</span>Do the work</h2><div class="exercise"><div class="exercise__title"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"><path d="M5 21V4M5 4h11l-2 4 2 4H5"/></svg>Try it</div><ol><li>Add a <code>cancel(order_id)</code> method that removes an order from its price queue and deletes the level when empty.</li><li>Add a market <em>sell</em> that walks the bid side, and assert that <code>spread()</code> is unchanged by a trade that does not cross.</li><li>Simulate 1,000 random orders and check the invariant: the sum of queue sizes at a price equals the size you would see in the depth snapshot.</li></ol></div></section>
+<section id="deeper"><h2><span class="h2num">06</span>Go deeper</h2><p>Twelve minutes of reading is a start. These are the sources worth your next hour.</p><div class="deeper"><a href="https://www.goodreads.com/book/show/1000353.Trading_and_Exchanges" target="_blank" rel="noopener"><b>Trading and Exchanges ↗</b><span>Larry Harris · the canonical microstructure text</span></a><a href="https://github.com/nkaz001/hftbacktest" target="_blank" rel="noopener"><b>hftbacktest ↗</b><span>nkaz001 · queue-position-accurate simulation</span></a><a href="https://nautilustrader.io/docs/" target="_blank" rel="noopener"><b>NautilusTrader docs ↗</b><span>nautilus · production-grade order book and matching</span></a></div></section></div>
+
+      <nav class="lesson-nav" aria-label="Lesson navigation">
+        <a href="../../index.html"><small>← Course map</small><b>Start here</b></a>
+        <a class="next" href="../../lessons/market-data/"><small>Next →</small><b>Feeds, timestamps and the shape of data</b></a>
+      </nav>
+    </article>
+  </main>
+  <aside class="rail">
+    <div class="rail__block"><div class="rail__title">Walkthrough</div><div class="rail__steps" id="rail-steps"></div></div>
+    <div class="rail__block"><div class="rail__title">On this page</div><nav class="rail__toc"><a href="#idea">The idea</a><a href="#scratch">Build it from scratch</a><a href="#field">From the field</a><a href="#pitfalls">Where it goes wrong</a><a href="#exercise">Do the work</a><a href="#deeper">Go deeper</a></nav></div>
+    <div class="rail__block"><div class="rail__note">Every diagram is live 3D. Drag to orbit, scroll to zoom, click a tile for the overview and the in-depth notes. Use ← → to step.</div></div>
+  </aside>
+</div>
+<div class="tip" id="tip"></div>
+<div class="sx" id="sx" hidden>
+  <div class="sx__dialog" role="dialog" aria-modal="true" aria-label="Search lessons">
+    <input class="sx__input" type="text" placeholder="Search lessons — order book, backtest, Kelly…" autocomplete="off">
+    <div class="sx__list"></div>
+    <div class="sx__foot"><span><kbd>↑</kbd><kbd>↓</kbd> navigate</span><span><kbd>enter</kbd> open</span><span><kbd>esc</kbd> close</span></div>
+  </div>
+</div>
+<script type="application/json" id="scene-data">{"nodes":[{"id":"buyers","x":-2,"z":0,"color":"green","glyph":"wallet","label":"Buyers","info":{"title":"Buyers","body":["Buy orders rest on the bid side. A buyer who wants certainty pays the spread by sending a marketable limit order; a buyer who wants the spread waits in the queue."],"detail":["A buyer chooses between two costs: pay the spread now for certainty, or rest in the queue and earn a better price while accepting fill risk.","The same limit order can be aggressive (priced at or through the ask) or passive (priced at or below the bid); the distinction is the whole trade-off."]}},{"id":"sellers","x":2,"z":0,"color":"rose","glyph":"coin","label":"Sellers","info":{"title":"Sellers","body":["Sell orders rest on the ask side. The same trade-off applies: cross the spread for immediacy, or queue for a better price and accept that you may never fill."],"detail":["Sellers face the mirror image: crossing the spread buys immediacy, while resting on the bid sells optionality to the queue.","In a falling market the resting seller is the one who gets picked off, which is why passive fills are adversely selected."]}},{"id":"exchange","x":0,"z":0,"color":"blue","glyph":"exchange","label":"Matching engine","info":{"title":"Matching engine","body":["The venue's single-writer process. It applies price–time priority, emits trade prints and updates the book. One process, one sequence number, total order."],"detail":["The matching engine is a single-writer state machine: one sequence number gives every order, trade and book update a total order.","Keeping the critical section single-threaded is a feature, not a limitation — it removes locks, races and non-deterministic fills."]}},{"id":"book","x":0,"z":2,"color":"violet","glyph":"layers","label":"Limit order book","hidden":true,"info":{"title":"Limit order book","body":["Two sorted sides. The inside (best bid / best ask) is what the market sees; the depth behind it is what actually absorbs your size."],"detail":["The book is two sorted maps of price to FIFO queue; the inside is the best bid and best ask, and depth is the size behind each level.","Depth is not a promise: hidden size, cancellation and replenishment mean the visible book is a lower bound on what you can actually trade."]}},{"id":"tape","x":0,"z":-2,"color":"orange","glyph":"pulse","label":"Tape / trades","hidden":true,"info":{"title":"Tape","body":["The trade prints. Each print has a price, a size, an aggressor side and a timestamp. The tape is history; the book is the current state."],"detail":["The tape is the immutable record of executed trades, each with price, size, aggressor and timestamp.","The book is current state; the tape is history. Replaying the tape must reconstruct the book exactly, or your data layer is broken."]}},{"id":"queue","x":2,"z":2,"color":"teal","glyph":"grid","label":"Queue position","hidden":true,"info":{"title":"Queue position","body":["Your rank at your price. If 4,000 shares are ahead of you and 500 arrive, you do not trade. Queue position is the real state variable of a resting order."],"detail":["Queue position is the number of shares ahead of you at your price; it falls only when those orders trade or cancel.","This is why two resting orders at the same price are not equivalent: one may be at the front, the other behind thousands of shares."]}},{"id":"hidden","x":-2,"z":-2,"color":"sand","glyph":"box","label":"Hidden liquidity","hidden":true,"info":{"title":"Hidden liquidity","body":["Iceberg and reserve orders expose a slice and hide the rest. The visible book understates true depth — which is why size can vanish exactly when you need it."],"detail":["Iceberg and reserve orders display a small slice and refill it only after the visible part trades.","Hidden liquidity makes the visible book understate true depth, and the missing size tends to vanish precisely when you reach for it."]}}],"links":[{"from":"buyers","to":"exchange"},{"from":"sellers","to":"exchange"},{"from":"exchange","to":"book"},{"from":"exchange","to":"tape"},{"from":"hidden","to":"book"},{"from":"queue","to":"book"}],"steps":[{"title":"Two sides","caption":"Every market is two queues: buyers resting on the bid, sellers resting on the ask. The chart you see is a summary of these two queues.","focus":["buyers","sellers"]},{"title":"The book","caption":"Orders land in the book, sorted by price then time. The best bid and best ask form the inside; the spread is the distance between them.","focus":["exchange","book"],"reveal":["book"]},{"title":"Matching","caption":"When a marketable order arrives it walks the book, trading at each resting price until it is filled or the book is empty. Every fill prints to the tape.","focus":["exchange","tape"],"reveal":["tape"]},{"title":"Priority","caption":"Price first, then time. The queue ahead of you is the reason a resting order is not a promise of a fill — it is a place in line.","focus":["queue","book"],"reveal":["queue"]},{"title":"What you cannot see","caption":"Iceberg orders hide size. The book you see is a lower bound on depth, and the hidden part is the part that disappears when you reach for it.","focus":["hidden","book"],"reveal":["hidden"]}]}</script>
+<script type="application/json" id="curriculum-data">[{"id":"foundations","num":"01","title":"Foundations","color":"sand","blurb":"What a market actually is.","lessons":[{"slug":"market-microstructure","title":"The order book is the market","blurb":"Prices are not numbers that arrive from nowhere. They are the last trade of a queue, and the queue is the thing you are really trading.","minutes":15,"url":"../../lessons/market-microstructure/"},{"slug":"market-data","title":"Feeds, timestamps and the shape of data","blurb":"A tick is not a row. It is an event with a venue, a sequence number, an event time and an ingest time — and confusing the last two is how look-ahead bias is born.","minutes":14,"url":"../../lessons/market-data/"}]},{"id":"data","num":"02","title":"Data","color":"green","blurb":"Turning a firehose into a dataset.","lessons":[{"slug":"tick-pipeline","title":"Build a tick pipeline that survives","blurb":"Capture, decode, normalise, partition, store, replay. The boring layer that decides whether every result in this course is real.","minutes":16,"url":"../../lessons/tick-pipeline/"},{"slug":"point-in-time","title":"Point-in-time truth","blurb":"The universe you trade is not the universe that exists today. Survivorship bias, restatements and ticker reuse will quietly inflate every result you produce.","minutes":15,"url":"../../lessons/point-in-time/"}]},{"id":"research","num":"03","title":"Research","color":"violet","blurb":"Statistics, factors, self-deception.","lessons":[{"slug":"returns","title":"Returns, noise and the statistics that matter","blurb":"Before you find alpha, learn to describe the noise. Most 'discoveries' are a t-statistic that was computed on the wrong denominator.","minutes":14,"url":"../../lessons/returns/"},{"slug":"factors","title":"Factors and the cross-section","blurb":"A factor is a return stream you can explain. The cross-section is where most equity alpha actually lives — and where most data-snooping happens.","minutes":17,"url":"../../lessons/factors/"},{"slug":"overfitting","title":"Overfitting, and how to not fool yourself","blurb":"The most expensive bug in quant research is not in the code. It is in the selection process that produced the strategy.","minutes":16,"url":"../../lessons/overfitting/"}]},{"id":"backtesting","num":"04","title":"Backtesting","color":"orange","blurb":"Engines, assumptions and costs.","lessons":[{"slug":"event-engine","title":"An event-driven backtester from scratch","blurb":"A clock, a queue, a portfolio and a fill model. Once you have written one, you can never again be impressed by a backtest you did not write.","minutes":20,"url":"../../lessons/event-engine/"},{"slug":"vector-backtest","title":"Vectorised backtests, and when they are fine","blurb":"Ten thousand times faster, and wrong in a way that is hard to see. Know the assumptions you are buying.","minutes":13,"url":"../../lessons/vector-backtest/"},{"slug":"costs","title":"Costs, slippage and market impact","blurb":"Alpha is what is left after the market charges you for the privilege of trading. Model the charge or you are modelling a fantasy.","minutes":15,"url":"../../lessons/costs/"}]},{"id":"execution","num":"05","title":"Execution","color":"blue","blurb":"Matching, making, slicing.","lessons":[{"slug":"matching-engine","title":"Build a matching engine","blurb":"Price–time priority, a few order types, and a loop that never stops. This is the heart of every exchange and every serious simulator.","minutes":19,"url":"../../lessons/matching-engine/"},{"slug":"market-making","title":"Market making and inventory risk","blurb":"You earn the spread for providing immediacy, and you pay for it in adverse selection. The job is to stay in business long enough for the spread to add up.","minutes":18,"url":"../../lessons/market-making/"},{"slug":"execution-algos","title":"TWAP, VWAP and Almgren–Chriss","blurb":"A parent order is a schedule, not a market order. How you slice it determines both your impact and your exposure.","minutes":15,"url":"../../lessons/execution-algos/"}]},{"id":"risk","num":"06","title":"Risk","color":"rose","blurb":"Sizing, tails and survival.","lessons":[{"slug":"risk-metrics","title":"VaR, CVaR and drawdown","blurb":"Risk is not volatility. It is the shape of the left tail, and the number that tells you how much you can lose before you are forced to stop.","minutes":15,"url":"../../lessons/risk-metrics/"},{"slug":"portfolio","title":"Markowitz, risk parity and Kelly","blurb":"Three ways to turn a set of return forecasts into weights — and one uncomfortable truth about estimation error.","minutes":17,"url":"../../lessons/portfolio/"},{"slug":"sizing","title":"Position sizing and volatility targeting","blurb":"The signal decides direction. The size decides whether you survive being wrong — and it is a bigger lever than the signal itself.","minutes":13,"url":"../../lessons/sizing/"}]},{"id":"production","num":"07","title":"Production","color":"teal","blurb":"Live money, monitors, kill switches.","lessons":[{"slug":"live","title":"From backtest to live: OMS and EMS","blurb":"A live system is a state machine with a network on the side. Orders duplicate, connections drop, and the exchange is the only source of truth.","minutes":18,"url":"../../lessons/live/"},{"slug":"monitoring","title":"Monitoring, attribution and the kill switch","blurb":"A strategy that is live but unmonitored is a backtest with real money attached. You need to know, in minutes, whether it is doing what you think.","minutes":15,"url":"../../lessons/monitoring/"}]}]</script>
+<script src="../../assets/vendor/three.min.js"></script>
+<script src="../../assets/js/icons.js"></script>
+<script src="../../assets/js/stage3d.js"></script>
+<script src="../../assets/js/app.js"></script>
+</body>
+</html>

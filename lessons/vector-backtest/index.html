@@ -1,0 +1,218 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Vectorised backtests, and when they are fine — Trading_Dia</title>
+<meta name="description" content="Ten thousand times faster, and wrong in a way that is hard to see. Know the assumptions you are buying.">
+<meta name="theme-color" content="#f4ebe0">
+<link rel="icon" href="../../assets/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../../assets/css/style.css">
+<script>try{var t=JSON.parse(localStorage.getItem('qdt:theme'));if(t==='dark'||t==='light')document.documentElement.dataset.theme=t;}catch(e){}</script>
+</head>
+<body data-lesson="vector-backtest">
+<a class="skip" href="#main">Skip to content</a>
+<header class="topbar">
+  <button class="iconbtn menu-btn" id="menu-btn" aria-label="Open course menu" aria-expanded="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button>
+  <a class="brand" href="../../index.html"><svg class="brand__logo" viewBox="0 0 32 32" aria-hidden="true">
+  <path d="M16 10.6V15.4M8.2 19.4V15.4H23.8V18.6" fill="none" stroke="#1d1b18" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/>
+  <rect x="9" y="2.4" width="14" height="8.6" rx="2.6" fill="#fcd4ad" stroke="#1d1b18" stroke-width="2"/>
+  <rect x="2" y="19.4" width="12.4" height="9" rx="2.6" fill="#a9c5e8" stroke="#1d1b18" stroke-width="2"/>
+  <path d="M18 20.4V27.2A5.8 2.2 0 0 0 29.6 27.2V20.4Z" fill="#cbbae6" stroke="#1d1b18" stroke-width="1.6"/>
+  <ellipse cx="23.8" cy="20.4" rx="5.8" ry="2.2" fill="#ece4f6" stroke="#1d1b18" stroke-width="1.6"/>
+</svg><span class="brand__name">Trading<em>_dia</em></span></a>
+  <span class="brand__tag">interactive course</span>
+  <div class="topbar__spacer"></div>
+  <button class="searchbtn" id="search-btn" aria-label="Search lessons"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"><circle cx="10.5" cy="10.5" r="6.5"/><path d="M15.5 15.5L21 21"/></svg><span>Search lessons</span><kbd>/</kbd></button>
+  <button class="iconbtn" id="theme-btn" aria-label="Toggle theme"></button>
+</header>
+<div class="drawer-backdrop"></div>
+<div class="shell">
+  <aside class="sidebar" id="sidebar">
+  <div class="tree-root">The quant stack<span class="tree-root__meta">18 lessons</span></div>
+  <nav class="course" aria-label="Course"><div class="chapter" data-open="false">
+      <button class="chapter__head" type="button" aria-expanded="false">
+        <span class="chapter__num">01</span>
+        <span class="chapter__dot" style="background:var(--sand-tile)"></span>
+        <span class="chapter__title">Foundations</span>
+        <span class="chapter__count">2</span>
+        <svg class="chapter__chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M6 9l6 6 6-6"/></svg>
+      </button>
+      <div class="chapter__lessons"><a class="lesson-link" data-slug="market-microstructure" href="../../lessons/market-microstructure/"><span class="lesson-link__mark">✓</span><span class="lesson-link__text">The order book is the market</span></a><a class="lesson-link" data-slug="market-data" href="../../lessons/market-data/"><span class="lesson-link__mark">✓</span><span class="lesson-link__text">Feeds, timestamps and the shape of data</span></a></div>
+    </div><div class="chapter" data-open="false">
+      <button class="chapter__head" type="button" aria-expanded="false">
+        <span class="chapter__num">02</span>
+        <span class="chapter__dot" style="background:var(--green-tile)"></span>
+        <span class="chapter__title">Data</span>
+        <span class="chapter__count">2</span>
+        <svg class="chapter__chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M6 9l6 6 6-6"/></svg>
+      </button>
+      <div class="chapter__lessons"><a class="lesson-link" data-slug="tick-pipeline" href="../../lessons/tick-pipeline/"><span class="lesson-link__mark">✓</span><span class="lesson-link__text">Build a tick pipeline that survives</span></a><a class="lesson-link" data-slug="point-in-time" href="../../lessons/point-in-time/"><span class="lesson-link__mark">✓</span><span class="lesson-link__text">Point-in-time truth</span></a></div>
+    </div><div class="chapter" data-open="false">
+      <button class="chapter__head" type="button" aria-expanded="false">
+        <span class="chapter__num">03</span>
+        <span class="chapter__dot" style="background:var(--violet-tile)"></span>
+        <span class="chapter__title">Research</span>
+        <span class="chapter__count">3</span>
+        <svg class="chapter__chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M6 9l6 6 6-6"/></svg>
+      </button>
+      <div class="chapter__lessons"><a class="lesson-link" data-slug="returns" href="../../lessons/returns/"><span class="lesson-link__mark">✓</span><span class="lesson-link__text">Returns, noise and the statistics that matter</span></a><a class="lesson-link" data-slug="factors" href="../../lessons/factors/"><span class="lesson-link__mark">✓</span><span class="lesson-link__text">Factors and the cross-section</span></a><a class="lesson-link" data-slug="overfitting" href="../../lessons/overfitting/"><span class="lesson-link__mark">✓</span><span class="lesson-link__text">Overfitting, and how to not fool yourself</span></a></div>
+    </div><div class="chapter" data-open="true">
+      <button class="chapter__head" type="button" aria-expanded="true">
+        <span class="chapter__num">04</span>
+        <span class="chapter__dot" style="background:var(--orange-tile)"></span>
+        <span class="chapter__title">Backtesting</span>
+        <span class="chapter__count">3</span>
+        <svg class="chapter__chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M6 9l6 6 6-6"/></svg>
+      </button>
+      <div class="chapter__lessons"><a class="lesson-link" data-slug="event-engine" href="../../lessons/event-engine/"><span class="lesson-link__mark">✓</span><span class="lesson-link__text">An event-driven backtester from scratch</span></a><a class="lesson-link" data-slug="vector-backtest" href="../../lessons/vector-backtest/" aria-current="page"><span class="lesson-link__mark">✓</span><span class="lesson-link__text">Vectorised backtests, and when they are fine</span></a><a class="lesson-link" data-slug="costs" href="../../lessons/costs/"><span class="lesson-link__mark">✓</span><span class="lesson-link__text">Costs, slippage and market impact</span></a></div>
+    </div><div class="chapter" data-open="false">
+      <button class="chapter__head" type="button" aria-expanded="false">
+        <span class="chapter__num">05</span>
+        <span class="chapter__dot" style="background:var(--blue-tile)"></span>
+        <span class="chapter__title">Execution</span>
+        <span class="chapter__count">3</span>
+        <svg class="chapter__chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M6 9l6 6 6-6"/></svg>
+      </button>
+      <div class="chapter__lessons"><a class="lesson-link" data-slug="matching-engine" href="../../lessons/matching-engine/"><span class="lesson-link__mark">✓</span><span class="lesson-link__text">Build a matching engine</span></a><a class="lesson-link" data-slug="market-making" href="../../lessons/market-making/"><span class="lesson-link__mark">✓</span><span class="lesson-link__text">Market making and inventory risk</span></a><a class="lesson-link" data-slug="execution-algos" href="../../lessons/execution-algos/"><span class="lesson-link__mark">✓</span><span class="lesson-link__text">TWAP, VWAP and Almgren–Chriss</span></a></div>
+    </div><div class="chapter" data-open="false">
+      <button class="chapter__head" type="button" aria-expanded="false">
+        <span class="chapter__num">06</span>
+        <span class="chapter__dot" style="background:var(--rose-tile)"></span>
+        <span class="chapter__title">Risk</span>
+        <span class="chapter__count">3</span>
+        <svg class="chapter__chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M6 9l6 6 6-6"/></svg>
+      </button>
+      <div class="chapter__lessons"><a class="lesson-link" data-slug="risk-metrics" href="../../lessons/risk-metrics/"><span class="lesson-link__mark">✓</span><span class="lesson-link__text">VaR, CVaR and drawdown</span></a><a class="lesson-link" data-slug="portfolio" href="../../lessons/portfolio/"><span class="lesson-link__mark">✓</span><span class="lesson-link__text">Markowitz, risk parity and Kelly</span></a><a class="lesson-link" data-slug="sizing" href="../../lessons/sizing/"><span class="lesson-link__mark">✓</span><span class="lesson-link__text">Position sizing and volatility targeting</span></a></div>
+    </div><div class="chapter" data-open="false">
+      <button class="chapter__head" type="button" aria-expanded="false">
+        <span class="chapter__num">07</span>
+        <span class="chapter__dot" style="background:var(--teal-tile)"></span>
+        <span class="chapter__title">Production</span>
+        <span class="chapter__count">2</span>
+        <svg class="chapter__chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M6 9l6 6 6-6"/></svg>
+      </button>
+      <div class="chapter__lessons"><a class="lesson-link" data-slug="live" href="../../lessons/live/"><span class="lesson-link__mark">✓</span><span class="lesson-link__text">From backtest to live: OMS and EMS</span></a><a class="lesson-link" data-slug="monitoring" href="../../lessons/monitoring/"><span class="lesson-link__mark">✓</span><span class="lesson-link__text">Monitoring, attribution and the kill switch</span></a></div>
+    </div></nav>
+  <div class="sidebar__foot">
+    18 lessons · 7 modules · 5h of reading.<br>
+    Progress is saved in your browser. <a href="../../index.html">Course map</a>.
+  </div>
+</aside>
+  <main class="main" id="main">
+    <article class="lesson">
+      <header class="lesson-head">
+        <div class="lesson-head__row">
+          <span class="eyebrow">04 · Backtesting</span>
+          <span class="pill">02 / 03</span>
+          <span class="pill">13 min</span>
+          <span class="pill">vectorisation</span><span class="pill">numpy</span><span class="pill">signal</span><span class="pill">assumptions</span>
+        </div>
+        <h1 class="lesson-title">Vectorised backtests, and when they are fine</h1>
+        <p class="lesson-sub">Ten thousand times faster, and wrong in a way that is hard to see. Know the assumptions you are buying.</p>
+        <div class="lesson-meta">
+          <span><strong>6</strong> interactive steps</span>
+          <span><strong>6</strong> components</span>
+          <span>click any tile for notes + depth</span>
+        </div>
+      </header>
+
+      <section class="stage-card" aria-label="Interactive diagram">
+        <div class="stage" id="stage">
+          <div class="stage__hud">
+            <div class="stage__caption"></div>
+            <div class="stage__tools">
+              <button class="tool" id="tool-rotl" type="button" aria-label="Rotate left"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"><path d="M4 12a8 8 0 1 0 3-6.2"/><path d="M4 4v5h5"/></svg></button>
+              <button class="tool" id="tool-rotr" type="button" aria-label="Rotate right"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"><path d="M20 12a8 8 0 1 1-3-6.2"/><path d="M20 4v5h-5"/></svg></button>
+              <button class="tool" id="tool-fit" type="button" aria-label="Reset view"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/></svg></button>
+            </div>
+          </div>
+          <div class="stage__legend"></div>
+          <div class="stage__hint">drag to orbit · scroll to zoom · click a tile</div>
+          <div class="inspector" id="inspector" hidden>
+            <div class="inspector__top"><span class="inspector__dot"></span><span class="inspector__title"></span><button class="inspector__close" type="button" aria-label="Close">×</button></div>
+            <div class="inspector__body"></div>
+          </div>
+        </div>
+        <div class="timeline" id="timeline">
+          <div class="timeline__head"><span class="eyebrow">Walkthrough</span><span class="timeline__count" id="step-count">1 / 6</span></div>
+          <div class="timeline__track"><div class="timeline__rail"></div><div class="timeline__fill"></div></div>
+        </div>
+        <div class="stage-foot">
+          <button class="btn btn--ghost" id="prev-step" type="button">← Back</button>
+          <button class="btn btn--primary" id="next-step" type="button"><span id="next-label">Next step</span> →</button>
+          <span class="stage-foot__spacer"></span>
+          <span class="stage-foot__note">hidden tiles appear only when you click +</span>
+        </div>
+      </section>
+
+      <div class="prose"><section id="idea"><h2><span class="h2num">01</span>The idea</h2><p>A vectorised backtest computes positions for every timestamp at once, then takes a dot product with returns. It is a matrix operation, it runs in milliseconds, and it is the right tool for <strong>signal research</strong> — where you are asking "does this ranking predict returns?" rather than "what would my P&amp;L have been?".</p><p>The assumptions are strong: fills at a known price, no queue, no market impact, no path dependence, and a position that can be changed instantly at the close. Each assumption is a simplification, and the size of the error is proportional to your turnover.</p><p>The correct discipline is to use the fast engine for <strong>screening</strong> and the event engine for <strong>confirmation</strong>. If a signal only works in the vector engine, it is a signal about the data, not about the market.</p><p>There is one more trap: overlapping windows. A 20-day momentum signal computed daily produces 20 overlapping observations per day, so your effective sample size is 1/20th of what it looks like and your t-statistics are inflated by roughly sqrt(20).</p></section>
+<section id="scratch"><h2><span class="h2num">02</span>Build it from scratch</h2><div class="code">
+  <div class="code__bar"><span class="lang">python</span><span class="src">vectorbt.py</span><button class="code__copy" type="button">copy</button></div>
+  <pre><code><span class="tok-k">import</span> numpy <span class="tok-k">as</span> np
+<span class="tok-k">import</span> pandas <span class="tok-k">as</span> pd
+
+<span class="tok-k">def</span> vector_backtest(signal: pd.DataFrame, fwd_ret: pd.DataFrame,
+                    cost_bps: float = <span class="tok-n">1.0</span>, long_only: bool = <span class="tok-k">False</span>):
+    <span class="tok-s">""</span><span class="tok-s">"signal / fwd_ret: index=date, columns=symbol, already aligned."</span><span class="tok-s">""</span>
+    w = signal.div(signal.abs().sum(axis=<span class="tok-n">1</span>).replace(<span class="tok-n">0</span>, np.nan), axis=<span class="tok-n">0</span>)
+    <span class="tok-k">if</span> long_only:
+        w = w.clip(lower=<span class="tok-n">0</span>)
+        w = w.div(w.sum(axis=<span class="tok-n">1</span>).replace(<span class="tok-n">0</span>, np.nan), axis=<span class="tok-n">0</span>)
+    w = w.fillna(<span class="tok-n">0.0</span>)
+
+    gross = (w * fwd_ret).sum(axis=<span class="tok-n">1</span>)
+    turnover = w.diff().abs().sum(axis=<span class="tok-n">1</span>).fillna(w.abs().sum(axis=<span class="tok-n">1</span>))
+    net = gross - turnover * (cost_bps / 10_000)
+    equity = (<span class="tok-n">1</span> + net).cumprod()
+    <span class="tok-k">return</span> {<span class="tok-s">"gross"</span>: gross, <span class="tok-s">"net"</span>: net, <span class="tok-s">"turnover"</span>: turnover, <span class="tok-s">"equity"</span>: equity}
+
+<span class="tok-k">def</span> sharpe(r, periods=<span class="tok-n">252</span>):
+    <span class="tok-k">return</span> np.sqrt(periods) * r.mean() / r.std(ddof=<span class="tok-n">1</span>)
+
+<span class="tok-k">def</span> effective_sample(r, overlap=<span class="tok-n">1</span>):
+    <span class="tok-s">""</span><span class="tok-s">"Shrink the t-stat for overlapping labels."</span><span class="tok-s">""</span>
+    n = len(r)
+    <span class="tok-k">return</span> n / overlap</code></pre>
+</div><ul><li>The alignment <code>w <em> fwd_ret</code> is the whole trick and the whole danger. Always assert that <code>fwd_ret</code> is the </em>next* period's return.</li><li>Turnover is the bridge between the vector world and the real one: it tells you how much the cost assumption will matter.</li><li>Use this for screening hundreds of variants, then confirm the survivors in the event engine. That division of labour is the point.</li></ul></section>
+<section id="field"><h2><span class="h2num">03</span>From the field</h2><p class="lede">From <strong>vectorbt</strong> — <a href="https://github.com/polakowo/vectorbt" target="_blank" rel="noopener">Vectorised research at scale</a>.</p><div class="code">
+  <div class="code__bar"><span class="lang">text</span><span class="src">vectorbt</span><button class="code__copy" type="button">copy</button></div>
+  <pre><code><span class="tok-c"># vectorbt: parameter grids, fast, with a Numba backend.</span>
+<span class="tok-k">import</span> vectorbt <span class="tok-k">as</span> vbt
+pf = vbt.Portfolio.from_signals(close, entries, exits,
+                                fees=<span class="tok-n">0.0005</span>, slippage=<span class="tok-n">0.0005</span>)
+pf.stats()
+<span class="tok-c"># from_signals is vectorised; the fill model is explicit and simple.</span></code></pre>
+</div><ul><li>vectorbt is the reference for fast parameter sweeps: it vectorises the portfolio simulation and reports turnover, fees and drawdown.</li><li>Its fill model is deliberately simple — which is exactly why it is a screening tool, not a confirmation tool.</li></ul></section>
+<section id="pitfalls"><h2><span class="h2num">04</span>Where it goes wrong</h2><div class="callout callout--warn"><span class="callout__icon">!</span><div class="callout__body"><p><strong>Off-by-one alignment.</strong> The single most common bug in vectorised research.</p></div></div><div class="callout callout--warn"><span class="callout__icon">!</span><div class="callout__body"><p><strong>No costs.</strong> Turnover is the multiplier on every cost assumption.</p></div></div><div class="callout callout--warn"><span class="callout__icon">!</span><div class="callout__body"><p><strong>Overlapping labels.</strong> Inflates t-stats by roughly the square root of the overlap.</p></div></div></section>
+<section id="exercise"><h2><span class="h2num">05</span>Do the work</h2><div class="exercise"><div class="exercise__title"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"><path d="M5 21V4M5 4h11l-2 4 2 4H5"/></svg>Try it</div><ol><li>Deliberately shift <code>fwd_ret</code> by one row and measure how much the Sharpe changes. Write an assertion that catches it.</li><li>Sweep cost from 0 to 20 bps and plot the Sharpe decay.</li><li>Re-run the same signal in the event engine and report the difference.</li></ol></div></section>
+<section id="deeper"><h2><span class="h2num">06</span>Go deeper</h2><p>Twelve minutes of reading is a start. These are the sources worth your next hour.</p><div class="deeper"><a href="https://github.com/polakowo/vectorbt" target="_blank" rel="noopener"><b>vectorbt ↗</b><span>polakowo · vectorised portfolio simulation</span></a><a href="https://numpy.org/doc/stable/user/absolute_beginners.html" target="_blank" rel="noopener"><b>NumPy for quants ↗</b><span>various · the array model</span></a><a href="https://github.com/quantopian/zipline" target="_blank" rel="noopener"><b>Zipline ↗</b><span>Quantopian · the event-based counterpart</span></a></div></section></div>
+
+      <nav class="lesson-nav" aria-label="Lesson navigation">
+        <a href="../../lessons/event-engine/"><small>← Previous</small><b>An event-driven backtester from scratch</b></a>
+        <a class="next" href="../../lessons/costs/"><small>Next →</small><b>Costs, slippage and market impact</b></a>
+      </nav>
+    </article>
+  </main>
+  <aside class="rail">
+    <div class="rail__block"><div class="rail__title">Walkthrough</div><div class="rail__steps" id="rail-steps"></div></div>
+    <div class="rail__block"><div class="rail__title">On this page</div><nav class="rail__toc"><a href="#idea">The idea</a><a href="#scratch">Build it from scratch</a><a href="#field">From the field</a><a href="#pitfalls">Where it goes wrong</a><a href="#exercise">Do the work</a><a href="#deeper">Go deeper</a></nav></div>
+    <div class="rail__block"><div class="rail__note">Every diagram is live 3D. Drag to orbit, scroll to zoom, click a tile for the overview and the in-depth notes. Use ← → to step.</div></div>
+  </aside>
+</div>
+<div class="tip" id="tip"></div>
+<div class="sx" id="sx" hidden>
+  <div class="sx__dialog" role="dialog" aria-modal="true" aria-label="Search lessons">
+    <input class="sx__input" type="text" placeholder="Search lessons — order book, backtest, Kelly…" autocomplete="off">
+    <div class="sx__list"></div>
+    <div class="sx__foot"><span><kbd>↑</kbd><kbd>↓</kbd> navigate</span><span><kbd>enter</kbd> open</span><span><kbd>esc</kbd> close</span></div>
+  </div>
+</div>
+<script type="application/json" id="scene-data">{"nodes":[{"id":"signals","x":-2,"z":0,"color":"blue","glyph":"cpu","label":"Signal matrix","info":{"title":"Signal matrix","body":["Dates × symbols. One row per rebalance, one column per instrument."],"detail":["The signal matrix is dates by symbols: one row per rebalance, one column per instrument.","It is the input to everything that follows, and its alignment is the most common source of silent bugs."]}},{"id":"weights","x":-1,"z":0,"color":"green","glyph":"scale","label":"Weights","hidden":true,"info":{"title":"Weights","body":["Signal normalised to a target exposure. Long/short, dollar-neutral, or long-only."],"detail":["Weights normalise the signal to a target exposure: long/short, dollar-neutral or long-only.","The normalisation is a risk decision disguised as a coding detail."]}},{"id":"rets","x":0,"z":0,"color":"violet","glyph":"chart","label":"Return matrix","info":{"title":"Return matrix","body":["Forward returns aligned to the weight row. Misalignment by one row is the classic off-by-one."],"detail":["The return matrix holds forward returns aligned so row T of weights meets the return from T to T+1.","An off-by-one row shift is the classic vectorised-backtest bug and it usually improves the Sharpe, which is why it survives."]}},{"id":"dot","x":1,"z":0,"color":"orange","glyph":"grid","label":"Dot product","hidden":true,"info":{"title":"Dot product","body":["Sum of weight × return per period. The entire backtest, in one line."],"detail":["The dot product of weights and returns per period is the entire backtest in one line.","It is fast and transparent, and it hides every assumption about fills, impact and path dependence."]}},{"id":"equity","x":2,"z":0,"color":"teal","glyph":"pulse","label":"Equity curve","info":{"title":"Equity curve","body":["Cumulative product of (1 + portfolio return). The output you will be tempted to over-interpret."],"detail":["The equity curve is the cumulative product of (1 + portfolio return).","A curve is not evidence until you have costs, a sample period and a t-statistic."]}},{"id":"overlap","x":0,"z":2,"color":"rose","glyph":"alert","label":"Overlapping labels","hidden":true,"info":{"title":"Overlapping labels","body":["Daily rebalancing of a 20-day signal creates 20× correlated observations. Inflate the standard error by sqrt(20)."],"detail":["Overlapping labels make daily observations highly correlated, so the effective sample is much smaller than n.","Inflate the standard error by roughly the square root of the overlap or you will believe a ghost."]}}],"links":[{"from":"signals","to":"weights"},{"from":"weights","to":"dot"},{"from":"rets","to":"dot"},{"from":"dot","to":"equity"},{"from":"overlap","to":"equity"}],"steps":[{"title":"Signals","caption":"A matrix of predictions: dates by symbols. This is the input to everything that follows.","focus":["signals"]},{"title":"Weights","caption":"Normalise to target exposure. The choice of normalisation is a risk decision disguised as a coding detail.","focus":["weights"],"reveal":["weights"]},{"title":"Returns","caption":"Forward returns, aligned so that row T of weights meets the return from T to T+1. One row off and the result is fiction.","focus":["rets"]},{"title":"Dot product","caption":"The whole backtest: sum of weight times return, per period. Fast, transparent, and assumption-heavy.","focus":["dot"],"reveal":["dot"]},{"title":"Equity","caption":"Compound the period returns. Now you have a curve — and a curve is not evidence until you have costs and a t-stat.","focus":["equity"]},{"title":"Overlap","caption":"Overlapping labels make your effective sample much smaller. Adjust the standard error or you will believe a ghost.","focus":["overlap"],"reveal":["overlap"]}]}</script>
+<script type="application/json" id="curriculum-data">[{"id":"foundations","num":"01","title":"Foundations","color":"sand","blurb":"What a market actually is.","lessons":[{"slug":"market-microstructure","title":"The order book is the market","blurb":"Prices are not numbers that arrive from nowhere. They are the last trade of a queue, and the queue is the thing you are really trading.","minutes":15,"url":"../../lessons/market-microstructure/"},{"slug":"market-data","title":"Feeds, timestamps and the shape of data","blurb":"A tick is not a row. It is an event with a venue, a sequence number, an event time and an ingest time — and confusing the last two is how look-ahead bias is born.","minutes":14,"url":"../../lessons/market-data/"}]},{"id":"data","num":"02","title":"Data","color":"green","blurb":"Turning a firehose into a dataset.","lessons":[{"slug":"tick-pipeline","title":"Build a tick pipeline that survives","blurb":"Capture, decode, normalise, partition, store, replay. The boring layer that decides whether every result in this course is real.","minutes":16,"url":"../../lessons/tick-pipeline/"},{"slug":"point-in-time","title":"Point-in-time truth","blurb":"The universe you trade is not the universe that exists today. Survivorship bias, restatements and ticker reuse will quietly inflate every result you produce.","minutes":15,"url":"../../lessons/point-in-time/"}]},{"id":"research","num":"03","title":"Research","color":"violet","blurb":"Statistics, factors, self-deception.","lessons":[{"slug":"returns","title":"Returns, noise and the statistics that matter","blurb":"Before you find alpha, learn to describe the noise. Most 'discoveries' are a t-statistic that was computed on the wrong denominator.","minutes":14,"url":"../../lessons/returns/"},{"slug":"factors","title":"Factors and the cross-section","blurb":"A factor is a return stream you can explain. The cross-section is where most equity alpha actually lives — and where most data-snooping happens.","minutes":17,"url":"../../lessons/factors/"},{"slug":"overfitting","title":"Overfitting, and how to not fool yourself","blurb":"The most expensive bug in quant research is not in the code. It is in the selection process that produced the strategy.","minutes":16,"url":"../../lessons/overfitting/"}]},{"id":"backtesting","num":"04","title":"Backtesting","color":"orange","blurb":"Engines, assumptions and costs.","lessons":[{"slug":"event-engine","title":"An event-driven backtester from scratch","blurb":"A clock, a queue, a portfolio and a fill model. Once you have written one, you can never again be impressed by a backtest you did not write.","minutes":20,"url":"../../lessons/event-engine/"},{"slug":"vector-backtest","title":"Vectorised backtests, and when they are fine","blurb":"Ten thousand times faster, and wrong in a way that is hard to see. Know the assumptions you are buying.","minutes":13,"url":"../../lessons/vector-backtest/"},{"slug":"costs","title":"Costs, slippage and market impact","blurb":"Alpha is what is left after the market charges you for the privilege of trading. Model the charge or you are modelling a fantasy.","minutes":15,"url":"../../lessons/costs/"}]},{"id":"execution","num":"05","title":"Execution","color":"blue","blurb":"Matching, making, slicing.","lessons":[{"slug":"matching-engine","title":"Build a matching engine","blurb":"Price–time priority, a few order types, and a loop that never stops. This is the heart of every exchange and every serious simulator.","minutes":19,"url":"../../lessons/matching-engine/"},{"slug":"market-making","title":"Market making and inventory risk","blurb":"You earn the spread for providing immediacy, and you pay for it in adverse selection. The job is to stay in business long enough for the spread to add up.","minutes":18,"url":"../../lessons/market-making/"},{"slug":"execution-algos","title":"TWAP, VWAP and Almgren–Chriss","blurb":"A parent order is a schedule, not a market order. How you slice it determines both your impact and your exposure.","minutes":15,"url":"../../lessons/execution-algos/"}]},{"id":"risk","num":"06","title":"Risk","color":"rose","blurb":"Sizing, tails and survival.","lessons":[{"slug":"risk-metrics","title":"VaR, CVaR and drawdown","blurb":"Risk is not volatility. It is the shape of the left tail, and the number that tells you how much you can lose before you are forced to stop.","minutes":15,"url":"../../lessons/risk-metrics/"},{"slug":"portfolio","title":"Markowitz, risk parity and Kelly","blurb":"Three ways to turn a set of return forecasts into weights — and one uncomfortable truth about estimation error.","minutes":17,"url":"../../lessons/portfolio/"},{"slug":"sizing","title":"Position sizing and volatility targeting","blurb":"The signal decides direction. The size decides whether you survive being wrong — and it is a bigger lever than the signal itself.","minutes":13,"url":"../../lessons/sizing/"}]},{"id":"production","num":"07","title":"Production","color":"teal","blurb":"Live money, monitors, kill switches.","lessons":[{"slug":"live","title":"From backtest to live: OMS and EMS","blurb":"A live system is a state machine with a network on the side. Orders duplicate, connections drop, and the exchange is the only source of truth.","minutes":18,"url":"../../lessons/live/"},{"slug":"monitoring","title":"Monitoring, attribution and the kill switch","blurb":"A strategy that is live but unmonitored is a backtest with real money attached. You need to know, in minutes, whether it is doing what you think.","minutes":15,"url":"../../lessons/monitoring/"}]}]</script>
+<script src="../../assets/vendor/three.min.js"></script>
+<script src="../../assets/js/icons.js"></script>
+<script src="../../assets/js/stage3d.js"></script>
+<script src="../../assets/js/app.js"></script>
+</body>
+</html>

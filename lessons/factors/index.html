@@ -1,0 +1,222 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Factors and the cross-section — Trading_Dia</title>
+<meta name="description" content="A factor is a return stream you can explain. The cross-section is where most equity alpha actually lives — and where most data-snooping happens.">
+<meta name="theme-color" content="#f4ebe0">
+<link rel="icon" href="../../assets/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../../assets/css/style.css">
+<script>try{var t=JSON.parse(localStorage.getItem('qdt:theme'));if(t==='dark'||t==='light')document.documentElement.dataset.theme=t;}catch(e){}</script>
+</head>
+<body data-lesson="factors">
+<a class="skip" href="#main">Skip to content</a>
+<header class="topbar">
+  <button class="iconbtn menu-btn" id="menu-btn" aria-label="Open course menu" aria-expanded="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button>
+  <a class="brand" href="../../index.html"><svg class="brand__logo" viewBox="0 0 32 32" aria-hidden="true">
+  <path d="M16 10.6V15.4M8.2 19.4V15.4H23.8V18.6" fill="none" stroke="#1d1b18" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/>
+  <rect x="9" y="2.4" width="14" height="8.6" rx="2.6" fill="#fcd4ad" stroke="#1d1b18" stroke-width="2"/>
+  <rect x="2" y="19.4" width="12.4" height="9" rx="2.6" fill="#a9c5e8" stroke="#1d1b18" stroke-width="2"/>
+  <path d="M18 20.4V27.2A5.8 2.2 0 0 0 29.6 27.2V20.4Z" fill="#cbbae6" stroke="#1d1b18" stroke-width="1.6"/>
+  <ellipse cx="23.8" cy="20.4" rx="5.8" ry="2.2" fill="#ece4f6" stroke="#1d1b18" stroke-width="1.6"/>
+</svg><span class="brand__name">Trading<em>_dia</em></span></a>
+  <span class="brand__tag">interactive course</span>
+  <div class="topbar__spacer"></div>
+  <button class="searchbtn" id="search-btn" aria-label="Search lessons"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"><circle cx="10.5" cy="10.5" r="6.5"/><path d="M15.5 15.5L21 21"/></svg><span>Search lessons</span><kbd>/</kbd></button>
+  <button class="iconbtn" id="theme-btn" aria-label="Toggle theme"></button>
+</header>
+<div class="drawer-backdrop"></div>
+<div class="shell">
+  <aside class="sidebar" id="sidebar">
+  <div class="tree-root">The quant stack<span class="tree-root__meta">18 lessons</span></div>
+  <nav class="course" aria-label="Course"><div class="chapter" data-open="false">
+      <button class="chapter__head" type="button" aria-expanded="false">
+        <span class="chapter__num">01</span>
+        <span class="chapter__dot" style="background:var(--sand-tile)"></span>
+        <span class="chapter__title">Foundations</span>
+        <span class="chapter__count">2</span>
+        <svg class="chapter__chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M6 9l6 6 6-6"/></svg>
+      </button>
+      <div class="chapter__lessons"><a class="lesson-link" data-slug="market-microstructure" href="../../lessons/market-microstructure/"><span class="lesson-link__mark">✓</span><span class="lesson-link__text">The order book is the market</span></a><a class="lesson-link" data-slug="market-data" href="../../lessons/market-data/"><span class="lesson-link__mark">✓</span><span class="lesson-link__text">Feeds, timestamps and the shape of data</span></a></div>
+    </div><div class="chapter" data-open="false">
+      <button class="chapter__head" type="button" aria-expanded="false">
+        <span class="chapter__num">02</span>
+        <span class="chapter__dot" style="background:var(--green-tile)"></span>
+        <span class="chapter__title">Data</span>
+        <span class="chapter__count">2</span>
+        <svg class="chapter__chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M6 9l6 6 6-6"/></svg>
+      </button>
+      <div class="chapter__lessons"><a class="lesson-link" data-slug="tick-pipeline" href="../../lessons/tick-pipeline/"><span class="lesson-link__mark">✓</span><span class="lesson-link__text">Build a tick pipeline that survives</span></a><a class="lesson-link" data-slug="point-in-time" href="../../lessons/point-in-time/"><span class="lesson-link__mark">✓</span><span class="lesson-link__text">Point-in-time truth</span></a></div>
+    </div><div class="chapter" data-open="true">
+      <button class="chapter__head" type="button" aria-expanded="true">
+        <span class="chapter__num">03</span>
+        <span class="chapter__dot" style="background:var(--violet-tile)"></span>
+        <span class="chapter__title">Research</span>
+        <span class="chapter__count">3</span>
+        <svg class="chapter__chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M6 9l6 6 6-6"/></svg>
+      </button>
+      <div class="chapter__lessons"><a class="lesson-link" data-slug="returns" href="../../lessons/returns/"><span class="lesson-link__mark">✓</span><span class="lesson-link__text">Returns, noise and the statistics that matter</span></a><a class="lesson-link" data-slug="factors" href="../../lessons/factors/" aria-current="page"><span class="lesson-link__mark">✓</span><span class="lesson-link__text">Factors and the cross-section</span></a><a class="lesson-link" data-slug="overfitting" href="../../lessons/overfitting/"><span class="lesson-link__mark">✓</span><span class="lesson-link__text">Overfitting, and how to not fool yourself</span></a></div>
+    </div><div class="chapter" data-open="false">
+      <button class="chapter__head" type="button" aria-expanded="false">
+        <span class="chapter__num">04</span>
+        <span class="chapter__dot" style="background:var(--orange-tile)"></span>
+        <span class="chapter__title">Backtesting</span>
+        <span class="chapter__count">3</span>
+        <svg class="chapter__chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M6 9l6 6 6-6"/></svg>
+      </button>
+      <div class="chapter__lessons"><a class="lesson-link" data-slug="event-engine" href="../../lessons/event-engine/"><span class="lesson-link__mark">✓</span><span class="lesson-link__text">An event-driven backtester from scratch</span></a><a class="lesson-link" data-slug="vector-backtest" href="../../lessons/vector-backtest/"><span class="lesson-link__mark">✓</span><span class="lesson-link__text">Vectorised backtests, and when they are fine</span></a><a class="lesson-link" data-slug="costs" href="../../lessons/costs/"><span class="lesson-link__mark">✓</span><span class="lesson-link__text">Costs, slippage and market impact</span></a></div>
+    </div><div class="chapter" data-open="false">
+      <button class="chapter__head" type="button" aria-expanded="false">
+        <span class="chapter__num">05</span>
+        <span class="chapter__dot" style="background:var(--blue-tile)"></span>
+        <span class="chapter__title">Execution</span>
+        <span class="chapter__count">3</span>
+        <svg class="chapter__chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M6 9l6 6 6-6"/></svg>
+      </button>
+      <div class="chapter__lessons"><a class="lesson-link" data-slug="matching-engine" href="../../lessons/matching-engine/"><span class="lesson-link__mark">✓</span><span class="lesson-link__text">Build a matching engine</span></a><a class="lesson-link" data-slug="market-making" href="../../lessons/market-making/"><span class="lesson-link__mark">✓</span><span class="lesson-link__text">Market making and inventory risk</span></a><a class="lesson-link" data-slug="execution-algos" href="../../lessons/execution-algos/"><span class="lesson-link__mark">✓</span><span class="lesson-link__text">TWAP, VWAP and Almgren–Chriss</span></a></div>
+    </div><div class="chapter" data-open="false">
+      <button class="chapter__head" type="button" aria-expanded="false">
+        <span class="chapter__num">06</span>
+        <span class="chapter__dot" style="background:var(--rose-tile)"></span>
+        <span class="chapter__title">Risk</span>
+        <span class="chapter__count">3</span>
+        <svg class="chapter__chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M6 9l6 6 6-6"/></svg>
+      </button>
+      <div class="chapter__lessons"><a class="lesson-link" data-slug="risk-metrics" href="../../lessons/risk-metrics/"><span class="lesson-link__mark">✓</span><span class="lesson-link__text">VaR, CVaR and drawdown</span></a><a class="lesson-link" data-slug="portfolio" href="../../lessons/portfolio/"><span class="lesson-link__mark">✓</span><span class="lesson-link__text">Markowitz, risk parity and Kelly</span></a><a class="lesson-link" data-slug="sizing" href="../../lessons/sizing/"><span class="lesson-link__mark">✓</span><span class="lesson-link__text">Position sizing and volatility targeting</span></a></div>
+    </div><div class="chapter" data-open="false">
+      <button class="chapter__head" type="button" aria-expanded="false">
+        <span class="chapter__num">07</span>
+        <span class="chapter__dot" style="background:var(--teal-tile)"></span>
+        <span class="chapter__title">Production</span>
+        <span class="chapter__count">2</span>
+        <svg class="chapter__chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M6 9l6 6 6-6"/></svg>
+      </button>
+      <div class="chapter__lessons"><a class="lesson-link" data-slug="live" href="../../lessons/live/"><span class="lesson-link__mark">✓</span><span class="lesson-link__text">From backtest to live: OMS and EMS</span></a><a class="lesson-link" data-slug="monitoring" href="../../lessons/monitoring/"><span class="lesson-link__mark">✓</span><span class="lesson-link__text">Monitoring, attribution and the kill switch</span></a></div>
+    </div></nav>
+  <div class="sidebar__foot">
+    18 lessons · 7 modules · 5h of reading.<br>
+    Progress is saved in your browser. <a href="../../index.html">Course map</a>.
+  </div>
+</aside>
+  <main class="main" id="main">
+    <article class="lesson">
+      <header class="lesson-head">
+        <div class="lesson-head__row">
+          <span class="eyebrow">03 · Research</span>
+          <span class="pill">02 / 03</span>
+          <span class="pill">17 min</span>
+          <span class="pill">factors</span><span class="pill">Fama-MacBeth</span><span class="pill">IC</span><span class="pill">cross-section</span>
+        </div>
+        <h1 class="lesson-title">Factors and the cross-section</h1>
+        <p class="lesson-sub">A factor is a return stream you can explain. The cross-section is where most equity alpha actually lives — and where most data-snooping happens.</p>
+        <div class="lesson-meta">
+          <span><strong>7</strong> interactive steps</span>
+          <span><strong>7</strong> components</span>
+          <span>click any tile for notes + depth</span>
+        </div>
+      </header>
+
+      <section class="stage-card" aria-label="Interactive diagram">
+        <div class="stage" id="stage">
+          <div class="stage__hud">
+            <div class="stage__caption"></div>
+            <div class="stage__tools">
+              <button class="tool" id="tool-rotl" type="button" aria-label="Rotate left"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"><path d="M4 12a8 8 0 1 0 3-6.2"/><path d="M4 4v5h5"/></svg></button>
+              <button class="tool" id="tool-rotr" type="button" aria-label="Rotate right"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"><path d="M20 12a8 8 0 1 1-3-6.2"/><path d="M20 4v5h-5"/></svg></button>
+              <button class="tool" id="tool-fit" type="button" aria-label="Reset view"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/></svg></button>
+            </div>
+          </div>
+          <div class="stage__legend"></div>
+          <div class="stage__hint">drag to orbit · scroll to zoom · click a tile</div>
+          <div class="inspector" id="inspector" hidden>
+            <div class="inspector__top"><span class="inspector__dot"></span><span class="inspector__title"></span><button class="inspector__close" type="button" aria-label="Close">×</button></div>
+            <div class="inspector__body"></div>
+          </div>
+        </div>
+        <div class="timeline" id="timeline">
+          <div class="timeline__head"><span class="eyebrow">Walkthrough</span><span class="timeline__count" id="step-count">1 / 7</span></div>
+          <div class="timeline__track"><div class="timeline__rail"></div><div class="timeline__fill"></div></div>
+        </div>
+        <div class="stage-foot">
+          <button class="btn btn--ghost" id="prev-step" type="button">← Back</button>
+          <button class="btn btn--primary" id="next-step" type="button"><span id="next-label">Next step</span> →</button>
+          <span class="stage-foot__spacer"></span>
+          <span class="stage-foot__note">hidden tiles appear only when you click +</span>
+        </div>
+      </section>
+
+      <div class="prose"><section id="idea"><h2><span class="h2num">01</span>The idea</h2><p>A <strong>factor</strong> is a systematic source of return: market beta, size, value, momentum, profitability, investment. The Fama–French family is the canonical taxonomy, and the reason it matters is not the factors themselves but the discipline: if your new signal is just a repackaged value tilt, you have learned nothing.</p><p>The workhorse estimator is the <strong>Fama–MacBeth regression</strong>: run a cross-sectional regression each period, then average the coefficients and compute a t-statistic from the time series of coefficients. It is simple, robust to cross-sectional correlation, and it is the standard for a reason.</p><p>The <strong>information coefficient (IC)</strong> is the rank correlation between your prediction at time T and the realised return from T to T+1. It is the cleanest single number for "does this signal rank stocks well?" — and its decay curve tells you your holding period.</p><p>The trap is that the cross-section is small. A few thousand stocks, a few hundred effective independent bets, and a research process that tests hundreds of variants. The multiple-testing correction is not optional; it is the difference between research and numerology.</p></section>
+<section id="scratch"><h2><span class="h2num">02</span>Build it from scratch</h2><div class="code">
+  <div class="code__bar"><span class="lang">python</span><span class="src">factor.py</span><button class="code__copy" type="button">copy</button></div>
+  <pre><code><span class="tok-k">import</span> numpy <span class="tok-k">as</span> np
+<span class="tok-k">import</span> pandas <span class="tok-k">as</span> pd
+
+<span class="tok-k">def</span> zscore(x: pd.Series, clip: float = <span class="tok-n">3.0</span>) -&gt; pd.Series:
+    <span class="tok-s">""</span><span class="tok-s">"Winsorise then standardise — the standard cross-sectional prep."</span><span class="tok-s">""</span>
+    lo, hi = x.quantile(<span class="tok-n">0.01</span>), x.quantile(<span class="tok-n">0.99</span>)
+    x = x.clip(lo, hi)
+    sd = x.std(ddof=<span class="tok-n">0</span>)
+    <span class="tok-k">return</span> (x - x.mean()) / sd <span class="tok-k">if</span> sd &gt; <span class="tok-n">0</span> <span class="tok-k">else</span> x * <span class="tok-n">0.0</span>
+
+<span class="tok-k">def</span> fama_macbeth(returns: pd.DataFrame, factors: pd.DataFrame):
+    <span class="tok-s">""</span><span class="tok-s">"returns: index=date, cols=symbol. factors: MultiIndex (date, symbol)."</span><span class="tok-s">""</span>
+    coefs = {}
+    <span class="tok-k">for</span> date, row <span class="tok-k">in</span> returns.iterrows():
+        f = factors.loc[date].dropna()
+        y = row.reindex(f.index).dropna()
+        f = f.loc[y.index]
+        <span class="tok-k">if</span> len(y) &lt; <span class="tok-n">30</span>:
+            <span class="tok-k">continue</span>
+        X = np.column_stack([np.ones(len(f)), f.values])
+        beta, *_ = np.linalg.lstsq(X, y.values, rcond=<span class="tok-k">None</span>)
+        coefs[date] = beta[<span class="tok-n">1</span>:]
+    C = pd.DataFrame(coefs).T
+    t = C.mean() / (C.std(ddof=<span class="tok-n">1</span>) / np.sqrt(len(C)))
+    <span class="tok-k">return</span> C.mean(), t
+
+<span class="tok-k">def</span> information_coefficient(score: pd.Series, fwd: pd.Series) -&gt; float:
+    <span class="tok-s">""</span><span class="tok-s">"Spearman rank IC — robust to outliers, standard in the field."</span><span class="tok-s">""</span>
+    <span class="tok-k">return</span> score.corr(fwd, method=<span class="tok-s">"spearman"</span>)</code></pre>
+</div><ul><li>Winsorising at 1%/99% before z-scoring is not cosmetic: a single 50-bps outlier can dominate an OLS slope.</li><li>Fama–MacBeth is preferred over a pooled regression because it does not assume independence across stocks within a period.</li><li>A mean IC of 0.03 with a t-stat above 3 is a real signal. An IC of 0.2 is almost always a leak.</li></ul></section>
+<section id="field"><h2><span class="h2num">03</span>From the field</h2><p class="lede">From <strong>Alphalens (Quantopian)</strong> — <a href="https://github.com/quantopian/alphalens" target="_blank" rel="noopener">Signal evaluation, done properly</a>.</p><div class="code">
+  <div class="code__bar"><span class="lang">text</span><span class="src">Alphalens (Quantopian)</span><button class="code__copy" type="button">copy</button></div>
+  <pre><code><span class="tok-c"># Alphalens tearsheet: IC, decay, quantile returns, turnover.</span>
+<span class="tok-k">from</span> alphalens.performance <span class="tok-k">import</span> mean_information_coefficient
+<span class="tok-k">from</span> alphalens.plotting <span class="tok-k">import</span> plot_ic_decay
+
+ic = mean_information_coefficient(factor_data, groupby=<span class="tok-s">"sector"</span>)
+plot_ic_decay(ic)   <span class="tok-c"># the decay curve is the holding-period answer</span></code></pre>
+</div><ul><li>Alphalens is the reference implementation of factor evaluation: IC, IC decay, quantile spread, turnover.</li><li>The quantile return plot is the most honest picture of a signal: it shows whether the monotonic relationship you assumed actually exists.</li></ul></section>
+<section id="pitfalls"><h2><span class="h2num">04</span>Where it goes wrong</h2><div class="callout callout--warn"><span class="callout__icon">!</span><div class="callout__body"><p><strong>Testing until something works.</strong> With enough variants, significance is guaranteed. Track the number of trials.</p></div></div><div class="callout callout--warn"><span class="callout__icon">!</span><div class="callout__body"><p><strong>Ignoring turnover.</strong> An IC of 0.05 with daily rebalancing can lose money after costs.</p></div></div><div class="callout callout--warn"><span class="callout__icon">!</span><div class="callout__body"><p><strong>Using raw prices instead of cross-sectional ranks.</strong> Outliers dominate.</p></div></div></section>
+<section id="exercise"><h2><span class="h2num">05</span>Do the work</h2><div class="exercise"><div class="exercise__title"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"><path d="M5 21V4M5 4h11l-2 4 2 4H5"/></svg>Try it</div><ol><li>Implement <code>zscore</code> with and without winsorising and compare the Fama–MacBeth t-stat on a real factor.</li><li>Compute IC decay for 1, 5, 10, 20 days and choose a holding period from the curve.</li><li>Run 200 random signals on the same data and report how many clear |t| &gt; 2.5.</li></ol></div></section>
+<section id="deeper"><h2><span class="h2num">06</span>Go deeper</h2><p>Twelve minutes of reading is a start. These are the sources worth your next hour.</p><div class="deeper"><a href="https://github.com/quantopian/alphalens" target="_blank" rel="noopener"><b>Alphalens ↗</b><span>Quantopian · factor tearsheets</span></a><a href="https://www.sciencedirect.com/science/article/pii/0304405X93900236" target="_blank" rel="noopener"><b>Fama &amp; French (1993) ↗</b><span>Journal of Financial Economics · the three-factor model</span></a><a href="https://github.com/microsoft/qlib" target="_blank" rel="noopener"><b>Qlib ↗</b><span>Microsoft · factor model at scale</span></a></div></section></div>
+
+      <nav class="lesson-nav" aria-label="Lesson navigation">
+        <a href="../../lessons/returns/"><small>← Previous</small><b>Returns, noise and the statistics that matter</b></a>
+        <a class="next" href="../../lessons/overfitting/"><small>Next →</small><b>Overfitting, and how to not fool yourself</b></a>
+      </nav>
+    </article>
+  </main>
+  <aside class="rail">
+    <div class="rail__block"><div class="rail__title">Walkthrough</div><div class="rail__steps" id="rail-steps"></div></div>
+    <div class="rail__block"><div class="rail__title">On this page</div><nav class="rail__toc"><a href="#idea">The idea</a><a href="#scratch">Build it from scratch</a><a href="#field">From the field</a><a href="#pitfalls">Where it goes wrong</a><a href="#exercise">Do the work</a><a href="#deeper">Go deeper</a></nav></div>
+    <div class="rail__block"><div class="rail__note">Every diagram is live 3D. Drag to orbit, scroll to zoom, click a tile for the overview and the in-depth notes. Use ← → to step.</div></div>
+  </aside>
+</div>
+<div class="tip" id="tip"></div>
+<div class="sx" id="sx" hidden>
+  <div class="sx__dialog" role="dialog" aria-modal="true" aria-label="Search lessons">
+    <input class="sx__input" type="text" placeholder="Search lessons — order book, backtest, Kelly…" autocomplete="off">
+    <div class="sx__list"></div>
+    <div class="sx__foot"><span><kbd>↑</kbd><kbd>↓</kbd> navigate</span><span><kbd>enter</kbd> open</span><span><kbd>esc</kbd> close</span></div>
+  </div>
+</div>
+<script type="application/json" id="scene-data">{"nodes":[{"id":"universe","x":-2,"z":0,"color":"blue","glyph":"grid","label":"Universe","info":{"title":"Universe","body":["A few thousand tradable names at each rebalance. Survivorship-free, point-in-time."],"detail":["The factor universe is point-in-time and survivorship-free: a few thousand tradable names at each rebalance.","Every flaw in this choice is inherited by the factor, the backtest and the reported Sharpe."]}},{"id":"signals","x":-1,"z":0,"color":"green","glyph":"cpu","label":"Signals","hidden":true,"info":{"title":"Signals","body":["Raw predictions per stock: value, momentum, quality, your own combination."],"detail":["Signals are raw per-stock predictions: value, momentum, quality or a combination.","Keep them simple enough to explain; complexity is not evidence and is usually just curve-fitting."]}},{"id":"exposures","x":0,"z":0,"color":"violet","glyph":"layers","label":"Exposures","info":{"title":"Exposures","body":["Standardised factor loadings. Cross-sectional z-scores, winsorised, neutralised to sector."],"detail":["Exposures are standardised factor loadings: cross-sectional z-scores, winsorised and neutralised to sector.","Raw factor values are dominated by outliers, so winsorising before z-scoring is not cosmetic."]}},{"id":"regr","x":1,"z":0,"color":"orange","glyph":"scale","label":"Cross-section","hidden":true,"info":{"title":"Cross-sectional regression","body":["One regression per period: return on exposures. The slope is that period's factor return."],"detail":["The cross-sectional regression runs once per period: return on exposures.","The average slope is that period's factor return, and the time-series t-statistic of the slopes is the evidence."]}},{"id":"ic","x":2,"z":0,"color":"teal","glyph":"target","label":"IC","info":{"title":"Information coefficient","body":["Spearman correlation of prediction and forward return. Mean IC ~0.03–0.05 is a good signal; 0.2 is usually a bug."],"detail":["The information coefficient is the Spearman rank correlation between prediction and forward return.","A mean IC around 0.03–0.05 is a good signal; 0.2 is usually a leak or a bug."]}},{"id":"decay","x":0,"z":2,"color":"sand","glyph":"clock","label":"Decay","hidden":true,"info":{"title":"IC decay","body":["IC by holding horizon. Fast decay means high turnover; slow decay means you can hold longer and pay less."],"detail":["IC decay measures the signal's predictive power by holding horizon.","Fast decay implies high turnover and cost drag; slow decay means you can hold longer and pay less."]}},{"id":"snoop","x":0,"z":-2,"color":"rose","glyph":"alert","label":"Data snooping","hidden":true,"info":{"title":"Data snooping","body":["Testing 200 variants guarantees a few 'significant' results. Correct for the number of trials or you are measuring luck."],"detail":["Testing many variants guarantees that some will look significant by chance.","Track the number of trials and deflate the statistic; otherwise you are measuring luck, not alpha."]}}],"links":[{"from":"universe","to":"signals"},{"from":"signals","to":"exposures"},{"from":"exposures","to":"regr"},{"from":"regr","to":"ic"},{"from":"ic","to":"decay"},{"from":"snoop","to":"regr"}],"steps":[{"title":"Pick a universe","caption":"Point-in-time, survivorship-free, tradable. Everything downstream inherits the flaws of this choice.","focus":["universe"]},{"title":"Build signals","caption":"Raw predictions per stock. Keep them simple enough to explain; complexity is not evidence.","focus":["signals"],"reveal":["signals"]},{"title":"Standardise","caption":"Cross-sectional z-scores, winsorised, sector-neutral. Raw factor values are dominated by outliers.","focus":["exposures"]},{"title":"Regress","caption":"One cross-sectional regression per period. The average slope is the factor return; its t-stat is the evidence.","focus":["regr"],"reveal":["regr"]},{"title":"Measure IC","caption":"Rank correlation of prediction and forward return. This is the number that tells you whether the signal orders stocks correctly.","focus":["ic"]},{"title":"Check decay","caption":"IC by horizon tells you how long the edge lasts — and therefore how much turnover you can afford.","focus":["decay"],"reveal":["decay"]},{"title":"Correct for trials","caption":"If you tried 200 variants, a t of 2.5 is expected by chance. Deflate it.","focus":["snoop"],"reveal":["snoop"]}]}</script>
+<script type="application/json" id="curriculum-data">[{"id":"foundations","num":"01","title":"Foundations","color":"sand","blurb":"What a market actually is.","lessons":[{"slug":"market-microstructure","title":"The order book is the market","blurb":"Prices are not numbers that arrive from nowhere. They are the last trade of a queue, and the queue is the thing you are really trading.","minutes":15,"url":"../../lessons/market-microstructure/"},{"slug":"market-data","title":"Feeds, timestamps and the shape of data","blurb":"A tick is not a row. It is an event with a venue, a sequence number, an event time and an ingest time — and confusing the last two is how look-ahead bias is born.","minutes":14,"url":"../../lessons/market-data/"}]},{"id":"data","num":"02","title":"Data","color":"green","blurb":"Turning a firehose into a dataset.","lessons":[{"slug":"tick-pipeline","title":"Build a tick pipeline that survives","blurb":"Capture, decode, normalise, partition, store, replay. The boring layer that decides whether every result in this course is real.","minutes":16,"url":"../../lessons/tick-pipeline/"},{"slug":"point-in-time","title":"Point-in-time truth","blurb":"The universe you trade is not the universe that exists today. Survivorship bias, restatements and ticker reuse will quietly inflate every result you produce.","minutes":15,"url":"../../lessons/point-in-time/"}]},{"id":"research","num":"03","title":"Research","color":"violet","blurb":"Statistics, factors, self-deception.","lessons":[{"slug":"returns","title":"Returns, noise and the statistics that matter","blurb":"Before you find alpha, learn to describe the noise. Most 'discoveries' are a t-statistic that was computed on the wrong denominator.","minutes":14,"url":"../../lessons/returns/"},{"slug":"factors","title":"Factors and the cross-section","blurb":"A factor is a return stream you can explain. The cross-section is where most equity alpha actually lives — and where most data-snooping happens.","minutes":17,"url":"../../lessons/factors/"},{"slug":"overfitting","title":"Overfitting, and how to not fool yourself","blurb":"The most expensive bug in quant research is not in the code. It is in the selection process that produced the strategy.","minutes":16,"url":"../../lessons/overfitting/"}]},{"id":"backtesting","num":"04","title":"Backtesting","color":"orange","blurb":"Engines, assumptions and costs.","lessons":[{"slug":"event-engine","title":"An event-driven backtester from scratch","blurb":"A clock, a queue, a portfolio and a fill model. Once you have written one, you can never again be impressed by a backtest you did not write.","minutes":20,"url":"../../lessons/event-engine/"},{"slug":"vector-backtest","title":"Vectorised backtests, and when they are fine","blurb":"Ten thousand times faster, and wrong in a way that is hard to see. Know the assumptions you are buying.","minutes":13,"url":"../../lessons/vector-backtest/"},{"slug":"costs","title":"Costs, slippage and market impact","blurb":"Alpha is what is left after the market charges you for the privilege of trading. Model the charge or you are modelling a fantasy.","minutes":15,"url":"../../lessons/costs/"}]},{"id":"execution","num":"05","title":"Execution","color":"blue","blurb":"Matching, making, slicing.","lessons":[{"slug":"matching-engine","title":"Build a matching engine","blurb":"Price–time priority, a few order types, and a loop that never stops. This is the heart of every exchange and every serious simulator.","minutes":19,"url":"../../lessons/matching-engine/"},{"slug":"market-making","title":"Market making and inventory risk","blurb":"You earn the spread for providing immediacy, and you pay for it in adverse selection. The job is to stay in business long enough for the spread to add up.","minutes":18,"url":"../../lessons/market-making/"},{"slug":"execution-algos","title":"TWAP, VWAP and Almgren–Chriss","blurb":"A parent order is a schedule, not a market order. How you slice it determines both your impact and your exposure.","minutes":15,"url":"../../lessons/execution-algos/"}]},{"id":"risk","num":"06","title":"Risk","color":"rose","blurb":"Sizing, tails and survival.","lessons":[{"slug":"risk-metrics","title":"VaR, CVaR and drawdown","blurb":"Risk is not volatility. It is the shape of the left tail, and the number that tells you how much you can lose before you are forced to stop.","minutes":15,"url":"../../lessons/risk-metrics/"},{"slug":"portfolio","title":"Markowitz, risk parity and Kelly","blurb":"Three ways to turn a set of return forecasts into weights — and one uncomfortable truth about estimation error.","minutes":17,"url":"../../lessons/portfolio/"},{"slug":"sizing","title":"Position sizing and volatility targeting","blurb":"The signal decides direction. The size decides whether you survive being wrong — and it is a bigger lever than the signal itself.","minutes":13,"url":"../../lessons/sizing/"}]},{"id":"production","num":"07","title":"Production","color":"teal","blurb":"Live money, monitors, kill switches.","lessons":[{"slug":"live","title":"From backtest to live: OMS and EMS","blurb":"A live system is a state machine with a network on the side. Orders duplicate, connections drop, and the exchange is the only source of truth.","minutes":18,"url":"../../lessons/live/"},{"slug":"monitoring","title":"Monitoring, attribution and the kill switch","blurb":"A strategy that is live but unmonitored is a backtest with real money attached. You need to know, in minutes, whether it is doing what you think.","minutes":15,"url":"../../lessons/monitoring/"}]}]</script>
+<script src="../../assets/vendor/three.min.js"></script>
+<script src="../../assets/js/icons.js"></script>
+<script src="../../assets/js/stage3d.js"></script>
+<script src="../../assets/js/app.js"></script>
+</body>
+</html>

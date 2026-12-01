@@ -1,0 +1,227 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Monitoring, attribution and the kill switch — Trading_Dia</title>
+<meta name="description" content="A strategy that is live but unmonitored is a backtest with real money attached. You need to know, in minutes, whether it is doing what you think.">
+<meta name="theme-color" content="#f4ebe0">
+<link rel="icon" href="../../assets/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../../assets/css/style.css">
+<script>try{var t=JSON.parse(localStorage.getItem('qdt:theme'));if(t==='dark'||t==='light')document.documentElement.dataset.theme=t;}catch(e){}</script>
+</head>
+<body data-lesson="monitoring">
+<a class="skip" href="#main">Skip to content</a>
+<header class="topbar">
+  <button class="iconbtn menu-btn" id="menu-btn" aria-label="Open course menu" aria-expanded="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button>
+  <a class="brand" href="../../index.html"><svg class="brand__logo" viewBox="0 0 32 32" aria-hidden="true">
+  <path d="M16 10.6V15.4M8.2 19.4V15.4H23.8V18.6" fill="none" stroke="#1d1b18" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/>
+  <rect x="9" y="2.4" width="14" height="8.6" rx="2.6" fill="#fcd4ad" stroke="#1d1b18" stroke-width="2"/>
+  <rect x="2" y="19.4" width="12.4" height="9" rx="2.6" fill="#a9c5e8" stroke="#1d1b18" stroke-width="2"/>
+  <path d="M18 20.4V27.2A5.8 2.2 0 0 0 29.6 27.2V20.4Z" fill="#cbbae6" stroke="#1d1b18" stroke-width="1.6"/>
+  <ellipse cx="23.8" cy="20.4" rx="5.8" ry="2.2" fill="#ece4f6" stroke="#1d1b18" stroke-width="1.6"/>
+</svg><span class="brand__name">Trading<em>_dia</em></span></a>
+  <span class="brand__tag">interactive course</span>
+  <div class="topbar__spacer"></div>
+  <button class="searchbtn" id="search-btn" aria-label="Search lessons"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"><circle cx="10.5" cy="10.5" r="6.5"/><path d="M15.5 15.5L21 21"/></svg><span>Search lessons</span><kbd>/</kbd></button>
+  <button class="iconbtn" id="theme-btn" aria-label="Toggle theme"></button>
+</header>
+<div class="drawer-backdrop"></div>
+<div class="shell">
+  <aside class="sidebar" id="sidebar">
+  <div class="tree-root">The quant stack<span class="tree-root__meta">18 lessons</span></div>
+  <nav class="course" aria-label="Course"><div class="chapter" data-open="false">
+      <button class="chapter__head" type="button" aria-expanded="false">
+        <span class="chapter__num">01</span>
+        <span class="chapter__dot" style="background:var(--sand-tile)"></span>
+        <span class="chapter__title">Foundations</span>
+        <span class="chapter__count">2</span>
+        <svg class="chapter__chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M6 9l6 6 6-6"/></svg>
+      </button>
+      <div class="chapter__lessons"><a class="lesson-link" data-slug="market-microstructure" href="../../lessons/market-microstructure/"><span class="lesson-link__mark">✓</span><span class="lesson-link__text">The order book is the market</span></a><a class="lesson-link" data-slug="market-data" href="../../lessons/market-data/"><span class="lesson-link__mark">✓</span><span class="lesson-link__text">Feeds, timestamps and the shape of data</span></a></div>
+    </div><div class="chapter" data-open="false">
+      <button class="chapter__head" type="button" aria-expanded="false">
+        <span class="chapter__num">02</span>
+        <span class="chapter__dot" style="background:var(--green-tile)"></span>
+        <span class="chapter__title">Data</span>
+        <span class="chapter__count">2</span>
+        <svg class="chapter__chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M6 9l6 6 6-6"/></svg>
+      </button>
+      <div class="chapter__lessons"><a class="lesson-link" data-slug="tick-pipeline" href="../../lessons/tick-pipeline/"><span class="lesson-link__mark">✓</span><span class="lesson-link__text">Build a tick pipeline that survives</span></a><a class="lesson-link" data-slug="point-in-time" href="../../lessons/point-in-time/"><span class="lesson-link__mark">✓</span><span class="lesson-link__text">Point-in-time truth</span></a></div>
+    </div><div class="chapter" data-open="false">
+      <button class="chapter__head" type="button" aria-expanded="false">
+        <span class="chapter__num">03</span>
+        <span class="chapter__dot" style="background:var(--violet-tile)"></span>
+        <span class="chapter__title">Research</span>
+        <span class="chapter__count">3</span>
+        <svg class="chapter__chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M6 9l6 6 6-6"/></svg>
+      </button>
+      <div class="chapter__lessons"><a class="lesson-link" data-slug="returns" href="../../lessons/returns/"><span class="lesson-link__mark">✓</span><span class="lesson-link__text">Returns, noise and the statistics that matter</span></a><a class="lesson-link" data-slug="factors" href="../../lessons/factors/"><span class="lesson-link__mark">✓</span><span class="lesson-link__text">Factors and the cross-section</span></a><a class="lesson-link" data-slug="overfitting" href="../../lessons/overfitting/"><span class="lesson-link__mark">✓</span><span class="lesson-link__text">Overfitting, and how to not fool yourself</span></a></div>
+    </div><div class="chapter" data-open="false">
+      <button class="chapter__head" type="button" aria-expanded="false">
+        <span class="chapter__num">04</span>
+        <span class="chapter__dot" style="background:var(--orange-tile)"></span>
+        <span class="chapter__title">Backtesting</span>
+        <span class="chapter__count">3</span>
+        <svg class="chapter__chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M6 9l6 6 6-6"/></svg>
+      </button>
+      <div class="chapter__lessons"><a class="lesson-link" data-slug="event-engine" href="../../lessons/event-engine/"><span class="lesson-link__mark">✓</span><span class="lesson-link__text">An event-driven backtester from scratch</span></a><a class="lesson-link" data-slug="vector-backtest" href="../../lessons/vector-backtest/"><span class="lesson-link__mark">✓</span><span class="lesson-link__text">Vectorised backtests, and when they are fine</span></a><a class="lesson-link" data-slug="costs" href="../../lessons/costs/"><span class="lesson-link__mark">✓</span><span class="lesson-link__text">Costs, slippage and market impact</span></a></div>
+    </div><div class="chapter" data-open="false">
+      <button class="chapter__head" type="button" aria-expanded="false">
+        <span class="chapter__num">05</span>
+        <span class="chapter__dot" style="background:var(--blue-tile)"></span>
+        <span class="chapter__title">Execution</span>
+        <span class="chapter__count">3</span>
+        <svg class="chapter__chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M6 9l6 6 6-6"/></svg>
+      </button>
+      <div class="chapter__lessons"><a class="lesson-link" data-slug="matching-engine" href="../../lessons/matching-engine/"><span class="lesson-link__mark">✓</span><span class="lesson-link__text">Build a matching engine</span></a><a class="lesson-link" data-slug="market-making" href="../../lessons/market-making/"><span class="lesson-link__mark">✓</span><span class="lesson-link__text">Market making and inventory risk</span></a><a class="lesson-link" data-slug="execution-algos" href="../../lessons/execution-algos/"><span class="lesson-link__mark">✓</span><span class="lesson-link__text">TWAP, VWAP and Almgren–Chriss</span></a></div>
+    </div><div class="chapter" data-open="false">
+      <button class="chapter__head" type="button" aria-expanded="false">
+        <span class="chapter__num">06</span>
+        <span class="chapter__dot" style="background:var(--rose-tile)"></span>
+        <span class="chapter__title">Risk</span>
+        <span class="chapter__count">3</span>
+        <svg class="chapter__chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M6 9l6 6 6-6"/></svg>
+      </button>
+      <div class="chapter__lessons"><a class="lesson-link" data-slug="risk-metrics" href="../../lessons/risk-metrics/"><span class="lesson-link__mark">✓</span><span class="lesson-link__text">VaR, CVaR and drawdown</span></a><a class="lesson-link" data-slug="portfolio" href="../../lessons/portfolio/"><span class="lesson-link__mark">✓</span><span class="lesson-link__text">Markowitz, risk parity and Kelly</span></a><a class="lesson-link" data-slug="sizing" href="../../lessons/sizing/"><span class="lesson-link__mark">✓</span><span class="lesson-link__text">Position sizing and volatility targeting</span></a></div>
+    </div><div class="chapter" data-open="true">
+      <button class="chapter__head" type="button" aria-expanded="true">
+        <span class="chapter__num">07</span>
+        <span class="chapter__dot" style="background:var(--teal-tile)"></span>
+        <span class="chapter__title">Production</span>
+        <span class="chapter__count">2</span>
+        <svg class="chapter__chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M6 9l6 6 6-6"/></svg>
+      </button>
+      <div class="chapter__lessons"><a class="lesson-link" data-slug="live" href="../../lessons/live/"><span class="lesson-link__mark">✓</span><span class="lesson-link__text">From backtest to live: OMS and EMS</span></a><a class="lesson-link" data-slug="monitoring" href="../../lessons/monitoring/" aria-current="page"><span class="lesson-link__mark">✓</span><span class="lesson-link__text">Monitoring, attribution and the kill switch</span></a></div>
+    </div></nav>
+  <div class="sidebar__foot">
+    18 lessons · 7 modules · 5h of reading.<br>
+    Progress is saved in your browser. <a href="../../index.html">Course map</a>.
+  </div>
+</aside>
+  <main class="main" id="main">
+    <article class="lesson">
+      <header class="lesson-head">
+        <div class="lesson-head__row">
+          <span class="eyebrow">07 · Production</span>
+          <span class="pill">02 / 02</span>
+          <span class="pill">15 min</span>
+          <span class="pill">monitoring</span><span class="pill">attribution</span><span class="pill">SLO</span><span class="pill">incident response</span>
+        </div>
+        <h1 class="lesson-title">Monitoring, attribution and the kill switch</h1>
+        <p class="lesson-sub">A strategy that is live but unmonitored is a backtest with real money attached. You need to know, in minutes, whether it is doing what you think.</p>
+        <div class="lesson-meta">
+          <span><strong>7</strong> interactive steps</span>
+          <span><strong>7</strong> components</span>
+          <span>click any tile for notes + depth</span>
+        </div>
+      </header>
+
+      <section class="stage-card" aria-label="Interactive diagram">
+        <div class="stage" id="stage">
+          <div class="stage__hud">
+            <div class="stage__caption"></div>
+            <div class="stage__tools">
+              <button class="tool" id="tool-rotl" type="button" aria-label="Rotate left"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"><path d="M4 12a8 8 0 1 0 3-6.2"/><path d="M4 4v5h5"/></svg></button>
+              <button class="tool" id="tool-rotr" type="button" aria-label="Rotate right"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"><path d="M20 12a8 8 0 1 1-3-6.2"/><path d="M20 4v5h-5"/></svg></button>
+              <button class="tool" id="tool-fit" type="button" aria-label="Reset view"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/></svg></button>
+            </div>
+          </div>
+          <div class="stage__legend"></div>
+          <div class="stage__hint">drag to orbit · scroll to zoom · click a tile</div>
+          <div class="inspector" id="inspector" hidden>
+            <div class="inspector__top"><span class="inspector__dot"></span><span class="inspector__title"></span><button class="inspector__close" type="button" aria-label="Close">×</button></div>
+            <div class="inspector__body"></div>
+          </div>
+        </div>
+        <div class="timeline" id="timeline">
+          <div class="timeline__head"><span class="eyebrow">Walkthrough</span><span class="timeline__count" id="step-count">1 / 7</span></div>
+          <div class="timeline__track"><div class="timeline__rail"></div><div class="timeline__fill"></div></div>
+        </div>
+        <div class="stage-foot">
+          <button class="btn btn--ghost" id="prev-step" type="button">← Back</button>
+          <button class="btn btn--primary" id="next-step" type="button"><span id="next-label">Next step</span> →</button>
+          <span class="stage-foot__spacer"></span>
+          <span class="stage-foot__note">hidden tiles appear only when you click +</span>
+        </div>
+      </section>
+
+      <div class="prose"><section id="idea"><h2><span class="h2num">01</span>The idea</h2><p>Production monitoring answers three questions continuously: <strong>is it running</strong>, <strong>is it making money</strong>, and <strong>is it doing what it was designed to do</strong>. The third is the one people skip, and it is the one that catches the interesting bugs.</p><p><strong>P&amp;L attribution</strong> splits the realised P&amp;L into its sources: signal, costs, slippage versus benchmark, and residual. If the signal P&amp;L is positive and the cost P&amp;L is negative, you have an execution problem, not an alpha problem.</p><p><strong>Latency SLOs</strong> are the other half. Tick-to-trade, order-ack, and fill-latency distributions tell you whether you are being picked off. A p99 that doubled overnight is an incident even if the P&amp;L is fine.</p><p>The <strong>kill switch</strong> is the last line of defence: cancel all orders, flatten, and halt. It must be reachable in one action, tested on a schedule, and understood by whoever is on call.</p></section>
+<section id="scratch"><h2><span class="h2num">02</span>Build it from scratch</h2><div class="code">
+  <div class="code__bar"><span class="lang">python</span><span class="src">monitor.py</span><button class="code__copy" type="button">copy</button></div>
+  <pre><code><span class="tok-k">import</span> time
+<span class="tok-k">from</span> collections <span class="tok-k">import</span> defaultdict, deque
+
+<span class="tok-k">class</span> Monitor:
+    <span class="tok-k">def</span> __init__(<span class="tok-k">self</span>, window=<span class="tok-n">300</span>):
+        <span class="tok-k">self</span>.window = window
+        <span class="tok-k">self</span>.lat = deque(maxlen=<span class="tok-n">10000</span>)      <span class="tok-c"># tick-to-trade samples</span>
+        <span class="tok-k">self</span>.pnl = defaultdict(float)       <span class="tok-c"># bucket -&gt; pnl</span>
+        <span class="tok-k">self</span>.kill = <span class="tok-k">False</span>
+
+    <span class="tok-k">def</span> record_latency(<span class="tok-k">self</span>, ns):
+        <span class="tok-k">self</span>.lat.append(ns)
+
+    <span class="tok-k">def</span> record_pnl(<span class="tok-k">self</span>, bucket, amount):
+        <span class="tok-k">self</span>.pnl[bucket] += amount
+
+    <span class="tok-k">def</span> percentile(<span class="tok-k">self</span>, p):
+        <span class="tok-k">if</span> <span class="tok-k">not</span> <span class="tok-k">self</span>.lat:
+            <span class="tok-k">return</span> <span class="tok-k">None</span>
+        s = sorted(<span class="tok-k">self</span>.lat)
+        k = max(<span class="tok-n">0</span>, min(len(s) - <span class="tok-n">1</span>, int(p / <span class="tok-n">100</span> * len(s))))
+        <span class="tok-k">return</span> s[k]
+
+    <span class="tok-k">def</span> attribution(<span class="tok-k">self</span>):
+        gross = <span class="tok-k">self</span>.pnl[<span class="tok-s">"signal"</span>] + <span class="tok-k">self</span>.pnl[<span class="tok-s">"carry"</span>]
+        cost = <span class="tok-k">self</span>.pnl[<span class="tok-s">"cost"</span>] + <span class="tok-k">self</span>.pnl[<span class="tok-s">"slippage"</span>]
+        <span class="tok-k">return</span> {<span class="tok-s">"gross"</span>: gross, <span class="tok-s">"cost"</span>: cost, <span class="tok-s">"net"</span>: gross + cost,
+                <span class="tok-s">"residual"</span>: <span class="tok-k">self</span>.pnl[<span class="tok-s">"residual"</span>]}
+
+    <span class="tok-k">def</span> should_kill(<span class="tok-k">self</span>, max_drawdown=<span class="tok-n">0.2</span>, equity=<span class="tok-n">1.0</span>, peak=<span class="tok-n">1.0</span>):
+        dd = equity / peak - <span class="tok-n">1</span>
+        <span class="tok-k">if</span> dd &lt;= -max_drawdown <span class="tok-k">or</span> <span class="tok-k">self</span>.percentile(<span class="tok-n">99</span>) <span class="tok-k">and</span> <span class="tok-k">self</span>.percentile(<span class="tok-n">99</span>) &gt; 5e6:
+            <span class="tok-k">self</span>.kill = <span class="tok-k">True</span>
+        <span class="tok-k">return</span> <span class="tok-k">self</span>.kill</code></pre>
+</div><ul><li>The latency deque is bounded: a monitor that grows forever will eventually take down the process it is monitoring.</li><li><code>attribution</code> is the report you want at 09:05 when the strategy is down 1.5% and nobody knows why.</li><li><code>should_kill</code> combines a drawdown limit and a latency tripwire. Both are crude, and both are better than nothing.</li></ul></section>
+<section id="field"><h2><span class="h2num">03</span>From the field</h2><p class="lede">From <strong>Prometheus / Grafana</strong> — <a href="https://prometheus.io/" target="_blank" rel="noopener">The standard stack</a>.</p><div class="code">
+  <div class="code__bar"><span class="lang">text</span><span class="src">Prometheus / Grafana</span><button class="code__copy" type="button">copy</button></div>
+  <pre><code><span class="tok-c"># The metric names that matter:</span>
+<span class="tok-c">#   strategy_pnl_total{bucket="signal|cost|slippage"}</span>
+<span class="tok-c">#   order_latency_seconds{quantile="0.99"}</span>
+<span class="tok-c">#   order_reject_total{reason="..."}</span>
+<span class="tok-c">#   exposure{side="net|gross"}</span>
+<span class="tok-c"># Alert on rate() and histogram_quantile(), not on raw counters.</span></code></pre>
+</div><ul><li>Prometheus + Grafana is the default open stack; the metric taxonomy above is the part worth copying.</li><li>Alert on <em>symptoms</em> (p99 latency, reject rate, drawdown) rather than causes (CPU, memory).</li></ul></section>
+<section id="pitfalls"><h2><span class="h2num">04</span>Where it goes wrong</h2><div class="callout callout--warn"><span class="callout__icon">!</span><div class="callout__body"><p><strong>Alert fatigue.</strong> Too many alerts means no alerts.</p></div></div><div class="callout callout--warn"><span class="callout__icon">!</span><div class="callout__body"><p><strong>No runbook.</strong> The on-call engineer becomes the incident.</p></div></div><div class="callout callout--warn"><span class="callout__icon">!</span><div class="callout__body"><p><strong>Untested kill switch.</strong> The worst time to discover it is broken is during an incident.</p></div></div></section>
+<section id="exercise"><h2><span class="h2num">05</span>Do the work</h2><div class="exercise"><div class="exercise__title"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"><path d="M5 21V4M5 4h11l-2 4 2 4H5"/></svg>Try it</div><ol><li>Implement the attribution buckets and log one day of simulated trading.</li><li>Add a p99 latency alert and trigger it with a synthetic spike.</li><li>Write a one-page runbook for 'strategy down 2% in 10 minutes'.</li></ol></div></section>
+<section id="deeper"><h2><span class="h2num">06</span>Go deeper</h2><p>Twelve minutes of reading is a start. These are the sources worth your next hour.</p><div class="deeper"><a href="https://prometheus.io/" target="_blank" rel="noopener"><b>Prometheus ↗</b><span>CNCF · metrics and alerting</span></a><a href="https://grafana.com/" target="_blank" rel="noopener"><b>Grafana ↗</b><span>Grafana Labs · dashboards</span></a><a href="https://sre.google/books/" target="_blank" rel="noopener"><b>Google SRE ↗</b><span>Google · SLOs and incident response</span></a></div></section></div>
+
+      <nav class="lesson-nav" aria-label="Lesson navigation">
+        <a href="../../lessons/live/"><small>← Previous</small><b>From backtest to live: OMS and EMS</b></a>
+        <a class="next" href="../../index.html"><small>Finish →</small><b>Back to the map</b></a>
+      </nav>
+    </article>
+  </main>
+  <aside class="rail">
+    <div class="rail__block"><div class="rail__title">Walkthrough</div><div class="rail__steps" id="rail-steps"></div></div>
+    <div class="rail__block"><div class="rail__title">On this page</div><nav class="rail__toc"><a href="#idea">The idea</a><a href="#scratch">Build it from scratch</a><a href="#field">From the field</a><a href="#pitfalls">Where it goes wrong</a><a href="#exercise">Do the work</a><a href="#deeper">Go deeper</a></nav></div>
+    <div class="rail__block"><div class="rail__note">Every diagram is live 3D. Drag to orbit, scroll to zoom, click a tile for the overview and the in-depth notes. Use ← → to step.</div></div>
+  </aside>
+</div>
+<div class="tip" id="tip"></div>
+<div class="sx" id="sx" hidden>
+  <div class="sx__dialog" role="dialog" aria-modal="true" aria-label="Search lessons">
+    <input class="sx__input" type="text" placeholder="Search lessons — order book, backtest, Kelly…" autocomplete="off">
+    <div class="sx__list"></div>
+    <div class="sx__foot"><span><kbd>↑</kbd><kbd>↓</kbd> navigate</span><span><kbd>enter</kbd> open</span><span><kbd>esc</kbd> close</span></div>
+  </div>
+</div>
+<script type="application/json" id="scene-data">{"nodes":[{"id":"metrics","x":-2,"z":0,"color":"blue","glyph":"pulse","label":"Metrics","info":{"title":"Metrics","body":["P&L, exposure, turnover, latency, error rate, order rejection rate."],"detail":["Metrics cover P&L, exposure, turnover, latency, error rate and order rejection rate.","If it is not measured, it is not monitored, and an unmonitored live strategy is a backtest with real money attached."]}},{"id":"attrib","x":-1,"z":0,"color":"green","glyph":"scale","label":"Attribution","hidden":true,"info":{"title":"Attribution","body":["Split P&L into signal, cost, slippage and residual. The split tells you which problem you have."],"detail":["Attribution splits P&L into signal, cost, slippage and residual.","The split tells you which problem you have: a signal problem, an execution problem or a data problem."]}},{"id":"slo","x":0,"z":0,"color":"violet","glyph":"target","label":"SLOs","info":{"title":"Service level objectives","body":["Tick-to-trade p50/p99, ack latency, fill ratio. Alerts on the p99, not the mean."],"detail":["Service level objectives cover tick-to-trade p50/p99, ack latency and fill ratio.","Alert on the tail, not the mean: a p99 that doubled overnight is an incident even if the P&L is fine."]}},{"id":"alerts","x":1,"z":0,"color":"orange","glyph":"alert","label":"Alerts","hidden":true,"info":{"title":"Alerts","body":["Actionable, routed, and deduplicated. Alert fatigue is how real incidents get ignored."],"detail":["Alerts must be actionable, routed and deduplicated.","Alert fatigue is how real incidents get ignored, so every alert needs an owner and a runbook."]}},{"id":"kill","x":2,"z":0,"color":"rose","glyph":"shield","label":"Kill switch","info":{"title":"Kill switch","body":["One action: cancel all, flatten, halt. Tested monthly."],"detail":["The kill switch is one action: cancel all, flatten, halt.","It must be tested monthly and understood by whoever is on call."]}},{"id":"runbook","x":0,"z":2,"color":"teal","glyph":"book","label":"Runbook","hidden":true,"info":{"title":"Runbook","body":["What to check, in what order, and who to call. Written before the incident, not during."],"detail":["The runbook says what to check, in what order, and who to call.","It is written before the incident, not during, because the person on call is not the person who built the system."]}},{"id":"postmortem","x":0,"z":-2,"color":"sand","glyph":"terminal","label":"Post-mortem","hidden":true,"info":{"title":"Post-mortem","body":["Timeline, root cause, and the specific change that prevents a repeat. Blameless, specific, and tracked."],"detail":["The post-mortem records the timeline, root cause and the specific change that prevents a repeat.","It should be blameless, specific and tracked to completion, or the same incident will recur."]}}],"links":[{"from":"metrics","to":"attrib"},{"from":"metrics","to":"slo"},{"from":"slo","to":"alerts"},{"from":"alerts","to":"kill"},{"from":"runbook","to":"alerts"},{"from":"kill","to":"postmortem"}],"steps":[{"title":"Metrics","caption":"P&L, exposure, turnover, latency, rejections. If it is not measured, it is not monitored.","focus":["metrics"]},{"title":"Attribution","caption":"Split P&L into signal, cost, slippage and residual. The split tells you which problem you actually have.","focus":["attrib"],"reveal":["attrib"]},{"title":"SLOs","caption":"Tick-to-trade p50/p99, ack latency, fill ratio. Alert on the tail, not the mean.","focus":["slo"]},{"title":"Alerts","caption":"Actionable, routed, deduplicated. An alert nobody acts on is worse than no alert.","focus":["alerts"],"reveal":["alerts"]},{"title":"Kill switch","caption":"Cancel, flatten, halt — in one action, tested on a schedule.","focus":["kill"]},{"title":"Runbook","caption":"What to check, in what order, and who to call. Written before the incident.","focus":["runbook"],"reveal":["runbook"]},{"title":"Post-mortem","caption":"Timeline, root cause, and the specific change that prevents a repeat. Blameless and tracked.","focus":["postmortem"],"reveal":["postmortem"]}]}</script>
+<script type="application/json" id="curriculum-data">[{"id":"foundations","num":"01","title":"Foundations","color":"sand","blurb":"What a market actually is.","lessons":[{"slug":"market-microstructure","title":"The order book is the market","blurb":"Prices are not numbers that arrive from nowhere. They are the last trade of a queue, and the queue is the thing you are really trading.","minutes":15,"url":"../../lessons/market-microstructure/"},{"slug":"market-data","title":"Feeds, timestamps and the shape of data","blurb":"A tick is not a row. It is an event with a venue, a sequence number, an event time and an ingest time — and confusing the last two is how look-ahead bias is born.","minutes":14,"url":"../../lessons/market-data/"}]},{"id":"data","num":"02","title":"Data","color":"green","blurb":"Turning a firehose into a dataset.","lessons":[{"slug":"tick-pipeline","title":"Build a tick pipeline that survives","blurb":"Capture, decode, normalise, partition, store, replay. The boring layer that decides whether every result in this course is real.","minutes":16,"url":"../../lessons/tick-pipeline/"},{"slug":"point-in-time","title":"Point-in-time truth","blurb":"The universe you trade is not the universe that exists today. Survivorship bias, restatements and ticker reuse will quietly inflate every result you produce.","minutes":15,"url":"../../lessons/point-in-time/"}]},{"id":"research","num":"03","title":"Research","color":"violet","blurb":"Statistics, factors, self-deception.","lessons":[{"slug":"returns","title":"Returns, noise and the statistics that matter","blurb":"Before you find alpha, learn to describe the noise. Most 'discoveries' are a t-statistic that was computed on the wrong denominator.","minutes":14,"url":"../../lessons/returns/"},{"slug":"factors","title":"Factors and the cross-section","blurb":"A factor is a return stream you can explain. The cross-section is where most equity alpha actually lives — and where most data-snooping happens.","minutes":17,"url":"../../lessons/factors/"},{"slug":"overfitting","title":"Overfitting, and how to not fool yourself","blurb":"The most expensive bug in quant research is not in the code. It is in the selection process that produced the strategy.","minutes":16,"url":"../../lessons/overfitting/"}]},{"id":"backtesting","num":"04","title":"Backtesting","color":"orange","blurb":"Engines, assumptions and costs.","lessons":[{"slug":"event-engine","title":"An event-driven backtester from scratch","blurb":"A clock, a queue, a portfolio and a fill model. Once you have written one, you can never again be impressed by a backtest you did not write.","minutes":20,"url":"../../lessons/event-engine/"},{"slug":"vector-backtest","title":"Vectorised backtests, and when they are fine","blurb":"Ten thousand times faster, and wrong in a way that is hard to see. Know the assumptions you are buying.","minutes":13,"url":"../../lessons/vector-backtest/"},{"slug":"costs","title":"Costs, slippage and market impact","blurb":"Alpha is what is left after the market charges you for the privilege of trading. Model the charge or you are modelling a fantasy.","minutes":15,"url":"../../lessons/costs/"}]},{"id":"execution","num":"05","title":"Execution","color":"blue","blurb":"Matching, making, slicing.","lessons":[{"slug":"matching-engine","title":"Build a matching engine","blurb":"Price–time priority, a few order types, and a loop that never stops. This is the heart of every exchange and every serious simulator.","minutes":19,"url":"../../lessons/matching-engine/"},{"slug":"market-making","title":"Market making and inventory risk","blurb":"You earn the spread for providing immediacy, and you pay for it in adverse selection. The job is to stay in business long enough for the spread to add up.","minutes":18,"url":"../../lessons/market-making/"},{"slug":"execution-algos","title":"TWAP, VWAP and Almgren–Chriss","blurb":"A parent order is a schedule, not a market order. How you slice it determines both your impact and your exposure.","minutes":15,"url":"../../lessons/execution-algos/"}]},{"id":"risk","num":"06","title":"Risk","color":"rose","blurb":"Sizing, tails and survival.","lessons":[{"slug":"risk-metrics","title":"VaR, CVaR and drawdown","blurb":"Risk is not volatility. It is the shape of the left tail, and the number that tells you how much you can lose before you are forced to stop.","minutes":15,"url":"../../lessons/risk-metrics/"},{"slug":"portfolio","title":"Markowitz, risk parity and Kelly","blurb":"Three ways to turn a set of return forecasts into weights — and one uncomfortable truth about estimation error.","minutes":17,"url":"../../lessons/portfolio/"},{"slug":"sizing","title":"Position sizing and volatility targeting","blurb":"The signal decides direction. The size decides whether you survive being wrong — and it is a bigger lever than the signal itself.","minutes":13,"url":"../../lessons/sizing/"}]},{"id":"production","num":"07","title":"Production","color":"teal","blurb":"Live money, monitors, kill switches.","lessons":[{"slug":"live","title":"From backtest to live: OMS and EMS","blurb":"A live system is a state machine with a network on the side. Orders duplicate, connections drop, and the exchange is the only source of truth.","minutes":18,"url":"../../lessons/live/"},{"slug":"monitoring","title":"Monitoring, attribution and the kill switch","blurb":"A strategy that is live but unmonitored is a backtest with real money attached. You need to know, in minutes, whether it is doing what you think.","minutes":15,"url":"../../lessons/monitoring/"}]}]</script>
+<script src="../../assets/vendor/three.min.js"></script>
+<script src="../../assets/js/icons.js"></script>
+<script src="../../assets/js/stage3d.js"></script>
+<script src="../../assets/js/app.js"></script>
+</body>
+</html>

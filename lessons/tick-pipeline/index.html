@@ -1,0 +1,234 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Build a tick pipeline that survives — Trading_Dia</title>
+<meta name="description" content="Capture, decode, normalise, partition, store, replay. The boring layer that decides whether every result in this course is real.">
+<meta name="theme-color" content="#f4ebe0">
+<link rel="icon" href="../../assets/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../../assets/css/style.css">
+<script>try{var t=JSON.parse(localStorage.getItem('qdt:theme'));if(t==='dark'||t==='light')document.documentElement.dataset.theme=t;}catch(e){}</script>
+</head>
+<body data-lesson="tick-pipeline">
+<a class="skip" href="#main">Skip to content</a>
+<header class="topbar">
+  <button class="iconbtn menu-btn" id="menu-btn" aria-label="Open course menu" aria-expanded="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button>
+  <a class="brand" href="../../index.html"><svg class="brand__logo" viewBox="0 0 32 32" aria-hidden="true">
+  <path d="M16 10.6V15.4M8.2 19.4V15.4H23.8V18.6" fill="none" stroke="#1d1b18" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/>
+  <rect x="9" y="2.4" width="14" height="8.6" rx="2.6" fill="#fcd4ad" stroke="#1d1b18" stroke-width="2"/>
+  <rect x="2" y="19.4" width="12.4" height="9" rx="2.6" fill="#a9c5e8" stroke="#1d1b18" stroke-width="2"/>
+  <path d="M18 20.4V27.2A5.8 2.2 0 0 0 29.6 27.2V20.4Z" fill="#cbbae6" stroke="#1d1b18" stroke-width="1.6"/>
+  <ellipse cx="23.8" cy="20.4" rx="5.8" ry="2.2" fill="#ece4f6" stroke="#1d1b18" stroke-width="1.6"/>
+</svg><span class="brand__name">Trading<em>_dia</em></span></a>
+  <span class="brand__tag">interactive course</span>
+  <div class="topbar__spacer"></div>
+  <button class="searchbtn" id="search-btn" aria-label="Search lessons"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"><circle cx="10.5" cy="10.5" r="6.5"/><path d="M15.5 15.5L21 21"/></svg><span>Search lessons</span><kbd>/</kbd></button>
+  <button class="iconbtn" id="theme-btn" aria-label="Toggle theme"></button>
+</header>
+<div class="drawer-backdrop"></div>
+<div class="shell">
+  <aside class="sidebar" id="sidebar">
+  <div class="tree-root">The quant stack<span class="tree-root__meta">18 lessons</span></div>
+  <nav class="course" aria-label="Course"><div class="chapter" data-open="false">
+      <button class="chapter__head" type="button" aria-expanded="false">
+        <span class="chapter__num">01</span>
+        <span class="chapter__dot" style="background:var(--sand-tile)"></span>
+        <span class="chapter__title">Foundations</span>
+        <span class="chapter__count">2</span>
+        <svg class="chapter__chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M6 9l6 6 6-6"/></svg>
+      </button>
+      <div class="chapter__lessons"><a class="lesson-link" data-slug="market-microstructure" href="../../lessons/market-microstructure/"><span class="lesson-link__mark">✓</span><span class="lesson-link__text">The order book is the market</span></a><a class="lesson-link" data-slug="market-data" href="../../lessons/market-data/"><span class="lesson-link__mark">✓</span><span class="lesson-link__text">Feeds, timestamps and the shape of data</span></a></div>
+    </div><div class="chapter" data-open="true">
+      <button class="chapter__head" type="button" aria-expanded="true">
+        <span class="chapter__num">02</span>
+        <span class="chapter__dot" style="background:var(--green-tile)"></span>
+        <span class="chapter__title">Data</span>
+        <span class="chapter__count">2</span>
+        <svg class="chapter__chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M6 9l6 6 6-6"/></svg>
+      </button>
+      <div class="chapter__lessons"><a class="lesson-link" data-slug="tick-pipeline" href="../../lessons/tick-pipeline/" aria-current="page"><span class="lesson-link__mark">✓</span><span class="lesson-link__text">Build a tick pipeline that survives</span></a><a class="lesson-link" data-slug="point-in-time" href="../../lessons/point-in-time/"><span class="lesson-link__mark">✓</span><span class="lesson-link__text">Point-in-time truth</span></a></div>
+    </div><div class="chapter" data-open="false">
+      <button class="chapter__head" type="button" aria-expanded="false">
+        <span class="chapter__num">03</span>
+        <span class="chapter__dot" style="background:var(--violet-tile)"></span>
+        <span class="chapter__title">Research</span>
+        <span class="chapter__count">3</span>
+        <svg class="chapter__chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M6 9l6 6 6-6"/></svg>
+      </button>
+      <div class="chapter__lessons"><a class="lesson-link" data-slug="returns" href="../../lessons/returns/"><span class="lesson-link__mark">✓</span><span class="lesson-link__text">Returns, noise and the statistics that matter</span></a><a class="lesson-link" data-slug="factors" href="../../lessons/factors/"><span class="lesson-link__mark">✓</span><span class="lesson-link__text">Factors and the cross-section</span></a><a class="lesson-link" data-slug="overfitting" href="../../lessons/overfitting/"><span class="lesson-link__mark">✓</span><span class="lesson-link__text">Overfitting, and how to not fool yourself</span></a></div>
+    </div><div class="chapter" data-open="false">
+      <button class="chapter__head" type="button" aria-expanded="false">
+        <span class="chapter__num">04</span>
+        <span class="chapter__dot" style="background:var(--orange-tile)"></span>
+        <span class="chapter__title">Backtesting</span>
+        <span class="chapter__count">3</span>
+        <svg class="chapter__chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M6 9l6 6 6-6"/></svg>
+      </button>
+      <div class="chapter__lessons"><a class="lesson-link" data-slug="event-engine" href="../../lessons/event-engine/"><span class="lesson-link__mark">✓</span><span class="lesson-link__text">An event-driven backtester from scratch</span></a><a class="lesson-link" data-slug="vector-backtest" href="../../lessons/vector-backtest/"><span class="lesson-link__mark">✓</span><span class="lesson-link__text">Vectorised backtests, and when they are fine</span></a><a class="lesson-link" data-slug="costs" href="../../lessons/costs/"><span class="lesson-link__mark">✓</span><span class="lesson-link__text">Costs, slippage and market impact</span></a></div>
+    </div><div class="chapter" data-open="false">
+      <button class="chapter__head" type="button" aria-expanded="false">
+        <span class="chapter__num">05</span>
+        <span class="chapter__dot" style="background:var(--blue-tile)"></span>
+        <span class="chapter__title">Execution</span>
+        <span class="chapter__count">3</span>
+        <svg class="chapter__chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M6 9l6 6 6-6"/></svg>
+      </button>
+      <div class="chapter__lessons"><a class="lesson-link" data-slug="matching-engine" href="../../lessons/matching-engine/"><span class="lesson-link__mark">✓</span><span class="lesson-link__text">Build a matching engine</span></a><a class="lesson-link" data-slug="market-making" href="../../lessons/market-making/"><span class="lesson-link__mark">✓</span><span class="lesson-link__text">Market making and inventory risk</span></a><a class="lesson-link" data-slug="execution-algos" href="../../lessons/execution-algos/"><span class="lesson-link__mark">✓</span><span class="lesson-link__text">TWAP, VWAP and Almgren–Chriss</span></a></div>
+    </div><div class="chapter" data-open="false">
+      <button class="chapter__head" type="button" aria-expanded="false">
+        <span class="chapter__num">06</span>
+        <span class="chapter__dot" style="background:var(--rose-tile)"></span>
+        <span class="chapter__title">Risk</span>
+        <span class="chapter__count">3</span>
+        <svg class="chapter__chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M6 9l6 6 6-6"/></svg>
+      </button>
+      <div class="chapter__lessons"><a class="lesson-link" data-slug="risk-metrics" href="../../lessons/risk-metrics/"><span class="lesson-link__mark">✓</span><span class="lesson-link__text">VaR, CVaR and drawdown</span></a><a class="lesson-link" data-slug="portfolio" href="../../lessons/portfolio/"><span class="lesson-link__mark">✓</span><span class="lesson-link__text">Markowitz, risk parity and Kelly</span></a><a class="lesson-link" data-slug="sizing" href="../../lessons/sizing/"><span class="lesson-link__mark">✓</span><span class="lesson-link__text">Position sizing and volatility targeting</span></a></div>
+    </div><div class="chapter" data-open="false">
+      <button class="chapter__head" type="button" aria-expanded="false">
+        <span class="chapter__num">07</span>
+        <span class="chapter__dot" style="background:var(--teal-tile)"></span>
+        <span class="chapter__title">Production</span>
+        <span class="chapter__count">2</span>
+        <svg class="chapter__chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M6 9l6 6 6-6"/></svg>
+      </button>
+      <div class="chapter__lessons"><a class="lesson-link" data-slug="live" href="../../lessons/live/"><span class="lesson-link__mark">✓</span><span class="lesson-link__text">From backtest to live: OMS and EMS</span></a><a class="lesson-link" data-slug="monitoring" href="../../lessons/monitoring/"><span class="lesson-link__mark">✓</span><span class="lesson-link__text">Monitoring, attribution and the kill switch</span></a></div>
+    </div></nav>
+  <div class="sidebar__foot">
+    18 lessons · 7 modules · 5h of reading.<br>
+    Progress is saved in your browser. <a href="../../index.html">Course map</a>.
+  </div>
+</aside>
+  <main class="main" id="main">
+    <article class="lesson">
+      <header class="lesson-head">
+        <div class="lesson-head__row">
+          <span class="eyebrow">02 · Data</span>
+          <span class="pill">01 / 02</span>
+          <span class="pill">16 min</span>
+          <span class="pill">data engineering</span><span class="pill">parquet</span><span class="pill">replay</span><span class="pill">partitioning</span>
+        </div>
+        <h1 class="lesson-title">Build a tick pipeline that survives</h1>
+        <p class="lesson-sub">Capture, decode, normalise, partition, store, replay. The boring layer that decides whether every result in this course is real.</p>
+        <div class="lesson-meta">
+          <span><strong>6</strong> interactive steps</span>
+          <span><strong>7</strong> components</span>
+          <span>click any tile for notes + depth</span>
+        </div>
+      </header>
+
+      <section class="stage-card" aria-label="Interactive diagram">
+        <div class="stage" id="stage">
+          <div class="stage__hud">
+            <div class="stage__caption"></div>
+            <div class="stage__tools">
+              <button class="tool" id="tool-rotl" type="button" aria-label="Rotate left"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"><path d="M4 12a8 8 0 1 0 3-6.2"/><path d="M4 4v5h5"/></svg></button>
+              <button class="tool" id="tool-rotr" type="button" aria-label="Rotate right"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"><path d="M20 12a8 8 0 1 1-3-6.2"/><path d="M20 4v5h-5"/></svg></button>
+              <button class="tool" id="tool-fit" type="button" aria-label="Reset view"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/></svg></button>
+            </div>
+          </div>
+          <div class="stage__legend"></div>
+          <div class="stage__hint">drag to orbit · scroll to zoom · click a tile</div>
+          <div class="inspector" id="inspector" hidden>
+            <div class="inspector__top"><span class="inspector__dot"></span><span class="inspector__title"></span><button class="inspector__close" type="button" aria-label="Close">×</button></div>
+            <div class="inspector__body"></div>
+          </div>
+        </div>
+        <div class="timeline" id="timeline">
+          <div class="timeline__head"><span class="eyebrow">Walkthrough</span><span class="timeline__count" id="step-count">1 / 6</span></div>
+          <div class="timeline__track"><div class="timeline__rail"></div><div class="timeline__fill"></div></div>
+        </div>
+        <div class="stage-foot">
+          <button class="btn btn--ghost" id="prev-step" type="button">← Back</button>
+          <button class="btn btn--primary" id="next-step" type="button"><span id="next-label">Next step</span> →</button>
+          <span class="stage-foot__spacer"></span>
+          <span class="stage-foot__note">hidden tiles appear only when you click +</span>
+        </div>
+      </section>
+
+      <div class="prose"><section id="idea"><h2><span class="h2num">01</span>The idea</h2><p>A tick pipeline has one job: turn an unbounded, out-of-order, occasionally-broken stream into a <strong>replayable, partitioned, immutable</strong> dataset. Everything else — features, signals, backtests — is a view over that dataset.</p><p>The classic mistake is to build a pipeline that only works forwards. Research needs to go backwards: <em>what did the book look like at 14:32:05.123 on a Tuesday in March?</em> That requires <strong>event-time partitioning</strong> and <strong>versioned writes</strong>, not a folder of CSVs named by ingest date.</p><p>The second mistake is coupling. If your feature code reads the raw venue protocol, you can never change venues. Put a <strong>canonical schema</strong> in the middle and make the raw layer replaceable.</p><p>The third mistake is forgetting volume. A single liquid US equity can produce 10–100 million events a day. Columnar formats with per-column compression, plus partition pruning by day and symbol, are the difference between a query that takes 200 ms and one that takes 40 minutes.</p></section>
+<section id="scratch"><h2><span class="h2num">02</span>Build it from scratch</h2><div class="code">
+  <div class="code__bar"><span class="lang">python</span><span class="src">pipeline.py</span><button class="code__copy" type="button">copy</button></div>
+  <pre><code><span class="tok-k">import</span> json, gzip, datetime
+<span class="tok-k">from</span> pathlib <span class="tok-k">import</span> Path
+<span class="tok-k">from</span> dataclasses <span class="tok-k">import</span> asdict, dataclass
+
+@dataclass(frozen=<span class="tok-k">True</span>)
+<span class="tok-k">class</span> Event:
+    ts: int          <span class="tok-c"># UTC nanoseconds, event time</span>
+    symbol: str
+    side: str
+    price: int       <span class="tok-c"># integer ticks</span>
+    size: int
+    seq: int
+
+<span class="tok-k">def</span> partition_key(ts_ns: int) -&gt; str:
+    <span class="tok-c"># event time -&gt; UTC day, never ingest day</span>
+    <span class="tok-k">return</span> datetime.datetime.fromtimestamp(
+        ts_ns / 1e9, datetime.timezone.utc
+    ).strftime(<span class="tok-s">"%Y-%m-%d"</span>)
+
+<span class="tok-k">def</span> write_partition(events, root=<span class="tok-s">"data/ticks"</span>):
+    <span class="tok-s">""</span><span class="tok-s">"Append-only, gzip'd JSONL per (day, symbol). Swap for Parquet in production."</span><span class="tok-s">""</span>
+    <span class="tok-k">for</span> e <span class="tok-k">in</span> events:
+        day = partition_key(e.ts)
+        d = Path(root) / f<span class="tok-s">"day={day}"</span> / f<span class="tok-s">"symbol={e.symbol}"</span>
+        d.mkdir(parents=<span class="tok-k">True</span>, exist_ok=<span class="tok-k">True</span>)
+        <span class="tok-k">with</span> gzip.open(d / <span class="tok-s">"part-0.jsonl.gz"</span>, <span class="tok-s">"at"</span>) <span class="tok-k">as</span> f:
+            f.write(json.dumps(asdict(e)) + <span class="tok-s">"\n"</span>)
+
+<span class="tok-k">def</span> read_partition(day, symbol, root=<span class="tok-s">"data/ticks"</span>):
+    p = Path(root) / f<span class="tok-s">"day={day}"</span> / f<span class="tok-s">"symbol={symbol}"</span> / <span class="tok-s">"part-0.jsonl.gz"</span>
+    <span class="tok-k">with</span> gzip.open(p, <span class="tok-s">"rt"</span>) <span class="tok-k">as</span> f:
+        <span class="tok-k">for</span> line <span class="tok-k">in</span> f:
+            <span class="tok-k">yield</span> Event(**json.loads(line))</code></pre>
+</div><ul><li>The partition key is computed from <strong>event time</strong>, never ingest time. That one line is the difference between a reproducible store and a random one.</li><li>JSONL is used for readability. In production this is Parquet with zstd compression, one file per partition, plus a manifest with row counts and min/max timestamps.</li><li><code>read_partition</code> is the only function research code should call. It returns typed events, in file order, with no filtering — filtering is the caller's job and must be explicit.</li></ul></section>
+<section id="field"><h2><span class="h2num">03</span>From the field</h2><p class="lede">From <strong>QuestDB / ClickHouse</strong> — <a href="https://questdb.io/" target="_blank" rel="noopener">Purpose-built time-series stores</a>.</p><div class="code">
+  <div class="code__bar"><span class="lang">text</span><span class="src">QuestDB / ClickHouse</span><button class="code__copy" type="button">copy</button></div>
+  <pre><code><span class="tok-c">-- QuestDB / ClickHouse idiom: partition by day, order by symbol+ts.</span>
+<span class="tok-k">CREATE</span> <span class="tok-k">TABLE</span> ticks (
+    ts        TIMESTAMP,
+    symbol    SYMBOL,
+    side      SYMBOL,
+    price     LONG,      <span class="tok-c">-- integer ticks</span>
+    size      LONG,
+    seq       LONG
+) TIMESTAMP(ts) PARTITION <span class="tok-k">BY</span> DAY;
+
+<span class="tok-c">-- Pruning: only reads the partitions you name.</span>
+<span class="tok-k">SELECT</span> ts, price, size
+<span class="tok-k">FROM</span> ticks
+<span class="tok-k">WHERE</span> symbol = <span class="tok-s">'AAPL'</span> <span class="tok-k">AND</span> ts <span class="tok-k">BETWEEN</span> <span class="tok-s">'2024-05-01'</span> <span class="tok-k">AND</span> <span class="tok-s">'2024-05-02'</span>;</code></pre>
+</div><ul><li>Both QuestDB and ClickHouse store <code>SYMBOL</code> columns with dictionary encoding, which is a large win for high-cardinality-but-repetitive instrument identifiers.</li><li>The <code>PARTITION BY DAY</code> clause is the whole performance story: the engine skips files whose min/max timestamp cannot match.</li></ul></section>
+<section id="pitfalls"><h2><span class="h2num">04</span>Where it goes wrong</h2><div class="callout callout--warn"><span class="callout__icon">!</span><div class="callout__body"><p><strong>Ingest-time partitioning.</strong> Your backtest will read the future whenever a late message arrives.</p></div></div><div class="callout callout--warn"><span class="callout__icon">!</span><div class="callout__body"><p><strong>Mutable storage.</strong> If you can edit a partition, you cannot reproduce a result. Write new versions instead.</p></div></div><div class="callout callout--warn"><span class="callout__icon">!</span><div class="callout__body"><p><strong>No manifest.</strong> Without row counts and min/max timestamps you cannot detect a truncated write.</p></div></div></section>
+<section id="exercise"><h2><span class="h2num">05</span>Do the work</h2><div class="exercise"><div class="exercise__title"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"><path d="M5 21V4M5 4h11l-2 4 2 4H5"/></svg>Try it</div><ol><li>Replace the JSONL writer with a Parquet writer (<code>pyarrow</code>) and compare file size and read latency.</li><li>Add a <code>manifest.json</code> per partition with row count, min/max <code>ts</code>, and a checksum.</li><li>Write a <code>replay(raw_log)</code> that returns the same events as <code>read_partition</code> and assert equality on a synthetic day.</li></ol></div></section>
+<section id="deeper"><h2><span class="h2num">06</span>Go deeper</h2><p>Twelve minutes of reading is a start. These are the sources worth your next hour.</p><div class="deeper"><a href="https://questdb.io/" target="_blank" rel="noopener"><b>QuestDB ↗</b><span>QuestDB · time-series SQL with partition pruning</span></a><a href="https://parquet.apache.org/docs/" target="_blank" rel="noopener"><b>Parquet format ↗</b><span>Apache · columnar storage internals</span></a><a href="https://www.oreilly.com/view/streaming-systems-2nd-edition/9781492097663/" target="_blank" rel="noopener"><b>Streaming 101 ↗</b><span>Tyler Akidau · event time vs processing time</span></a></div></section></div>
+
+      <nav class="lesson-nav" aria-label="Lesson navigation">
+        <a href="../../lessons/market-data/"><small>← Previous</small><b>Feeds, timestamps and the shape of data</b></a>
+        <a class="next" href="../../lessons/point-in-time/"><small>Next →</small><b>Point-in-time truth</b></a>
+      </nav>
+    </article>
+  </main>
+  <aside class="rail">
+    <div class="rail__block"><div class="rail__title">Walkthrough</div><div class="rail__steps" id="rail-steps"></div></div>
+    <div class="rail__block"><div class="rail__title">On this page</div><nav class="rail__toc"><a href="#idea">The idea</a><a href="#scratch">Build it from scratch</a><a href="#field">From the field</a><a href="#pitfalls">Where it goes wrong</a><a href="#exercise">Do the work</a><a href="#deeper">Go deeper</a></nav></div>
+    <div class="rail__block"><div class="rail__note">Every diagram is live 3D. Drag to orbit, scroll to zoom, click a tile for the overview and the in-depth notes. Use ← → to step.</div></div>
+  </aside>
+</div>
+<div class="tip" id="tip"></div>
+<div class="sx" id="sx" hidden>
+  <div class="sx__dialog" role="dialog" aria-modal="true" aria-label="Search lessons">
+    <input class="sx__input" type="text" placeholder="Search lessons — order book, backtest, Kelly…" autocomplete="off">
+    <div class="sx__list"></div>
+    <div class="sx__foot"><span><kbd>↑</kbd><kbd>↓</kbd> navigate</span><span><kbd>enter</kbd> open</span><span><kbd>esc</kbd> close</span></div>
+  </div>
+</div>
+<script type="application/json" id="scene-data">{"nodes":[{"id":"capture","x":-2,"z":0,"color":"blue","glyph":"feed","label":"Capture","info":{"title":"Capture","body":["Raw pcap or binary log, written once, never mutated. This is your ground truth and your only defence against a bad decode."],"detail":["Capture writes the raw bytes once and never mutates them; it is the ground truth that lets you re-decode after a bug fix.","If you only keep decoded rows, a decoder bug silently corrupts history with no way to recover."]}},{"id":"decode","x":-1,"z":0,"color":"teal","glyph":"terminal","label":"Decode","hidden":true,"info":{"title":"Decode","body":["Turns bytes into typed messages. Keep the raw offset so any decoded row can be traced back to the packet."],"detail":["Decode turns bytes into typed messages while retaining the raw byte offset for every row.","The offset is the audit trail: any stored event can be traced back to the exact packet that produced it."]}},{"id":"normal","x":0,"z":0,"color":"violet","glyph":"filter","label":"Normalise","info":{"title":"Normalise","body":["One canonical schema. Prices as integer ticks, timestamps in UTC nanoseconds, symbols in one convention."],"detail":["Normalise enforces one canonical schema: integer ticks, UTC nanoseconds and one symbol convention.","The schema is a contract between producers and consumers; changing it is a versioned migration, not a surprise."]}},{"id":"partition","x":1,"z":0,"color":"green","glyph":"grid","label":"Partition","hidden":true,"info":{"title":"Partition","body":["By event date and symbol. Partition pruning is what makes a 10-billion-row table queryable."],"detail":["Partition by event date and symbol so a query prunes to the files it actually needs.","Partitioning on ingest date instead of event time makes late data land in the wrong place and quietly breaks replay."]}},{"id":"store","x":2,"z":0,"color":"sand","glyph":"db","label":"Store","info":{"title":"Store","body":["Parquet files, one per partition, with a manifest. Immutable: new writes create new versions, never edits."],"detail":["Store writes immutable Parquet files, one per partition, plus a manifest with row counts and min/max timestamps.","New writes create new versions; nothing is edited in place, so any historical read is reproducible."]}},{"id":"replay","x":0,"z":2,"color":"orange","glyph":"clock","label":"Replay","hidden":true,"info":{"title":"Replay","body":["Rebuild any historical state from the raw log. If you cannot replay, you cannot debug."],"detail":["Replay rebuilds any historical state from the raw log and must match the live book exactly.","If you cannot replay, you cannot debug a signal that worked last month or explain a bad fill."]}},{"id":"schema","x":0,"z":-2,"color":"rose","glyph":"book","label":"Schema registry","hidden":true,"info":{"title":"Schema registry","body":["Versioned contracts between producer and consumer. A schema change is a migration, not a surprise."],"detail":["The schema registry versions the contract between producer and consumer.","A breaking change becomes an explicit migration with a version number instead of a silent production incident."]}}],"links":[{"from":"capture","to":"decode"},{"from":"decode","to":"normal"},{"from":"normal","to":"partition"},{"from":"partition","to":"store"},{"from":"store","to":"replay"},{"from":"schema","to":"normal"}],"steps":[{"title":"Capture raw","caption":"Write the bytes before you interpret them. Raw capture is the only thing that lets you re-decode after a bug fix.","focus":["capture"]},{"title":"Decode","caption":"Bytes to messages, with byte offsets retained. Every row in the store should be traceable to an offset in the raw log.","focus":["decode"],"reveal":["decode"]},{"title":"Canonical schema","caption":"One schema for every venue. Integer ticks, UTC nanoseconds, one symbol convention. This is the contract.","focus":["normal"]},{"title":"Partition","caption":"Partition by event date and symbol so a query touches 1% of the data instead of 100%.","focus":["partition"],"reveal":["partition"]},{"title":"Store & replay","caption":"Immutable columnar files plus a manifest. Replay is not a nice-to-have: it is how you debug a signal that worked last month.","focus":["store","replay"],"reveal":["replay"]},{"title":"Version the contract","caption":"A schema registry turns a breaking change into a migration with a version number.","focus":["schema"],"reveal":["schema"]}]}</script>
+<script type="application/json" id="curriculum-data">[{"id":"foundations","num":"01","title":"Foundations","color":"sand","blurb":"What a market actually is.","lessons":[{"slug":"market-microstructure","title":"The order book is the market","blurb":"Prices are not numbers that arrive from nowhere. They are the last trade of a queue, and the queue is the thing you are really trading.","minutes":15,"url":"../../lessons/market-microstructure/"},{"slug":"market-data","title":"Feeds, timestamps and the shape of data","blurb":"A tick is not a row. It is an event with a venue, a sequence number, an event time and an ingest time — and confusing the last two is how look-ahead bias is born.","minutes":14,"url":"../../lessons/market-data/"}]},{"id":"data","num":"02","title":"Data","color":"green","blurb":"Turning a firehose into a dataset.","lessons":[{"slug":"tick-pipeline","title":"Build a tick pipeline that survives","blurb":"Capture, decode, normalise, partition, store, replay. The boring layer that decides whether every result in this course is real.","minutes":16,"url":"../../lessons/tick-pipeline/"},{"slug":"point-in-time","title":"Point-in-time truth","blurb":"The universe you trade is not the universe that exists today. Survivorship bias, restatements and ticker reuse will quietly inflate every result you produce.","minutes":15,"url":"../../lessons/point-in-time/"}]},{"id":"research","num":"03","title":"Research","color":"violet","blurb":"Statistics, factors, self-deception.","lessons":[{"slug":"returns","title":"Returns, noise and the statistics that matter","blurb":"Before you find alpha, learn to describe the noise. Most 'discoveries' are a t-statistic that was computed on the wrong denominator.","minutes":14,"url":"../../lessons/returns/"},{"slug":"factors","title":"Factors and the cross-section","blurb":"A factor is a return stream you can explain. The cross-section is where most equity alpha actually lives — and where most data-snooping happens.","minutes":17,"url":"../../lessons/factors/"},{"slug":"overfitting","title":"Overfitting, and how to not fool yourself","blurb":"The most expensive bug in quant research is not in the code. It is in the selection process that produced the strategy.","minutes":16,"url":"../../lessons/overfitting/"}]},{"id":"backtesting","num":"04","title":"Backtesting","color":"orange","blurb":"Engines, assumptions and costs.","lessons":[{"slug":"event-engine","title":"An event-driven backtester from scratch","blurb":"A clock, a queue, a portfolio and a fill model. Once you have written one, you can never again be impressed by a backtest you did not write.","minutes":20,"url":"../../lessons/event-engine/"},{"slug":"vector-backtest","title":"Vectorised backtests, and when they are fine","blurb":"Ten thousand times faster, and wrong in a way that is hard to see. Know the assumptions you are buying.","minutes":13,"url":"../../lessons/vector-backtest/"},{"slug":"costs","title":"Costs, slippage and market impact","blurb":"Alpha is what is left after the market charges you for the privilege of trading. Model the charge or you are modelling a fantasy.","minutes":15,"url":"../../lessons/costs/"}]},{"id":"execution","num":"05","title":"Execution","color":"blue","blurb":"Matching, making, slicing.","lessons":[{"slug":"matching-engine","title":"Build a matching engine","blurb":"Price–time priority, a few order types, and a loop that never stops. This is the heart of every exchange and every serious simulator.","minutes":19,"url":"../../lessons/matching-engine/"},{"slug":"market-making","title":"Market making and inventory risk","blurb":"You earn the spread for providing immediacy, and you pay for it in adverse selection. The job is to stay in business long enough for the spread to add up.","minutes":18,"url":"../../lessons/market-making/"},{"slug":"execution-algos","title":"TWAP, VWAP and Almgren–Chriss","blurb":"A parent order is a schedule, not a market order. How you slice it determines both your impact and your exposure.","minutes":15,"url":"../../lessons/execution-algos/"}]},{"id":"risk","num":"06","title":"Risk","color":"rose","blurb":"Sizing, tails and survival.","lessons":[{"slug":"risk-metrics","title":"VaR, CVaR and drawdown","blurb":"Risk is not volatility. It is the shape of the left tail, and the number that tells you how much you can lose before you are forced to stop.","minutes":15,"url":"../../lessons/risk-metrics/"},{"slug":"portfolio","title":"Markowitz, risk parity and Kelly","blurb":"Three ways to turn a set of return forecasts into weights — and one uncomfortable truth about estimation error.","minutes":17,"url":"../../lessons/portfolio/"},{"slug":"sizing","title":"Position sizing and volatility targeting","blurb":"The signal decides direction. The size decides whether you survive being wrong — and it is a bigger lever than the signal itself.","minutes":13,"url":"../../lessons/sizing/"}]},{"id":"production","num":"07","title":"Production","color":"teal","blurb":"Live money, monitors, kill switches.","lessons":[{"slug":"live","title":"From backtest to live: OMS and EMS","blurb":"A live system is a state machine with a network on the side. Orders duplicate, connections drop, and the exchange is the only source of truth.","minutes":18,"url":"../../lessons/live/"},{"slug":"monitoring","title":"Monitoring, attribution and the kill switch","blurb":"A strategy that is live but unmonitored is a backtest with real money attached. You need to know, in minutes, whether it is doing what you think.","minutes":15,"url":"../../lessons/monitoring/"}]}]</script>
+<script src="../../assets/vendor/three.min.js"></script>
+<script src="../../assets/js/icons.js"></script>
+<script src="../../assets/js/stage3d.js"></script>
+<script src="../../assets/js/app.js"></script>
+</body>
+</html>

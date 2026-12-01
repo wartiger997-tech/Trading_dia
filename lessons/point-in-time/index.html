@@ -1,0 +1,229 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Point-in-time truth — Trading_Dia</title>
+<meta name="description" content="The universe you trade is not the universe that exists today. Survivorship bias, restatements and ticker reuse will quietly inflate every result you produce.">
+<meta name="theme-color" content="#f4ebe0">
+<link rel="icon" href="../../assets/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../../assets/css/style.css">
+<script>try{var t=JSON.parse(localStorage.getItem('qdt:theme'));if(t==='dark'||t==='light')document.documentElement.dataset.theme=t;}catch(e){}</script>
+</head>
+<body data-lesson="point-in-time">
+<a class="skip" href="#main">Skip to content</a>
+<header class="topbar">
+  <button class="iconbtn menu-btn" id="menu-btn" aria-label="Open course menu" aria-expanded="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button>
+  <a class="brand" href="../../index.html"><svg class="brand__logo" viewBox="0 0 32 32" aria-hidden="true">
+  <path d="M16 10.6V15.4M8.2 19.4V15.4H23.8V18.6" fill="none" stroke="#1d1b18" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/>
+  <rect x="9" y="2.4" width="14" height="8.6" rx="2.6" fill="#fcd4ad" stroke="#1d1b18" stroke-width="2"/>
+  <rect x="2" y="19.4" width="12.4" height="9" rx="2.6" fill="#a9c5e8" stroke="#1d1b18" stroke-width="2"/>
+  <path d="M18 20.4V27.2A5.8 2.2 0 0 0 29.6 27.2V20.4Z" fill="#cbbae6" stroke="#1d1b18" stroke-width="1.6"/>
+  <ellipse cx="23.8" cy="20.4" rx="5.8" ry="2.2" fill="#ece4f6" stroke="#1d1b18" stroke-width="1.6"/>
+</svg><span class="brand__name">Trading<em>_dia</em></span></a>
+  <span class="brand__tag">interactive course</span>
+  <div class="topbar__spacer"></div>
+  <button class="searchbtn" id="search-btn" aria-label="Search lessons"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"><circle cx="10.5" cy="10.5" r="6.5"/><path d="M15.5 15.5L21 21"/></svg><span>Search lessons</span><kbd>/</kbd></button>
+  <button class="iconbtn" id="theme-btn" aria-label="Toggle theme"></button>
+</header>
+<div class="drawer-backdrop"></div>
+<div class="shell">
+  <aside class="sidebar" id="sidebar">
+  <div class="tree-root">The quant stack<span class="tree-root__meta">18 lessons</span></div>
+  <nav class="course" aria-label="Course"><div class="chapter" data-open="false">
+      <button class="chapter__head" type="button" aria-expanded="false">
+        <span class="chapter__num">01</span>
+        <span class="chapter__dot" style="background:var(--sand-tile)"></span>
+        <span class="chapter__title">Foundations</span>
+        <span class="chapter__count">2</span>
+        <svg class="chapter__chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M6 9l6 6 6-6"/></svg>
+      </button>
+      <div class="chapter__lessons"><a class="lesson-link" data-slug="market-microstructure" href="../../lessons/market-microstructure/"><span class="lesson-link__mark">✓</span><span class="lesson-link__text">The order book is the market</span></a><a class="lesson-link" data-slug="market-data" href="../../lessons/market-data/"><span class="lesson-link__mark">✓</span><span class="lesson-link__text">Feeds, timestamps and the shape of data</span></a></div>
+    </div><div class="chapter" data-open="true">
+      <button class="chapter__head" type="button" aria-expanded="true">
+        <span class="chapter__num">02</span>
+        <span class="chapter__dot" style="background:var(--green-tile)"></span>
+        <span class="chapter__title">Data</span>
+        <span class="chapter__count">2</span>
+        <svg class="chapter__chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M6 9l6 6 6-6"/></svg>
+      </button>
+      <div class="chapter__lessons"><a class="lesson-link" data-slug="tick-pipeline" href="../../lessons/tick-pipeline/"><span class="lesson-link__mark">✓</span><span class="lesson-link__text">Build a tick pipeline that survives</span></a><a class="lesson-link" data-slug="point-in-time" href="../../lessons/point-in-time/" aria-current="page"><span class="lesson-link__mark">✓</span><span class="lesson-link__text">Point-in-time truth</span></a></div>
+    </div><div class="chapter" data-open="false">
+      <button class="chapter__head" type="button" aria-expanded="false">
+        <span class="chapter__num">03</span>
+        <span class="chapter__dot" style="background:var(--violet-tile)"></span>
+        <span class="chapter__title">Research</span>
+        <span class="chapter__count">3</span>
+        <svg class="chapter__chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M6 9l6 6 6-6"/></svg>
+      </button>
+      <div class="chapter__lessons"><a class="lesson-link" data-slug="returns" href="../../lessons/returns/"><span class="lesson-link__mark">✓</span><span class="lesson-link__text">Returns, noise and the statistics that matter</span></a><a class="lesson-link" data-slug="factors" href="../../lessons/factors/"><span class="lesson-link__mark">✓</span><span class="lesson-link__text">Factors and the cross-section</span></a><a class="lesson-link" data-slug="overfitting" href="../../lessons/overfitting/"><span class="lesson-link__mark">✓</span><span class="lesson-link__text">Overfitting, and how to not fool yourself</span></a></div>
+    </div><div class="chapter" data-open="false">
+      <button class="chapter__head" type="button" aria-expanded="false">
+        <span class="chapter__num">04</span>
+        <span class="chapter__dot" style="background:var(--orange-tile)"></span>
+        <span class="chapter__title">Backtesting</span>
+        <span class="chapter__count">3</span>
+        <svg class="chapter__chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M6 9l6 6 6-6"/></svg>
+      </button>
+      <div class="chapter__lessons"><a class="lesson-link" data-slug="event-engine" href="../../lessons/event-engine/"><span class="lesson-link__mark">✓</span><span class="lesson-link__text">An event-driven backtester from scratch</span></a><a class="lesson-link" data-slug="vector-backtest" href="../../lessons/vector-backtest/"><span class="lesson-link__mark">✓</span><span class="lesson-link__text">Vectorised backtests, and when they are fine</span></a><a class="lesson-link" data-slug="costs" href="../../lessons/costs/"><span class="lesson-link__mark">✓</span><span class="lesson-link__text">Costs, slippage and market impact</span></a></div>
+    </div><div class="chapter" data-open="false">
+      <button class="chapter__head" type="button" aria-expanded="false">
+        <span class="chapter__num">05</span>
+        <span class="chapter__dot" style="background:var(--blue-tile)"></span>
+        <span class="chapter__title">Execution</span>
+        <span class="chapter__count">3</span>
+        <svg class="chapter__chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M6 9l6 6 6-6"/></svg>
+      </button>
+      <div class="chapter__lessons"><a class="lesson-link" data-slug="matching-engine" href="../../lessons/matching-engine/"><span class="lesson-link__mark">✓</span><span class="lesson-link__text">Build a matching engine</span></a><a class="lesson-link" data-slug="market-making" href="../../lessons/market-making/"><span class="lesson-link__mark">✓</span><span class="lesson-link__text">Market making and inventory risk</span></a><a class="lesson-link" data-slug="execution-algos" href="../../lessons/execution-algos/"><span class="lesson-link__mark">✓</span><span class="lesson-link__text">TWAP, VWAP and Almgren–Chriss</span></a></div>
+    </div><div class="chapter" data-open="false">
+      <button class="chapter__head" type="button" aria-expanded="false">
+        <span class="chapter__num">06</span>
+        <span class="chapter__dot" style="background:var(--rose-tile)"></span>
+        <span class="chapter__title">Risk</span>
+        <span class="chapter__count">3</span>
+        <svg class="chapter__chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M6 9l6 6 6-6"/></svg>
+      </button>
+      <div class="chapter__lessons"><a class="lesson-link" data-slug="risk-metrics" href="../../lessons/risk-metrics/"><span class="lesson-link__mark">✓</span><span class="lesson-link__text">VaR, CVaR and drawdown</span></a><a class="lesson-link" data-slug="portfolio" href="../../lessons/portfolio/"><span class="lesson-link__mark">✓</span><span class="lesson-link__text">Markowitz, risk parity and Kelly</span></a><a class="lesson-link" data-slug="sizing" href="../../lessons/sizing/"><span class="lesson-link__mark">✓</span><span class="lesson-link__text">Position sizing and volatility targeting</span></a></div>
+    </div><div class="chapter" data-open="false">
+      <button class="chapter__head" type="button" aria-expanded="false">
+        <span class="chapter__num">07</span>
+        <span class="chapter__dot" style="background:var(--teal-tile)"></span>
+        <span class="chapter__title">Production</span>
+        <span class="chapter__count">2</span>
+        <svg class="chapter__chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M6 9l6 6 6-6"/></svg>
+      </button>
+      <div class="chapter__lessons"><a class="lesson-link" data-slug="live" href="../../lessons/live/"><span class="lesson-link__mark">✓</span><span class="lesson-link__text">From backtest to live: OMS and EMS</span></a><a class="lesson-link" data-slug="monitoring" href="../../lessons/monitoring/"><span class="lesson-link__mark">✓</span><span class="lesson-link__text">Monitoring, attribution and the kill switch</span></a></div>
+    </div></nav>
+  <div class="sidebar__foot">
+    18 lessons · 7 modules · 5h of reading.<br>
+    Progress is saved in your browser. <a href="../../index.html">Course map</a>.
+  </div>
+</aside>
+  <main class="main" id="main">
+    <article class="lesson">
+      <header class="lesson-head">
+        <div class="lesson-head__row">
+          <span class="eyebrow">02 · Data</span>
+          <span class="pill">02 / 02</span>
+          <span class="pill">15 min</span>
+          <span class="pill">survivorship bias</span><span class="pill">as-of join</span><span class="pill">bitemporal</span><span class="pill">look-ahead</span>
+        </div>
+        <h1 class="lesson-title">Point-in-time truth</h1>
+        <p class="lesson-sub">The universe you trade is not the universe that exists today. Survivorship bias, restatements and ticker reuse will quietly inflate every result you produce.</p>
+        <div class="lesson-meta">
+          <span><strong>6</strong> interactive steps</span>
+          <span><strong>7</strong> components</span>
+          <span>click any tile for notes + depth</span>
+        </div>
+      </header>
+
+      <section class="stage-card" aria-label="Interactive diagram">
+        <div class="stage" id="stage">
+          <div class="stage__hud">
+            <div class="stage__caption"></div>
+            <div class="stage__tools">
+              <button class="tool" id="tool-rotl" type="button" aria-label="Rotate left"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"><path d="M4 12a8 8 0 1 0 3-6.2"/><path d="M4 4v5h5"/></svg></button>
+              <button class="tool" id="tool-rotr" type="button" aria-label="Rotate right"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"><path d="M20 12a8 8 0 1 1-3-6.2"/><path d="M20 4v5h-5"/></svg></button>
+              <button class="tool" id="tool-fit" type="button" aria-label="Reset view"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/></svg></button>
+            </div>
+          </div>
+          <div class="stage__legend"></div>
+          <div class="stage__hint">drag to orbit · scroll to zoom · click a tile</div>
+          <div class="inspector" id="inspector" hidden>
+            <div class="inspector__top"><span class="inspector__dot"></span><span class="inspector__title"></span><button class="inspector__close" type="button" aria-label="Close">×</button></div>
+            <div class="inspector__body"></div>
+          </div>
+        </div>
+        <div class="timeline" id="timeline">
+          <div class="timeline__head"><span class="eyebrow">Walkthrough</span><span class="timeline__count" id="step-count">1 / 6</span></div>
+          <div class="timeline__track"><div class="timeline__rail"></div><div class="timeline__fill"></div></div>
+        </div>
+        <div class="stage-foot">
+          <button class="btn btn--ghost" id="prev-step" type="button">← Back</button>
+          <button class="btn btn--primary" id="next-step" type="button"><span id="next-label">Next step</span> →</button>
+          <span class="stage-foot__spacer"></span>
+          <span class="stage-foot__note">hidden tiles appear only when you click +</span>
+        </div>
+      </section>
+
+      <div class="prose"><section id="idea"><h2><span class="h2num">01</span>The idea</h2><p>A <strong>point-in-time</strong> dataset answers: <em>what was known at time T?</em> Not what is true now. The difference is the entire source of the most common backtest lie — survivorship bias — where the universe is "all stocks that exist today", so every loser has already been deleted.</p><p>Real data has two timelines. <strong>Event time</strong> is when the thing happened. <strong>Knowledge time</strong> is when you were allowed to know it. A company reports Q3 on 14 November; the event is 30 September; the knowledge is 14 November. Joining on event time is look-ahead.</p><p>The fix is an <strong>as-of join</strong>: for each decision timestamp, take the most recent record whose knowledge time is ≤ that timestamp. In pandas that is merge_asof; in SQL it is a lateral join with ORDER BY ... LIMIT 1.</p><p>The second fix is a <strong>survivorship-free universe</strong>: keep delisted securities, keep their returns until delisting, and model the delisting return (often −100%, sometimes a merger cash payment). If your universe is "the S&amp;P 500 today", your backtest is a marketing document.</p></section>
+<section id="scratch"><h2><span class="h2num">02</span>Build it from scratch</h2><div class="code">
+  <div class="code__bar"><span class="lang">python</span><span class="src">pit.py</span><button class="code__copy" type="button">copy</button></div>
+  <pre><code><span class="tok-k">import</span> pandas <span class="tok-k">as</span> pd
+
+<span class="tok-k">def</span> asof_join(decisions: pd.DataFrame, facts: pd.DataFrame,
+              on: str = <span class="tok-s">"decision_ts"</span>, by: str = <span class="tok-s">"symbol"</span>) -&gt; pd.DataFrame:
+    <span class="tok-s">""</span><span class="tok-s">"Attach the latest fact KNOWN at each decision time.
+
+    facts must have a knowledge_ts column (when we could know it),
+    not the event_ts (when it happened).
+    "</span><span class="tok-s">""</span>
+    d = decisions.sort_values(on)
+    f = facts.sort_values(<span class="tok-s">"knowledge_ts"</span>)
+    <span class="tok-k">return</span> pd.merge_asof(
+        d, f,
+        left_on=on,
+        right_on=<span class="tok-s">"knowledge_ts"</span>,
+        by=by,
+        direction=<span class="tok-s">"backward"</span>,       <span class="tok-c"># never look forward</span>
+        allow_exact_matches=<span class="tok-k">True</span>,
+    )
+
+<span class="tok-k">def</span> survivorship_free_returns(prices: pd.DataFrame,
+                              delistings: pd.DataFrame) -&gt; pd.DataFrame:
+    <span class="tok-s">""</span><span class="tok-s">"Keep delisted names; assign the delisting return on the last day."</span><span class="tok-s">""</span>
+    px = prices.copy()
+    last = px.groupby(<span class="tok-s">"symbol"</span>)[<span class="tok-s">"date"</span>].max().rename(<span class="tok-s">"last_date"</span>)
+    px = px.join(last, on=<span class="tok-s">"symbol"</span>)
+    dl = delistings.set_index(<span class="tok-s">"symbol"</span>)
+    px[<span class="tok-s">"delist_ret"</span>] = px.apply(
+        <span class="tok-k">lambda</span> r: dl.loc[r.symbol, <span class="tok-s">"return"</span>] <span class="tok-k">if</span> r.date == r.last_date <span class="tok-k">else</span> <span class="tok-n">0.0</span>, axis=<span class="tok-n">1</span>)
+    px[<span class="tok-s">"ret"</span>] = px[<span class="tok-s">"ret"</span>].fillna(<span class="tok-n">0.0</span>) + px[<span class="tok-s">"delist_ret"</span>]
+    <span class="tok-k">return</span> px</code></pre>
+</div><ul><li><code>direction="backward"</code> is the whole point. <code>forward</code> or <code>nearest</code> will leak the future into your features.</li><li>The delisting return is usually −100% for a bankruptcy and a cash payment for an acquisition. Both belong in the series.</li><li>A useful test: shuffle the <code>knowledge_ts</code> column. If your Sharpe changes materially, you had look-ahead.</li></ul></section>
+<section id="field"><h2><span class="h2num">03</span>From the field</h2><p class="lede">From <strong>Qlib (Microsoft)</strong> — <a href="https://github.com/microsoft/qlib" target="_blank" rel="noopener">Point-in-time data handling at scale</a>.</p><div class="code">
+  <div class="code__bar"><span class="lang">text</span><span class="src">Qlib (Microsoft)</span><button class="code__copy" type="button">copy</button></div>
+  <pre><code><span class="tok-c"># Qlib's expression engine is built around a strict</span>
+<span class="tok-c"># "data available at time t" contract:</span>
+<span class="tok-k">from</span> qlib.data <span class="tok-k">import</span> D
+D.features(
+    instruments=[<span class="tok-s">"SH600000"</span>],
+    fields=[<span class="tok-s">"$close"</span>, <span class="tok-s">"Ref($close, 1)"</span>, <span class="tok-s">"Mean($close, 5)"</span>],
+    start_time=<span class="tok-s">"2020-01-01"</span>,
+    end_time=<span class="tok-s">"2020-12-31"</span>,
+    freq=<span class="tok-s">"day"</span>,
+)
+<span class="tok-c"># Ref() and Mean() are computed causally: no future rows.</span></code></pre>
+</div><ul><li>Qlib's expression operators (<code>Ref</code>, <code>Mean</code>, <code>Std</code>) are evaluated causally by construction, which is why it is a good reference for feature pipelines.</li><li>The broader lesson: make causality a property of the <em>language</em> you compute features in, not a rule you remember to follow.</li></ul></section>
+<section id="pitfalls"><h2><span class="h2num">04</span>Where it goes wrong</h2><div class="callout callout--warn"><span class="callout__icon">!</span><div class="callout__body"><p><strong>Joining on event date.</strong> The market did not know the number on 30 September.</p></div></div><div class="callout callout--warn"><span class="callout__icon">!</span><div class="callout__body"><p><strong>Using today's ticker for history.</strong> Tickers are recycled; the same symbol can be two different companies.</p></div></div><div class="callout callout--warn"><span class="callout__icon">!</span><div class="callout__body"><p><strong>Dropping delistings.</strong> Your universe becomes a museum of winners.</p></div></div></section>
+<section id="exercise"><h2><span class="h2num">05</span>Do the work</h2><div class="exercise"><div class="exercise__title"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"><path d="M5 21V4M5 4h11l-2 4 2 4H5"/></svg>Try it</div><ol><li>Build a 10-year universe with 5% delisted names and compare the Sharpe of a naive momentum strategy with and without them.</li><li>Take any published factor and re-run it with a <code>knowledge_ts</code> join. Report the difference.</li><li>Write the shuffle test: permute <code>knowledge_ts</code> within each symbol and measure how much the backtest changes.</li></ol></div></section>
+<section id="deeper"><h2><span class="h2num">06</span>Go deeper</h2><p>Twelve minutes of reading is a start. These are the sources worth your next hour.</p><div class="deeper"><a href="https://github.com/microsoft/qlib" target="_blank" rel="noopener"><b>Qlib ↗</b><span>Microsoft · causal expression engine</span></a><a href="https://pandas.pydata.org/docs/reference/api/pandas.merge_asof.html" target="_blank" rel="noopener"><b>Pandas merge_asof ↗</b><span>pandas · the as-of join primitive</span></a><a href="https://en.wikipedia.org/wiki/Survivorship_bias" target="_blank" rel="noopener"><b>Survivorship bias ↗</b><span>Wikipedia · the classic failure mode</span></a></div></section></div>
+
+      <nav class="lesson-nav" aria-label="Lesson navigation">
+        <a href="../../lessons/tick-pipeline/"><small>← Previous</small><b>Build a tick pipeline that survives</b></a>
+        <a class="next" href="../../lessons/returns/"><small>Next →</small><b>Returns, noise and the statistics that matter</b></a>
+      </nav>
+    </article>
+  </main>
+  <aside class="rail">
+    <div class="rail__block"><div class="rail__title">Walkthrough</div><div class="rail__steps" id="rail-steps"></div></div>
+    <div class="rail__block"><div class="rail__title">On this page</div><nav class="rail__toc"><a href="#idea">The idea</a><a href="#scratch">Build it from scratch</a><a href="#field">From the field</a><a href="#pitfalls">Where it goes wrong</a><a href="#exercise">Do the work</a><a href="#deeper">Go deeper</a></nav></div>
+    <div class="rail__block"><div class="rail__note">Every diagram is live 3D. Drag to orbit, scroll to zoom, click a tile for the overview and the in-depth notes. Use ← → to step.</div></div>
+  </aside>
+</div>
+<div class="tip" id="tip"></div>
+<div class="sx" id="sx" hidden>
+  <div class="sx__dialog" role="dialog" aria-modal="true" aria-label="Search lessons">
+    <input class="sx__input" type="text" placeholder="Search lessons — order book, backtest, Kelly…" autocomplete="off">
+    <div class="sx__list"></div>
+    <div class="sx__foot"><span><kbd>↑</kbd><kbd>↓</kbd> navigate</span><span><kbd>enter</kbd> open</span><span><kbd>esc</kbd> close</span></div>
+  </div>
+</div>
+<script type="application/json" id="scene-data">{"nodes":[{"id":"events","x":-2,"z":0,"color":"blue","glyph":"pulse","label":"Corporate events","info":{"title":"Corporate events","body":["Splits, dividends, mergers, delistings, ticker changes. Each has an event date and a knowledge date."],"detail":["Corporate events carry two dates: when the event happened and when the market was allowed to know it.","Confusing the two is the original look-ahead bug: a split announced on 14 November cannot inform a 30 September decision."]}},{"id":"prices","x":-1,"z":0,"color":"green","glyph":"chart","label":"Prices","hidden":true,"info":{"title":"Prices","body":["Raw and adjusted. Adjusted prices are convenient but dangerous: the adjustment factor embeds future knowledge."],"detail":["Raw prices are what traded; adjusted prices are convenient but embed a back-adjustment factor computed with hindsight.","Using adjusted prices in a historical simulation imports future knowledge through the adjustment coefficient."]}},{"id":"universe","x":0,"z":0,"color":"violet","glyph":"grid","label":"Universe","info":{"title":"Universe","body":["The set of instruments tradable at time T. Must include names that later died."],"detail":["The tradable universe at time T contains only names that existed and could be traded then.","It must include companies that later went to zero, because excluding them turns the backtest into a museum of winners."]}},{"id":"asof","x":1,"z":0,"color":"orange","glyph":"link","label":"As-of join","hidden":true,"info":{"title":"As-of join","body":["For each decision time, the latest record with knowledge_time \u003c= decision_time. The single most important function in quant research."],"detail":["An as-of join attaches, for each decision timestamp, the latest record whose knowledge time is at or before it.","Direction 'backward' is the whole point; 'forward' or 'nearest' leaks the future into your features."]}},{"id":"features","x":2,"z":0,"color":"teal","glyph":"cpu","label":"Features","info":{"title":"Features","body":["Computed only from data available at T. Any feature that uses a future row is a leak, however subtle."],"detail":["Features may use only data available at the decision time, including the record's knowledge timestamp.","Any feature that touches a future row is a leak, however subtle the implementation."]}},{"id":"restated","x":0,"z":-2,"color":"rose","glyph":"alert","label":"Restatements","hidden":true,"info":{"title":"Restatements","body":["Reported numbers get revised. Using the revised value in a 2019 backtest is a time machine."],"detail":["Reported numbers are revised; a point-in-time store keeps the first print and every revision as separate versions.","Using the revised value in an old backtest is a time machine, and it flatters every strategy that consumed the number."]}},{"id":"delisted","x":0,"z":2,"color":"sand","glyph":"box","label":"Delisted names","hidden":true,"info":{"title":"Delisted names","body":["The companies that went to zero. Excluding them is the single largest source of inflated Sharpe ratios in published research."],"detail":["Delisted names are the left tail of the return distribution, not noise to be dropped.","Survivorship-free universes keep them and model the delisting return, which is often −100% and sometimes a merger payment."]}}],"links":[{"from":"events","to":"universe"},{"from":"prices","to":"asof"},{"from":"events","to":"asof"},{"from":"universe","to":"asof"},{"from":"asof","to":"features"},{"from":"restated","to":"asof"},{"from":"delisted","to":"universe"}],"steps":[{"title":"Events have two dates","caption":"Every corporate event has an event date and a knowledge date. Confusing them is the original sin of backtesting.","focus":["events"]},{"title":"Prices are adjusted","caption":"Adjusted series are convenient and treacherous: the adjustment factor is computed with hindsight.","focus":["prices"],"reveal":["prices"]},{"title":"The tradable set","caption":"The universe at time T contains only names that existed and were tradable then — including the ones that later died.","focus":["universe"]},{"title":"As-of join","caption":"For each decision timestamp, take the latest record known at that time. This one function removes most look-ahead bias.","focus":["asof"],"reveal":["asof"]},{"title":"Restatements","caption":"Numbers get revised. A point-in-time store keeps the first print and the revision as separate versions.","focus":["restated"],"reveal":["restated"]},{"title":"Survivorship","caption":"Delisted names are not noise to be dropped. They are the left tail of your distribution, and dropping them is how Sharpe ratios get inflated.","focus":["delisted","universe"],"reveal":["delisted"]}]}</script>
+<script type="application/json" id="curriculum-data">[{"id":"foundations","num":"01","title":"Foundations","color":"sand","blurb":"What a market actually is.","lessons":[{"slug":"market-microstructure","title":"The order book is the market","blurb":"Prices are not numbers that arrive from nowhere. They are the last trade of a queue, and the queue is the thing you are really trading.","minutes":15,"url":"../../lessons/market-microstructure/"},{"slug":"market-data","title":"Feeds, timestamps and the shape of data","blurb":"A tick is not a row. It is an event with a venue, a sequence number, an event time and an ingest time — and confusing the last two is how look-ahead bias is born.","minutes":14,"url":"../../lessons/market-data/"}]},{"id":"data","num":"02","title":"Data","color":"green","blurb":"Turning a firehose into a dataset.","lessons":[{"slug":"tick-pipeline","title":"Build a tick pipeline that survives","blurb":"Capture, decode, normalise, partition, store, replay. The boring layer that decides whether every result in this course is real.","minutes":16,"url":"../../lessons/tick-pipeline/"},{"slug":"point-in-time","title":"Point-in-time truth","blurb":"The universe you trade is not the universe that exists today. Survivorship bias, restatements and ticker reuse will quietly inflate every result you produce.","minutes":15,"url":"../../lessons/point-in-time/"}]},{"id":"research","num":"03","title":"Research","color":"violet","blurb":"Statistics, factors, self-deception.","lessons":[{"slug":"returns","title":"Returns, noise and the statistics that matter","blurb":"Before you find alpha, learn to describe the noise. Most 'discoveries' are a t-statistic that was computed on the wrong denominator.","minutes":14,"url":"../../lessons/returns/"},{"slug":"factors","title":"Factors and the cross-section","blurb":"A factor is a return stream you can explain. The cross-section is where most equity alpha actually lives — and where most data-snooping happens.","minutes":17,"url":"../../lessons/factors/"},{"slug":"overfitting","title":"Overfitting, and how to not fool yourself","blurb":"The most expensive bug in quant research is not in the code. It is in the selection process that produced the strategy.","minutes":16,"url":"../../lessons/overfitting/"}]},{"id":"backtesting","num":"04","title":"Backtesting","color":"orange","blurb":"Engines, assumptions and costs.","lessons":[{"slug":"event-engine","title":"An event-driven backtester from scratch","blurb":"A clock, a queue, a portfolio and a fill model. Once you have written one, you can never again be impressed by a backtest you did not write.","minutes":20,"url":"../../lessons/event-engine/"},{"slug":"vector-backtest","title":"Vectorised backtests, and when they are fine","blurb":"Ten thousand times faster, and wrong in a way that is hard to see. Know the assumptions you are buying.","minutes":13,"url":"../../lessons/vector-backtest/"},{"slug":"costs","title":"Costs, slippage and market impact","blurb":"Alpha is what is left after the market charges you for the privilege of trading. Model the charge or you are modelling a fantasy.","minutes":15,"url":"../../lessons/costs/"}]},{"id":"execution","num":"05","title":"Execution","color":"blue","blurb":"Matching, making, slicing.","lessons":[{"slug":"matching-engine","title":"Build a matching engine","blurb":"Price–time priority, a few order types, and a loop that never stops. This is the heart of every exchange and every serious simulator.","minutes":19,"url":"../../lessons/matching-engine/"},{"slug":"market-making","title":"Market making and inventory risk","blurb":"You earn the spread for providing immediacy, and you pay for it in adverse selection. The job is to stay in business long enough for the spread to add up.","minutes":18,"url":"../../lessons/market-making/"},{"slug":"execution-algos","title":"TWAP, VWAP and Almgren–Chriss","blurb":"A parent order is a schedule, not a market order. How you slice it determines both your impact and your exposure.","minutes":15,"url":"../../lessons/execution-algos/"}]},{"id":"risk","num":"06","title":"Risk","color":"rose","blurb":"Sizing, tails and survival.","lessons":[{"slug":"risk-metrics","title":"VaR, CVaR and drawdown","blurb":"Risk is not volatility. It is the shape of the left tail, and the number that tells you how much you can lose before you are forced to stop.","minutes":15,"url":"../../lessons/risk-metrics/"},{"slug":"portfolio","title":"Markowitz, risk parity and Kelly","blurb":"Three ways to turn a set of return forecasts into weights — and one uncomfortable truth about estimation error.","minutes":17,"url":"../../lessons/portfolio/"},{"slug":"sizing","title":"Position sizing and volatility targeting","blurb":"The signal decides direction. The size decides whether you survive being wrong — and it is a bigger lever than the signal itself.","minutes":13,"url":"../../lessons/sizing/"}]},{"id":"production","num":"07","title":"Production","color":"teal","blurb":"Live money, monitors, kill switches.","lessons":[{"slug":"live","title":"From backtest to live: OMS and EMS","blurb":"A live system is a state machine with a network on the side. Orders duplicate, connections drop, and the exchange is the only source of truth.","minutes":18,"url":"../../lessons/live/"},{"slug":"monitoring","title":"Monitoring, attribution and the kill switch","blurb":"A strategy that is live but unmonitored is a backtest with real money attached. You need to know, in minutes, whether it is doing what you think.","minutes":15,"url":"../../lessons/monitoring/"}]}]</script>
+<script src="../../assets/vendor/three.min.js"></script>
+<script src="../../assets/js/icons.js"></script>
+<script src="../../assets/js/stage3d.js"></script>
+<script src="../../assets/js/app.js"></script>
+</body>
+</html>

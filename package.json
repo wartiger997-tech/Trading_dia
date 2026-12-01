@@ -1,0 +1,16 @@
+{
+  "name": "trading-dia",
+  "version": "1.0.0",
+  "private": true,
+  "description": "An interactive course on trading, investment and quant research — live 3D diagrams, from-scratch code and failure modes.",
+  "type": "module",
+  "scripts": {
+    "build": "node scripts/build.mjs",
+    "start": "node scripts/serve.mjs",
+    "dev": "node scripts/serve.mjs",
+    "validate": "node scripts/validate.mjs"
+  },
+  "engines": {
+    "node": ">=18"
+  }
+}

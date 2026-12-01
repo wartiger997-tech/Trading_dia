@@ -1,0 +1,218 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>VaR, CVaR and drawdown — Trading_Dia</title>
+<meta name="description" content="Risk is not volatility. It is the shape of the left tail, and the number that tells you how much you can lose before you are forced to stop.">
+<meta name="theme-color" content="#f4ebe0">
+<link rel="icon" href="../../assets/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../../assets/css/style.css">
+<script>try{var t=JSON.parse(localStorage.getItem('qdt:theme'));if(t==='dark'||t==='light')document.documentElement.dataset.theme=t;}catch(e){}</script>
+</head>
+<body data-lesson="risk-metrics">
+<a class="skip" href="#main">Skip to content</a>
+<header class="topbar">
+  <button class="iconbtn menu-btn" id="menu-btn" aria-label="Open course menu" aria-expanded="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button>
+  <a class="brand" href="../../index.html"><svg class="brand__logo" viewBox="0 0 32 32" aria-hidden="true">
+  <path d="M16 10.6V15.4M8.2 19.4V15.4H23.8V18.6" fill="none" stroke="#1d1b18" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/>
+  <rect x="9" y="2.4" width="14" height="8.6" rx="2.6" fill="#fcd4ad" stroke="#1d1b18" stroke-width="2"/>
+  <rect x="2" y="19.4" width="12.4" height="9" rx="2.6" fill="#a9c5e8" stroke="#1d1b18" stroke-width="2"/>
+  <path d="M18 20.4V27.2A5.8 2.2 0 0 0 29.6 27.2V20.4Z" fill="#cbbae6" stroke="#1d1b18" stroke-width="1.6"/>
+  <ellipse cx="23.8" cy="20.4" rx="5.8" ry="2.2" fill="#ece4f6" stroke="#1d1b18" stroke-width="1.6"/>
+</svg><span class="brand__name">Trading<em>_dia</em></span></a>
+  <span class="brand__tag">interactive course</span>
+  <div class="topbar__spacer"></div>
+  <button class="searchbtn" id="search-btn" aria-label="Search lessons"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"><circle cx="10.5" cy="10.5" r="6.5"/><path d="M15.5 15.5L21 21"/></svg><span>Search lessons</span><kbd>/</kbd></button>
+  <button class="iconbtn" id="theme-btn" aria-label="Toggle theme"></button>
+</header>
+<div class="drawer-backdrop"></div>
+<div class="shell">
+  <aside class="sidebar" id="sidebar">
+  <div class="tree-root">The quant stack<span class="tree-root__meta">18 lessons</span></div>
+  <nav class="course" aria-label="Course"><div class="chapter" data-open="false">
+      <button class="chapter__head" type="button" aria-expanded="false">
+        <span class="chapter__num">01</span>
+        <span class="chapter__dot" style="background:var(--sand-tile)"></span>
+        <span class="chapter__title">Foundations</span>
+        <span class="chapter__count">2</span>
+        <svg class="chapter__chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M6 9l6 6 6-6"/></svg>
+      </button>
+      <div class="chapter__lessons"><a class="lesson-link" data-slug="market-microstructure" href="../../lessons/market-microstructure/"><span class="lesson-link__mark">✓</span><span class="lesson-link__text">The order book is the market</span></a><a class="lesson-link" data-slug="market-data" href="../../lessons/market-data/"><span class="lesson-link__mark">✓</span><span class="lesson-link__text">Feeds, timestamps and the shape of data</span></a></div>
+    </div><div class="chapter" data-open="false">
+      <button class="chapter__head" type="button" aria-expanded="false">
+        <span class="chapter__num">02</span>
+        <span class="chapter__dot" style="background:var(--green-tile)"></span>
+        <span class="chapter__title">Data</span>
+        <span class="chapter__count">2</span>
+        <svg class="chapter__chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M6 9l6 6 6-6"/></svg>
+      </button>
+      <div class="chapter__lessons"><a class="lesson-link" data-slug="tick-pipeline" href="../../lessons/tick-pipeline/"><span class="lesson-link__mark">✓</span><span class="lesson-link__text">Build a tick pipeline that survives</span></a><a class="lesson-link" data-slug="point-in-time" href="../../lessons/point-in-time/"><span class="lesson-link__mark">✓</span><span class="lesson-link__text">Point-in-time truth</span></a></div>
+    </div><div class="chapter" data-open="false">
+      <button class="chapter__head" type="button" aria-expanded="false">
+        <span class="chapter__num">03</span>
+        <span class="chapter__dot" style="background:var(--violet-tile)"></span>
+        <span class="chapter__title">Research</span>
+        <span class="chapter__count">3</span>
+        <svg class="chapter__chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M6 9l6 6 6-6"/></svg>
+      </button>
+      <div class="chapter__lessons"><a class="lesson-link" data-slug="returns" href="../../lessons/returns/"><span class="lesson-link__mark">✓</span><span class="lesson-link__text">Returns, noise and the statistics that matter</span></a><a class="lesson-link" data-slug="factors" href="../../lessons/factors/"><span class="lesson-link__mark">✓</span><span class="lesson-link__text">Factors and the cross-section</span></a><a class="lesson-link" data-slug="overfitting" href="../../lessons/overfitting/"><span class="lesson-link__mark">✓</span><span class="lesson-link__text">Overfitting, and how to not fool yourself</span></a></div>
+    </div><div class="chapter" data-open="false">
+      <button class="chapter__head" type="button" aria-expanded="false">
+        <span class="chapter__num">04</span>
+        <span class="chapter__dot" style="background:var(--orange-tile)"></span>
+        <span class="chapter__title">Backtesting</span>
+        <span class="chapter__count">3</span>
+        <svg class="chapter__chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M6 9l6 6 6-6"/></svg>
+      </button>
+      <div class="chapter__lessons"><a class="lesson-link" data-slug="event-engine" href="../../lessons/event-engine/"><span class="lesson-link__mark">✓</span><span class="lesson-link__text">An event-driven backtester from scratch</span></a><a class="lesson-link" data-slug="vector-backtest" href="../../lessons/vector-backtest/"><span class="lesson-link__mark">✓</span><span class="lesson-link__text">Vectorised backtests, and when they are fine</span></a><a class="lesson-link" data-slug="costs" href="../../lessons/costs/"><span class="lesson-link__mark">✓</span><span class="lesson-link__text">Costs, slippage and market impact</span></a></div>
+    </div><div class="chapter" data-open="false">
+      <button class="chapter__head" type="button" aria-expanded="false">
+        <span class="chapter__num">05</span>
+        <span class="chapter__dot" style="background:var(--blue-tile)"></span>
+        <span class="chapter__title">Execution</span>
+        <span class="chapter__count">3</span>
+        <svg class="chapter__chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M6 9l6 6 6-6"/></svg>
+      </button>
+      <div class="chapter__lessons"><a class="lesson-link" data-slug="matching-engine" href="../../lessons/matching-engine/"><span class="lesson-link__mark">✓</span><span class="lesson-link__text">Build a matching engine</span></a><a class="lesson-link" data-slug="market-making" href="../../lessons/market-making/"><span class="lesson-link__mark">✓</span><span class="lesson-link__text">Market making and inventory risk</span></a><a class="lesson-link" data-slug="execution-algos" href="../../lessons/execution-algos/"><span class="lesson-link__mark">✓</span><span class="lesson-link__text">TWAP, VWAP and Almgren–Chriss</span></a></div>
+    </div><div class="chapter" data-open="true">
+      <button class="chapter__head" type="button" aria-expanded="true">
+        <span class="chapter__num">06</span>
+        <span class="chapter__dot" style="background:var(--rose-tile)"></span>
+        <span class="chapter__title">Risk</span>
+        <span class="chapter__count">3</span>
+        <svg class="chapter__chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M6 9l6 6 6-6"/></svg>
+      </button>
+      <div class="chapter__lessons"><a class="lesson-link" data-slug="risk-metrics" href="../../lessons/risk-metrics/" aria-current="page"><span class="lesson-link__mark">✓</span><span class="lesson-link__text">VaR, CVaR and drawdown</span></a><a class="lesson-link" data-slug="portfolio" href="../../lessons/portfolio/"><span class="lesson-link__mark">✓</span><span class="lesson-link__text">Markowitz, risk parity and Kelly</span></a><a class="lesson-link" data-slug="sizing" href="../../lessons/sizing/"><span class="lesson-link__mark">✓</span><span class="lesson-link__text">Position sizing and volatility targeting</span></a></div>
+    </div><div class="chapter" data-open="false">
+      <button class="chapter__head" type="button" aria-expanded="false">
+        <span class="chapter__num">07</span>
+        <span class="chapter__dot" style="background:var(--teal-tile)"></span>
+        <span class="chapter__title">Production</span>
+        <span class="chapter__count">2</span>
+        <svg class="chapter__chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M6 9l6 6 6-6"/></svg>
+      </button>
+      <div class="chapter__lessons"><a class="lesson-link" data-slug="live" href="../../lessons/live/"><span class="lesson-link__mark">✓</span><span class="lesson-link__text">From backtest to live: OMS and EMS</span></a><a class="lesson-link" data-slug="monitoring" href="../../lessons/monitoring/"><span class="lesson-link__mark">✓</span><span class="lesson-link__text">Monitoring, attribution and the kill switch</span></a></div>
+    </div></nav>
+  <div class="sidebar__foot">
+    18 lessons · 7 modules · 5h of reading.<br>
+    Progress is saved in your browser. <a href="../../index.html">Course map</a>.
+  </div>
+</aside>
+  <main class="main" id="main">
+    <article class="lesson">
+      <header class="lesson-head">
+        <div class="lesson-head__row">
+          <span class="eyebrow">06 · Risk</span>
+          <span class="pill">01 / 03</span>
+          <span class="pill">15 min</span>
+          <span class="pill">VaR</span><span class="pill">CVaR</span><span class="pill">drawdown</span><span class="pill">risk</span>
+        </div>
+        <h1 class="lesson-title">VaR, CVaR and drawdown</h1>
+        <p class="lesson-sub">Risk is not volatility. It is the shape of the left tail, and the number that tells you how much you can lose before you are forced to stop.</p>
+        <div class="lesson-meta">
+          <span><strong>7</strong> interactive steps</span>
+          <span><strong>7</strong> components</span>
+          <span>click any tile for notes + depth</span>
+        </div>
+      </header>
+
+      <section class="stage-card" aria-label="Interactive diagram">
+        <div class="stage" id="stage">
+          <div class="stage__hud">
+            <div class="stage__caption"></div>
+            <div class="stage__tools">
+              <button class="tool" id="tool-rotl" type="button" aria-label="Rotate left"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"><path d="M4 12a8 8 0 1 0 3-6.2"/><path d="M4 4v5h5"/></svg></button>
+              <button class="tool" id="tool-rotr" type="button" aria-label="Rotate right"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"><path d="M20 12a8 8 0 1 1-3-6.2"/><path d="M20 4v5h-5"/></svg></button>
+              <button class="tool" id="tool-fit" type="button" aria-label="Reset view"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/></svg></button>
+            </div>
+          </div>
+          <div class="stage__legend"></div>
+          <div class="stage__hint">drag to orbit · scroll to zoom · click a tile</div>
+          <div class="inspector" id="inspector" hidden>
+            <div class="inspector__top"><span class="inspector__dot"></span><span class="inspector__title"></span><button class="inspector__close" type="button" aria-label="Close">×</button></div>
+            <div class="inspector__body"></div>
+          </div>
+        </div>
+        <div class="timeline" id="timeline">
+          <div class="timeline__head"><span class="eyebrow">Walkthrough</span><span class="timeline__count" id="step-count">1 / 7</span></div>
+          <div class="timeline__track"><div class="timeline__rail"></div><div class="timeline__fill"></div></div>
+        </div>
+        <div class="stage-foot">
+          <button class="btn btn--ghost" id="prev-step" type="button">← Back</button>
+          <button class="btn btn--primary" id="next-step" type="button"><span id="next-label">Next step</span> →</button>
+          <span class="stage-foot__spacer"></span>
+          <span class="stage-foot__note">hidden tiles appear only when you click +</span>
+        </div>
+      </section>
+
+      <div class="prose"><section id="idea"><h2><span class="h2num">01</span>The idea</h2><p><strong>Value at Risk</strong> is a quantile: the loss you expect to exceed on a given fraction of days. <strong>Conditional VaR</strong> (expected shortfall) is the average loss <em>given</em> that you are in the tail. CVaR is the more honest number because it looks at the shape of the tail, not just its edge.</p><p>There are three ways to compute it. <strong>Historical</strong> simulation uses the empirical distribution — simple and assumption-free, but it cannot see a crash that has not happened yet. <strong>Parametric</strong> assumes a distribution (usually normal) — fast, and wrong exactly when it matters. <strong>Monte Carlo</strong> simulates a model — flexible, and only as good as the model.</p><p><strong>Drawdown</strong> is the path-dependent risk that actually ends careers. A strategy with a 10% volatility and a 40% drawdown is not the same as one with a 40% drawdown and a 10% volatility, even if the Sharpe matches. The path matters because you are forced to act at the bottom.</p><p>The practical hierarchy: <strong>max drawdown</strong> for survival, <strong>CVaR</strong> for tail shape, <strong>Sharpe</strong> for efficiency. Report all three, and never report one without the sample period.</p></section>
+<section id="scratch"><h2><span class="h2num">02</span>Build it from scratch</h2><div class="code">
+  <div class="code__bar"><span class="lang">python</span><span class="src">risk.py</span><button class="code__copy" type="button">copy</button></div>
+  <pre><code><span class="tok-k">import</span> numpy <span class="tok-k">as</span> np
+
+<span class="tok-k">def</span> <span class="tok-k">var</span>(r, alpha=<span class="tok-n">0.05</span>):
+    <span class="tok-s">""</span><span class="tok-s">"Historical VaR as a positive loss number."</span><span class="tok-s">""</span>
+    <span class="tok-k">return</span> -np.percentile(r, alpha * <span class="tok-n">100</span>)
+
+<span class="tok-k">def</span> cvar(r, alpha=<span class="tok-n">0.05</span>):
+    <span class="tok-s">""</span><span class="tok-s">"Expected shortfall: mean loss beyond VaR."</span><span class="tok-s">""</span>
+    cutoff = np.percentile(r, alpha * <span class="tok-n">100</span>)
+    tail = r[r &lt;= cutoff]
+    <span class="tok-k">return</span> -tail.mean() <span class="tok-k">if</span> len(tail) <span class="tok-k">else</span> -cutoff
+
+<span class="tok-k">def</span> drawdown(equity):
+    <span class="tok-s">""</span><span class="tok-s">"Return (max_drawdown, drawdown_series)."</span><span class="tok-s">""</span>
+    eq = np.asarray(equity, dtype=float)
+    peak = np.maximum.accumulate(eq)
+    dd = eq / peak - <span class="tok-n">1.0</span>
+    <span class="tok-k">return</span> dd.min(), dd
+
+<span class="tok-k">def</span> ulcer_index(equity):
+    <span class="tok-s">""</span><span class="tok-s">"RMS drawdown — punishes long, shallow declines."</span><span class="tok-s">""</span>
+    _, dd = drawdown(equity)
+    <span class="tok-k">return</span> np.sqrt(np.mean(dd ** <span class="tok-n">2</span>))
+
+<span class="tok-k">def</span> parametric_var(mu, sigma, alpha=<span class="tok-n">0.05</span>, horizon=<span class="tok-n">1</span>):
+    <span class="tok-k">from</span> scipy.stats <span class="tok-k">import</span> norm
+    <span class="tok-k">return</span> -(mu * horizon - norm.ppf(<span class="tok-n">1</span> - alpha) * sigma * np.sqrt(horizon))</code></pre>
+</div><ul><li>Historical VaR is a quantile of the empirical distribution. It is assumption-free and blind to anything outside the sample.</li><li>CVaR is always ≥ VaR and is the more stable estimator in small samples.</li><li>The ulcer index is a useful addition: it penalises the <em>duration</em> of drawdowns, which is what actually makes people quit.</li></ul></section>
+<section id="field"><h2><span class="h2num">03</span>From the field</h2><p class="lede">From <strong>empyrical / quantstats</strong> — <a href="https://github.com/quantopian/empyrical" target="_blank" rel="noopener">Risk metrics you can compare</a>.</p><div class="code">
+  <div class="code__bar"><span class="lang">text</span><span class="src">empyrical / quantstats</span><button class="code__copy" type="button">copy</button></div>
+  <pre><code><span class="tok-c"># empyrical / quantstats vocabulary:</span>
+<span class="tok-k">from</span> empyrical <span class="tok-k">import</span> max_drawdown, value_at_risk, conditional_value_at_risk
+<span class="tok-k">from</span> quantstats <span class="tok-k">import</span> reports
+reports.full(returns)   <span class="tok-c"># drawdown, tail ratio, ulcer index, ...</span></code></pre>
+</div><ul><li>quantstats produces a full tearsheet including tail ratio, ulcer index and drawdown duration — the metrics that matter for survival.</li><li>Using a shared library keeps definitions consistent across research and production.</li></ul></section>
+<section id="pitfalls"><h2><span class="h2num">04</span>Where it goes wrong</h2><div class="callout callout--warn"><span class="callout__icon">!</span><div class="callout__body"><p><strong>Normal VaR.</strong> Understates the tail by an order of magnitude in a crisis.</p></div></div><div class="callout callout--warn"><span class="callout__icon">!</span><div class="callout__body"><p><strong>Ignoring drawdown duration.</strong> A 30% drawdown that lasts 3 years is a different product from one that lasts 3 weeks.</p></div></div><div class="callout callout--warn"><span class="callout__icon">!</span><div class="callout__body"><p><strong>No sample period.</strong> Every risk number is conditional on the window.</p></div></div></section>
+<section id="exercise"><h2><span class="h2num">05</span>Do the work</h2><div class="exercise"><div class="exercise__title"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"><path d="M5 21V4M5 4h11l-2 4 2 4H5"/></svg>Try it</div><ol><li>Compute VaR and CVaR on 20 years of daily returns and compare to the parametric version.</li><li>Add a 2008 stress window and recompute. Report the change.</li><li>Plot the drawdown series and compute the ulcer index; compare to the max drawdown.</li></ol></div></section>
+<section id="deeper"><h2><span class="h2num">06</span>Go deeper</h2><p>Twelve minutes of reading is a start. These are the sources worth your next hour.</p><div class="deeper"><a href="https://github.com/quantopian/empyrical" target="_blank" rel="noopener"><b>empyrical ↗</b><span>Quantopian · risk metric definitions</span></a><a href="https://github.com/ranaroussi/quantstats" target="_blank" rel="noopener"><b>quantstats ↗</b><span>ranaroussi · tearsheets</span></a><a href="https://en.wikipedia.org/wiki/Expected_shortfall" target="_blank" rel="noopener"><b>Expected shortfall ↗</b><span>Wikipedia · CVaR</span></a></div></section></div>
+
+      <nav class="lesson-nav" aria-label="Lesson navigation">
+        <a href="../../lessons/execution-algos/"><small>← Previous</small><b>TWAP, VWAP and Almgren–Chriss</b></a>
+        <a class="next" href="../../lessons/portfolio/"><small>Next →</small><b>Markowitz, risk parity and Kelly</b></a>
+      </nav>
+    </article>
+  </main>
+  <aside class="rail">
+    <div class="rail__block"><div class="rail__title">Walkthrough</div><div class="rail__steps" id="rail-steps"></div></div>
+    <div class="rail__block"><div class="rail__title">On this page</div><nav class="rail__toc"><a href="#idea">The idea</a><a href="#scratch">Build it from scratch</a><a href="#field">From the field</a><a href="#pitfalls">Where it goes wrong</a><a href="#exercise">Do the work</a><a href="#deeper">Go deeper</a></nav></div>
+    <div class="rail__block"><div class="rail__note">Every diagram is live 3D. Drag to orbit, scroll to zoom, click a tile for the overview and the in-depth notes. Use ← → to step.</div></div>
+  </aside>
+</div>
+<div class="tip" id="tip"></div>
+<div class="sx" id="sx" hidden>
+  <div class="sx__dialog" role="dialog" aria-modal="true" aria-label="Search lessons">
+    <input class="sx__input" type="text" placeholder="Search lessons — order book, backtest, Kelly…" autocomplete="off">
+    <div class="sx__list"></div>
+    <div class="sx__foot"><span><kbd>↑</kbd><kbd>↓</kbd> navigate</span><span><kbd>enter</kbd> open</span><span><kbd>esc</kbd> close</span></div>
+  </div>
+</div>
+<script type="application/json" id="scene-data">{"nodes":[{"id":"rets","x":-2,"z":0,"color":"blue","glyph":"pulse","label":"Return series","info":{"title":"Return series","body":["The raw input. Everything else is a summary of this."],"detail":["The return series is the raw input; every risk number is a summary of it.","Summaries hide the path, and the path is what forces you to act at the bottom."]}},{"id":"dist","x":-1,"z":0,"color":"green","glyph":"layers","label":"Distribution","hidden":true,"info":{"title":"Distribution","body":["The full shape, not just the standard deviation. The left tail is the part you care about."],"detail":["The full distribution, not just the standard deviation, is the risk object.","The left tail is not a footnote; it is the part that ends careers."]}},{"id":"var","x":0,"z":0,"color":"violet","glyph":"risk","label":"VaR","info":{"title":"Value at Risk","body":["The 5% quantile of the loss distribution. A threshold, not an average."],"detail":["Value at Risk is the 5% quantile of the loss distribution: a threshold exceeded 5% of the time.","It says nothing about how far beyond the threshold the loss goes, which is why CVaR exists."]}},{"id":"cvar","x":1,"z":0,"color":"orange","glyph":"target","label":"CVaR","hidden":true,"info":{"title":"Conditional VaR","body":["Average loss beyond the VaR threshold. The tail's centre of mass."],"detail":["Conditional VaR is the average loss beyond the VaR threshold.","It describes the tail's centre of mass and is always at least as large as VaR."]}},{"id":"dd","x":2,"z":0,"color":"rose","glyph":"chart","label":"Drawdown","info":{"title":"Drawdown","body":["Peak-to-trough decline. Path-dependent, and the number that forces you to stop."],"detail":["Drawdown is the peak-to-trough decline and is path-dependent.","A 40% drawdown that lasts three years is a different product from one that lasts three weeks, even at the same Sharpe."]}},{"id":"stress","x":0,"z":2,"color":"sand","glyph":"alert","label":"Stress tests","hidden":true,"info":{"title":"Stress tests","body":["Replay 2008, 2020, 2022. Historical simulation cannot see a crash that has not happened."],"detail":["Stress tests replay historical crises such as 2008, 2020 and 2022.","Historical simulation cannot see a crash that has not happened, so stress scenarios are a necessary supplement."]}},{"id":"period","x":0,"z":-2,"color":"teal","glyph":"clock","label":"Sample period","hidden":true,"info":{"title":"Sample period","body":["A risk number without a date range is an anecdote. Always report the window."],"detail":["A risk number without a sample period is an anecdote.","Always report the window, because VaR, CVaR and Sharpe are all conditional on the data used."]}}],"links":[{"from":"rets","to":"dist"},{"from":"dist","to":"var"},{"from":"var","to":"cvar"},{"from":"rets","to":"dd"},{"from":"stress","to":"cvar"},{"from":"period","to":"var"}],"steps":[{"title":"The series","caption":"Start with the returns. Every risk number is a summary of this object, and summaries hide things.","focus":["rets"]},{"title":"The shape","caption":"Plot the distribution. The left tail is not a footnote; it is the risk.","focus":["dist"],"reveal":["dist"]},{"title":"VaR","caption":"The 5% quantile. A threshold that is exceeded 5% of the time, by an unknown amount.","focus":["var"]},{"title":"CVaR","caption":"Average loss beyond the threshold. This is the number that describes the tail's centre of mass.","focus":["cvar"],"reveal":["cvar"]},{"title":"Drawdown","caption":"Peak to trough. The path-dependent number that ends careers, because you are forced to act at the bottom.","focus":["dd"]},{"title":"Stress","caption":"Replay history's worst days. A model calibrated on calm markets is a model of calm markets.","focus":["stress"],"reveal":["stress"]},{"title":"The window","caption":"Report the sample period. A Sharpe or a VaR without dates is an anecdote.","focus":["period"],"reveal":["period"]}]}</script>
+<script type="application/json" id="curriculum-data">[{"id":"foundations","num":"01","title":"Foundations","color":"sand","blurb":"What a market actually is.","lessons":[{"slug":"market-microstructure","title":"The order book is the market","blurb":"Prices are not numbers that arrive from nowhere. They are the last trade of a queue, and the queue is the thing you are really trading.","minutes":15,"url":"../../lessons/market-microstructure/"},{"slug":"market-data","title":"Feeds, timestamps and the shape of data","blurb":"A tick is not a row. It is an event with a venue, a sequence number, an event time and an ingest time — and confusing the last two is how look-ahead bias is born.","minutes":14,"url":"../../lessons/market-data/"}]},{"id":"data","num":"02","title":"Data","color":"green","blurb":"Turning a firehose into a dataset.","lessons":[{"slug":"tick-pipeline","title":"Build a tick pipeline that survives","blurb":"Capture, decode, normalise, partition, store, replay. The boring layer that decides whether every result in this course is real.","minutes":16,"url":"../../lessons/tick-pipeline/"},{"slug":"point-in-time","title":"Point-in-time truth","blurb":"The universe you trade is not the universe that exists today. Survivorship bias, restatements and ticker reuse will quietly inflate every result you produce.","minutes":15,"url":"../../lessons/point-in-time/"}]},{"id":"research","num":"03","title":"Research","color":"violet","blurb":"Statistics, factors, self-deception.","lessons":[{"slug":"returns","title":"Returns, noise and the statistics that matter","blurb":"Before you find alpha, learn to describe the noise. Most 'discoveries' are a t-statistic that was computed on the wrong denominator.","minutes":14,"url":"../../lessons/returns/"},{"slug":"factors","title":"Factors and the cross-section","blurb":"A factor is a return stream you can explain. The cross-section is where most equity alpha actually lives — and where most data-snooping happens.","minutes":17,"url":"../../lessons/factors/"},{"slug":"overfitting","title":"Overfitting, and how to not fool yourself","blurb":"The most expensive bug in quant research is not in the code. It is in the selection process that produced the strategy.","minutes":16,"url":"../../lessons/overfitting/"}]},{"id":"backtesting","num":"04","title":"Backtesting","color":"orange","blurb":"Engines, assumptions and costs.","lessons":[{"slug":"event-engine","title":"An event-driven backtester from scratch","blurb":"A clock, a queue, a portfolio and a fill model. Once you have written one, you can never again be impressed by a backtest you did not write.","minutes":20,"url":"../../lessons/event-engine/"},{"slug":"vector-backtest","title":"Vectorised backtests, and when they are fine","blurb":"Ten thousand times faster, and wrong in a way that is hard to see. Know the assumptions you are buying.","minutes":13,"url":"../../lessons/vector-backtest/"},{"slug":"costs","title":"Costs, slippage and market impact","blurb":"Alpha is what is left after the market charges you for the privilege of trading. Model the charge or you are modelling a fantasy.","minutes":15,"url":"../../lessons/costs/"}]},{"id":"execution","num":"05","title":"Execution","color":"blue","blurb":"Matching, making, slicing.","lessons":[{"slug":"matching-engine","title":"Build a matching engine","blurb":"Price–time priority, a few order types, and a loop that never stops. This is the heart of every exchange and every serious simulator.","minutes":19,"url":"../../lessons/matching-engine/"},{"slug":"market-making","title":"Market making and inventory risk","blurb":"You earn the spread for providing immediacy, and you pay for it in adverse selection. The job is to stay in business long enough for the spread to add up.","minutes":18,"url":"../../lessons/market-making/"},{"slug":"execution-algos","title":"TWAP, VWAP and Almgren–Chriss","blurb":"A parent order is a schedule, not a market order. How you slice it determines both your impact and your exposure.","minutes":15,"url":"../../lessons/execution-algos/"}]},{"id":"risk","num":"06","title":"Risk","color":"rose","blurb":"Sizing, tails and survival.","lessons":[{"slug":"risk-metrics","title":"VaR, CVaR and drawdown","blurb":"Risk is not volatility. It is the shape of the left tail, and the number that tells you how much you can lose before you are forced to stop.","minutes":15,"url":"../../lessons/risk-metrics/"},{"slug":"portfolio","title":"Markowitz, risk parity and Kelly","blurb":"Three ways to turn a set of return forecasts into weights — and one uncomfortable truth about estimation error.","minutes":17,"url":"../../lessons/portfolio/"},{"slug":"sizing","title":"Position sizing and volatility targeting","blurb":"The signal decides direction. The size decides whether you survive being wrong — and it is a bigger lever than the signal itself.","minutes":13,"url":"../../lessons/sizing/"}]},{"id":"production","num":"07","title":"Production","color":"teal","blurb":"Live money, monitors, kill switches.","lessons":[{"slug":"live","title":"From backtest to live: OMS and EMS","blurb":"A live system is a state machine with a network on the side. Orders duplicate, connections drop, and the exchange is the only source of truth.","minutes":18,"url":"../../lessons/live/"},{"slug":"monitoring","title":"Monitoring, attribution and the kill switch","blurb":"A strategy that is live but unmonitored is a backtest with real money attached. You need to know, in minutes, whether it is doing what you think.","minutes":15,"url":"../../lessons/monitoring/"}]}]</script>
+<script src="../../assets/vendor/three.min.js"></script>
+<script src="../../assets/js/icons.js"></script>
+<script src="../../assets/js/stage3d.js"></script>
+<script src="../../assets/js/app.js"></script>
+</body>
+</html>
